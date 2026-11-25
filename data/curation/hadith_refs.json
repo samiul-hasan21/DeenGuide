@@ -1,0 +1,3 @@
+{"_note": "Numbers are the edition's own `hadithnumber` (fawazahmed0/hadith-api). Muslim is displayed using its standard `arabicnumber`. Spot-check each on sunnah.com.",
+ "bukhari": [1, 9, 39, 528, 1130, 1302, 1417, 4563, 5640, 5641, 6013, 6018, 6065, 6094, 6116, 6369, 6472],
+ "muslim": [162, 170, 1523, 2127, 2328, 4094, 6562, 6643, 6858, 6970, 6977, 7500]}

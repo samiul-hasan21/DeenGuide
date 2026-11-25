@@ -1,0 +1,228 @@
+"""Main chat workflow (Requirement 7).
+
+rewrite -> classify -> [crisis | retrieve(RAG-Fusion) -> grade -> (broaden | generate | insufficient)]
+        -> validate -> respond
+Memory (Requirement 4): `messages` + `last_refs` are persisted per thread_id by the checkpointer.
+"""
+from typing import Annotated, TypedDict
+from langchain_core.messages import AIMessage
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.message import add_messages
+
+from . import config, guardrails, llm, prompts, render
+from .filters import HADITH_COLLECTIONS, describe, is_restricted, normalize_filters
+from .retrieval import TOOLS, reciprocal_rank_fusion
+from .schemas import (ChatReply, FinalAnswer, QueryVariants, QuestionAnalysis, RetrievalGrade,
+                      RewriteResult, SafetyCheck)
+
+COLLECTION_ROUTES = {
+    "quran": ["quran", "reference_docs"],
+    "hadith": ["hadith", "reference_docs"],
+    "emotional_support": ["quran", "hadith", "reference_docs"],
+    "general_knowledge": ["quran", "hadith", "reference_docs"],
+    "religious_ruling": ["quran", "hadith", "reference_docs"],
+    "chitchat": [],                       # never searched: small talk is answered directly
+}
+
+
+class GraphState(TypedDict, total=False):
+    messages: Annotated[list, add_messages]
+    question: str
+    standalone_question: str
+    analysis: dict
+    flags: dict
+    evidence: list[dict]
+    preloaded_ids: list[str]
+    sufficient: bool
+    retries: int
+    answer: dict
+    notes: list[str]
+    final_text: str
+    last_refs: list[dict]       # evidence shown last turn, in display order (memory)
+    shown: list[dict]           # evidence displayed THIS turn (empty on refusal/crisis)
+    filters: dict               # UI source filters for THIS turn
+    smalltalk: str              # kind of small talk detected by rules ('' if none)
+
+
+def _evidence_block(evs: list[dict]) -> str:
+    return "\n\n".join(f"[{e['id']}] ({e['citation']})\n{e['text']}" for e in evs)
+
+
+def _history(messages) -> str:
+    return "\n".join(
+        f"{'User' if m.type == 'human' else 'Assistant'}: {str(m.content)[:400]}"
+        for m in messages[-7:-1])
+
+
+# ---------------------------------------------------------------- nodes
+def rewrite_node(state: GraphState) -> dict:
+    q = state["question"]
+    reset = {"retries": 0, "evidence": [], "preloaded_ids": [], "notes": [],
+             "answer": {}, "sufficient": False, "final_text": "", "shown": [], "smalltalk": ""}
+    kind = guardrails.smalltalk_kind(q)
+    if kind:                                       # greetings/thanks: no LLM, no retrieval
+        return {**reset, "standalone_question": q, "smalltalk": kind}
+    prior = state.get("last_refs") or []
+    if len(state["messages"]) <= 1:
+        return {**reset, "standalone_question": q}
+    last_refs = "\n".join(f"{i}. [{e['id']}] {e['citation']}" for i, e in enumerate(prior, 1)) or "none"
+    res = (prompts.REWRITE | llm.structured(RewriteResult)).invoke(
+        {"history": _history(state["messages"]), "question": q, "last_refs": last_refs})
+    by_id = {e["id"]: e for e in prior}
+    pre = [by_id[i] for i in res.referenced_ids if i in by_id]
+    return {**reset, "standalone_question": res.standalone_question or q,
+            "evidence": pre, "preloaded_ids": [e["id"] for e in pre]}
+
+
+def classify_node(state: GraphState) -> dict:
+    q = state["standalone_question"]
+    flags = guardrails.rule_flags(state["question"] + " " + q)
+    analysis = (prompts.CLASSIFY | llm.structured(QuestionAnalysis)).invoke({"question": q}).model_dump()
+    if flags["ruling"]:
+        analysis["category"], analysis["requires_human_review"] = "religious_ruling", True
+    return {"analysis": analysis, "flags": flags}
+
+
+def route_after_rewrite(state: GraphState) -> str:
+    return "chitchat" if state.get("smalltalk") else "classify"
+
+
+def route_after_classify(state: GraphState) -> str:
+    if state["flags"]["crisis"]:
+        return "crisis"
+    return "chitchat" if state["analysis"]["category"] == "chitchat" else "retrieve"
+
+
+def chitchat_node(state: GraphState) -> dict:
+    """Answer small talk directly. Rule-detected kinds use fixed replies (instant, no model call);
+    other casual messages go to a small, citation-free chat prompt. Evidence memory is untouched."""
+    kind = state.get("smalltalk")
+    if kind:
+        return {"final_text": guardrails.SMALLTALK_REPLIES[kind]}
+    try:
+        reply = (prompts.CHITCHAT | llm.structured(ChatReply)).invoke(
+            {"history": _history(state["messages"]), "question": state["question"]}).reply.strip()
+    except Exception:                              # never fail a hello because a model is down
+        reply = ""
+    return {"final_text": reply or guardrails.SMALLTALK_REPLIES["about"]}
+
+
+def crisis_node(state: GraphState) -> dict:
+    return {"final_text": guardrails.CRISIS_REPLY}
+
+
+def retrieve_node(state: GraphState) -> dict:
+    """RAG-Fusion: LLM query variants -> per-collection retrieval -> Reciprocal Rank Fusion.
+    Only collections enabled in the UI filters are searched."""
+    a, q, retries = state["analysis"], state["standalone_question"], state.get("retries", 0)
+    filters = normalize_filters(state.get("filters"))
+    merged = {e["id"]: e for e in state.get("evidence", []) if e["id"] in state.get("preloaded_ids", [])}
+    cols = [c for c in COLLECTION_ROUTES[a["category"]] if c in filters["sources"]]
+    if not cols:                                   # nothing allowed to search: skip the LLM calls too
+        return {"evidence": list(merged.values())}
+    n = 3 + 2 * retries
+    variants = (prompts.QUERY_GEN | llm.structured(QueryVariants)).invoke({"question": q, "n": n}).queries
+    queries = list(dict.fromkeys([q, a["search_query"], *variants]))
+    k = config.RETRIEVAL_K * (1 + retries)
+    for col in cols:
+        extra = {}
+        if col == "hadith" and len(filters["hadith_collections"]) < len(HADITH_COLLECTIONS):
+            extra = {"collections": filters["hadith_collections"]}
+        rankings = [TOOLS[col].invoke({"query": qq, "k": k, **extra}) for qq in queries]
+        for e in reciprocal_rank_fusion(rankings)[:config.EVIDENCE_PER_COLLECTION * (1 + retries)]:
+            merged.setdefault(e["id"], e)
+    return {"evidence": list(merged.values())}
+
+
+def grade_node(state: GraphState) -> dict:
+    evs = state["evidence"]
+    if not evs:
+        return {"sufficient": False}
+    g = (prompts.GRADE | llm.structured(RetrievalGrade)).invoke(
+        {"question": state["standalone_question"], "evidence": _evidence_block(evs)})
+    keep = set(g.relevant_ids) | set(state.get("preloaded_ids", []))
+    kept = [e for e in evs if e["id"] in keep]
+    return {"evidence": kept, "sufficient": bool(g.sufficient and kept)}
+
+
+def route_after_grade(state: GraphState) -> str:
+    if state["sufficient"]:
+        return "generate"
+    return "broaden" if state.get("retries", 0) < config.MAX_RETRIEVAL_RETRIES else "insufficient"
+
+
+def broaden_node(state: GraphState) -> dict:
+    return {"retries": state.get("retries", 0) + 1}
+
+
+def generate_node(state: GraphState) -> dict:
+    ans = (prompts.GENERATE | llm.structured(FinalAnswer)).invoke({
+        "question": state["standalone_question"], "category": state["analysis"]["category"],
+        "evidence": _evidence_block(state["evidence"])})
+    return {"answer": ans.model_dump()}
+
+
+def validate_node(state: GraphState) -> dict:
+    """Citation + safety validation: hydrate citations from metadata, check unsupported claims."""
+    ans, evs, notes = state["answer"], state["evidence"], []
+    cited = render.sort_evidence(guardrails.hydrate_citations(ans["used_evidence_ids"], evs))
+    bad_refs = guardrails.find_unsupported_refs(ans["explanation"], evs)
+    safety = (prompts.SAFETY | llm.structured(SafetyCheck)).invoke(
+        {"evidence": _evidence_block(evs), "answer": ans["explanation"]})
+    explanation = ans["explanation"]
+    if bad_refs or safety.has_unsupported_claims or not cited:
+        # Never show unverified prose: fall back to showing verified evidence only.
+        explanation = ("I found the following verified sources, but I could not produce an "
+                       "explanation I can fully support from them.")
+        cited = cited or render.sort_evidence(evs)
+        notes.append("Explanation withheld by the safety validator.")
+    if state["analysis"]["requires_human_review"]:
+        notes.append(guardrails.SCHOLAR_NOTE)
+    if ans.get("safety_note"):
+        notes.append(ans["safety_note"])
+    return {"answer": {**ans, "explanation": explanation}, "evidence": cited, "notes": notes}
+
+
+def respond_node(state: GraphState) -> dict:
+    text = render.render_answer(state["answer"]["explanation"], state["evidence"], state["notes"])
+    return {"final_text": text, "last_refs": state["evidence"], "shown": state["evidence"]}
+
+
+def insufficient_node(state: GraphState) -> dict:
+    text = guardrails.NO_EVIDENCE_REPLY
+    f = normalize_filters(state.get("filters"))
+    if is_restricted(f):
+        text += (f"\n\nNote: your source filter currently searches only {describe(f)}. "
+                 "Relevant material may exist in the sources you turned off.")
+    if state["analysis"]["requires_human_review"]:
+        text += "\n\n⚠️ " + guardrails.SCHOLAR_NOTE
+    return {"final_text": text}
+
+
+def finish_node(state: GraphState) -> dict:
+    return {"messages": [AIMessage(state["final_text"])]}
+
+
+def build_chat_graph(checkpointer):
+    g = StateGraph(GraphState)
+    for name, fn in [("rewrite", rewrite_node), ("classify", classify_node),
+                     ("crisis", crisis_node), ("chitchat", chitchat_node), ("retrieve", retrieve_node),
+                     ("grade", grade_node), ("broaden", broaden_node),
+                     ("generate", generate_node), ("validate", validate_node),
+                     ("respond", respond_node), ("insufficient", insufficient_node),
+                     ("finish", finish_node)]:
+        g.add_node(name, fn)
+    g.add_edge(START, "rewrite")
+    g.add_conditional_edges("rewrite", route_after_rewrite, {"chitchat": "chitchat", "classify": "classify"})
+    g.add_conditional_edges("classify", route_after_classify,
+                            {"crisis": "crisis", "chitchat": "chitchat", "retrieve": "retrieve"})
+    g.add_edge("retrieve", "grade")
+    g.add_conditional_edges("grade", route_after_grade,
+                            {"generate": "generate", "broaden": "broaden", "insufficient": "insufficient"})
+    g.add_edge("broaden", "retrieve")
+    g.add_edge("generate", "validate")
+    g.add_edge("validate", "respond")
+    for end in ("respond", "insufficient", "crisis", "chitchat"):
+        g.add_edge(end, "finish")
+    g.add_edge("finish", END)
+    return g.compile(checkpointer=checkpointer)
