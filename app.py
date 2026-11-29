@@ -1,4 +1,5 @@
 """Gradio UI: Chat tab (streaming, saved chats, source filters) + Reviewer tab."""
+import json
 import time
 import traceback
 import uuid
@@ -6,7 +7,7 @@ import uuid
 import gradio as gr
 from langgraph.types import Command
 
-from deenguide import config
+from deenguide import cards, config, reader, ui_extras
 from deenguide.admin_graph import (add_pending, build_admin_graph, list_pending, remove_pending)
 from deenguide.chat_service import export_markdown, load_history, reveal_steps, stream_chat
 from deenguide.conversations import ConversationStore, new_thread_id
@@ -95,6 +96,83 @@ def export_chat(thread_id):
     return str(path)
 
 
+# ----------------------------------------------------------------------------- read & listen
+RECITER_CHOICES = [(label, key) for key, (label, _) in reader.RECITERS.items()]
+# The "last read" mark lives in the user's own browser (localStorage), so every person has their own.
+SAVE_JS = """(surah, page, ayah, reciter, en, bm) => {
+  try { if (ayah !== null && ayah !== undefined && ayah !== '') {
+    localStorage.setItem('deenguide_last_read', JSON.stringify(
+      {surah: Number(surah), ayah: Number(ayah), saved: new Date().toISOString().slice(0, 10)})); } } catch (e) {}
+  return [surah, page, ayah, reciter, en, bm]; }"""
+LOAD_JS = """(box, reciter, en) => { let v = '';
+  try { v = localStorage.getItem('deenguide_last_read') || ''; } catch (e) {}
+  return [v, reciter, en]; }"""
+
+
+def _view(surah, page, reciter, show_en, bm):
+    """Render one page and return (html, page slider update, verse dropdown update)."""
+    surah = int(surah)
+    page = reader.clamp_page(surah, page)
+    pages = reader.page_count(surah)
+    nums = [v["a"] for v in reader.get_page(surah, page)]
+    return (reader.render_page_html(surah, page, reciter, show_en, bm),
+            gr.update(minimum=1, maximum=max(pages, 2), value=page, visible=pages > 1,
+                      label=f"Page {page} of {pages}"),
+            gr.update(choices=nums, value=nums[0]))
+
+
+def on_surah(surah, reciter, show_en, bm):
+    return _view(surah, 1, reciter, show_en, bm)
+
+
+def on_page(surah, page, reciter, show_en, bm):
+    return _view(surah, page, reciter, show_en, bm)
+
+
+def on_step(delta):
+    def step(surah, page, reciter, show_en, bm):
+        return _view(surah, int(page) + delta, reciter, show_en, bm)
+    return step
+
+
+def on_mark(surah, page, ayah, reciter, show_en, bm):
+    """Save 'last read' = this verse, in the user's own browser."""
+    if ayah is None:
+        return gr.update(), gr.update(), gr.update()
+    new_bm = reader.make_bookmark(int(surah), int(ayah))
+    return new_bm, reader.banner_markdown(new_bm), reader.render_page_html(
+        int(surah), int(page), reciter, show_en, new_bm)
+
+
+def _open_bookmark(bm, reciter, show_en):
+    """Everything needed to show the page that contains the saved verse."""
+    bm = reader.valid_bookmark(bm)
+    surah, ayah = (bm["surah"], bm["ayah"]) if bm else (1, 1)
+    page = reader.page_of_verse(ayah)
+    html, slider, verses = _view(surah, page, reciter, show_en, bm)
+    verses = gr.update(choices=verses["choices"], value=ayah)
+    return surah, html, slider, verses, reader.banner_markdown(bm)
+
+
+def on_resume(bm, reciter, show_en):
+    if not reader.valid_bookmark(bm):
+        return (gr.update(), gr.update(), gr.update(), gr.update(), reader.banner_markdown(None))
+    return _open_bookmark(bm, reciter, show_en)
+
+
+def _parse_saved(raw):
+    try:
+        return reader.valid_bookmark(json.loads(raw)) if raw else None
+    except Exception:                      # corrupted browser data: start fresh instead of crashing
+        return None
+
+
+def on_reader_load(saved_json, reciter, show_en):
+    """Opening the app: continue from the saved verse if there is one, else start at Al-Fatihah."""
+    bm = _parse_saved(saved_json)
+    return (*_open_bookmark(bm, reciter, show_en), bm)
+
+
 # ----------------------------------------------------------------------------- reviewer
 def _interrupt_payload(cfg):
     snap = admin_graph.get_state(cfg)
@@ -142,55 +220,103 @@ def decide(thread_id, approved, reviewer, token, notes):
     return f"Result: **{out['status']}**", gr.update(choices=list_pending(), value=None)
 
 
-with gr.Blocks(title="DeenGuide") as demo:
+with gr.Blocks(title="DeenGuide", head=reader.HEAD + cards.HEAD_EXTRA) as demo:
     gr.Markdown("# DeenGuide\nAnswers grounded in a curated Quran, Hadith and Tafsir collection. "
                 "Not a source of fatwas.")
-    with gr.Tab("Chat"):
-        thread = gr.State(new_thread_id())
-        with gr.Row():
-            with gr.Column(scale=1, min_width=260):
-                saved = gr.Dropdown(choices=store.choices(), value=None, label="Saved chats",
-                                    interactive=True)
-                new_btn = gr.Button("＋ New chat")
-                title_box = gr.Textbox(label="Chat title", placeholder="Rename this chat…")
-                with gr.Row():
-                    rename_btn = gr.Button("Rename")
-                    del_btn = gr.Button("Delete", variant="stop")
-                export_btn = gr.Button("Export chat (.md)")
-                export_file = gr.File(label="Download", interactive=False)
-                gr.Markdown("### Source filters")
-                sources = gr.CheckboxGroup(choices=[(SOURCE_LABELS[s], s) for s in SOURCES],
-                                           value=list(SOURCES), label="Search in")
-                hadith_books = gr.CheckboxGroup(choices=list(HADITH_COLLECTIONS),
-                                                value=list(HADITH_COLLECTIONS), label="Hadith books")
-            with gr.Column(scale=3):
-                bot = gr.Chatbot(type="messages", height=520)
-                box = gr.Textbox(placeholder="Ask a question or describe how you feel...",
-                                 show_label=False)
-        demo.load(new_thread_id, None, thread)          # a fresh chat id for every browser session
-        box.submit(respond, [box, bot, thread, sources, hadith_books], [bot, box, thread, saved])
-        new_btn.click(new_chat, None, [bot, thread, title_box, saved, export_file])
-        saved.input(load_chat, saved, [bot, thread, title_box])
-        rename_btn.click(rename_chat, [thread, title_box], saved)
-        del_btn.click(delete_chat, thread, [bot, thread, title_box, saved])
-        export_btn.click(export_chat, thread, export_file)
-    with gr.Tab("Reviewer"):
-        gr.Markdown("### Submit a document (Tafsir / reference)")
-        up = gr.File(file_types=[".pdf", ".txt", ".md"], type="filepath")
-        status = gr.Markdown()
-        pending = gr.Dropdown(choices=list_pending(), label="Pending reviews")
-        gr.Button("Submit for review").click(submit_doc, up, [status, pending])
-        gr.Markdown("### Review")
-        details = gr.Markdown()
-        pending.change(load_review, pending, details)
-        who, tok = gr.Textbox(label="Reviewer name"), gr.Textbox(label="Reviewer token", type="password")
-        notes = gr.Textbox(label="Notes (optional)")
-        result = gr.Markdown()
-        with gr.Row():
-            gr.Button("Approve & publish", variant="primary").click(
-                lambda t, r, k, n: decide(t, True, r, k, n), [pending, who, tok, notes], [result, pending])
-            gr.Button("Reject").click(
-                lambda t, r, k, n: decide(t, False, r, k, n), [pending, who, tok, notes], [result, pending])
+    store_box = gr.Textbox(visible=False)           # the person's own data (journal, bookmarks, ...)
+    x = ui_extras.Extras(store_box)
+    with gr.Tabs() as tabs:
+        with gr.Tab("Chat", id="chat"):
+            thread = gr.State(new_thread_id())
+            with gr.Row():
+                with gr.Column(scale=1, min_width=260):
+                    saved = gr.Dropdown(choices=store.choices(), value=None, label="Saved chats",
+                                        interactive=True)
+                    new_btn = gr.Button("＋ New chat")
+                    title_box = gr.Textbox(label="Chat title", placeholder="Rename this chat…")
+                    with gr.Row():
+                        rename_btn = gr.Button("Rename")
+                        del_btn = gr.Button("Delete", variant="stop")
+                    export_btn = gr.Button("Export chat (.md)")
+                    export_file = gr.File(label="Download", interactive=False)
+                    gr.Markdown("### Source filters")
+                    sources = gr.CheckboxGroup(choices=[(SOURCE_LABELS[s], s) for s in SOURCES],
+                                               value=list(SOURCES), label="Search in")
+                    hadith_books = gr.CheckboxGroup(choices=list(HADITH_COLLECTIONS),
+                                                    value=list(HADITH_COLLECTIONS), label="Hadith books")
+                with gr.Column(scale=3):
+                    bot = gr.Chatbot(type="messages", height=520)
+                    box = gr.Textbox(placeholder="Ask a question or describe how you feel...",
+                                     show_label=False)
+            demo.load(new_thread_id, None, thread)          # a fresh chat id for every browser session
+            box.submit(respond, [box, bot, thread, sources, hadith_books], [bot, box, thread, saved])
+            new_btn.click(new_chat, None, [bot, thread, title_box, saved, export_file])
+            saved.input(load_chat, saved, [bot, thread, title_box])
+            rename_btn.click(rename_chat, [thread, title_box], saved)
+            del_btn.click(delete_chat, thread, [bot, thread, title_box, saved])
+            export_btn.click(export_chat, thread, export_file)
+        with gr.Tab("Today", id="today"):
+            x.build_today()
+        with gr.Tab("Read & Listen", id="read"):
+            bookmark = gr.State(None)                      # this session's copy of the mark
+            saved_json = gr.Textbox(visible=False)         # carries the browser's saved mark in on page load
+            gr.HTML(reader.AUDIO_PLAYER_HTML)
+            banner = gr.Markdown(reader.banner_markdown(None))
+            with gr.Row():
+                surah_dd = gr.Dropdown(choices=reader.surah_choices(), value=1, label="Surah", scale=3)
+                reciter_dd = gr.Dropdown(choices=RECITER_CHOICES, value=reader.DEFAULT_RECITER,
+                                         label="Reciter", scale=2)
+                english_cb = gr.Checkbox(value=True, label="Show English", scale=1)
+            with gr.Row():
+                prev_btn = gr.Button("◀ Previous page", elem_id="dg-prev-btn")
+                page_slider = gr.Slider(1, 2, value=1, step=1, label="Page", visible=False)
+                next_btn = gr.Button("Next page ▶", elem_id="dg-next-btn")
+            page_html = gr.HTML()
+            with gr.Row():
+                verse_dd = gr.Dropdown(choices=[1], value=1, label="Verse on this page", scale=2)
+                mark_btn = gr.Button("📍 Mark as last read", variant="primary", scale=2)
+                resume_btn = gr.Button("Continue where I left off", scale=2)
+            x.build_reader_extras()
+            gr.Markdown(reader.CREDITS_MARKDOWN)
+
+            view_in = [surah_dd, page_slider, reciter_dd, english_cb, bookmark]
+            view_out = [page_html, page_slider, verse_dd]
+            demo.load(on_reader_load, [saved_json, reciter_dd, english_cb],
+                      [surah_dd, page_html, page_slider, verse_dd, banner, bookmark], js=LOAD_JS)
+            surah_dd.input(on_surah, [surah_dd, reciter_dd, english_cb, bookmark], view_out)
+            reciter_dd.input(on_page, view_in, view_out)
+            english_cb.input(on_page, view_in, view_out)
+            page_slider.release(on_page, view_in, view_out)
+            prev_btn.click(on_step(-1), view_in, view_out)
+            next_btn.click(on_step(+1), view_in, view_out)
+            mark_btn.click(on_mark, [surah_dd, page_slider, verse_dd, reciter_dd, english_cb, bookmark],
+                           [bookmark, banner, page_html], js=SAVE_JS)
+            resume_btn.click(on_resume, [bookmark, reciter_dd, english_cb],
+                             [surah_dd, page_html, page_slider, verse_dd, banner])
+        with gr.Tab("Quiz", id="quiz"):
+            x.build_quiz()
+        with gr.Tab("Journal", id="journal"):
+            x.build_journal()
+        with gr.Tab("Bookmarks", id="bookmarks"):
+            x.build_bookmarks()
+        with gr.Tab("Reviewer", id="reviewer"):
+            gr.Markdown("### Submit a document (Tafsir / reference)")
+            up = gr.File(file_types=[".pdf", ".txt", ".md"], type="filepath")
+            status = gr.Markdown()
+            pending = gr.Dropdown(choices=list_pending(), label="Pending reviews")
+            gr.Button("Submit for review").click(submit_doc, up, [status, pending])
+            gr.Markdown("### Review")
+            details = gr.Markdown()
+            pending.change(load_review, pending, details)
+            who, tok = gr.Textbox(label="Reviewer name"), gr.Textbox(label="Reviewer token", type="password")
+            notes = gr.Textbox(label="Notes (optional)")
+            result = gr.Markdown()
+            with gr.Row():
+                gr.Button("Approve & publish", variant="primary").click(
+                    lambda t, r, k, n: decide(t, True, r, k, n), [pending, who, tok, notes], [result, pending])
+                gr.Button("Reject").click(
+                    lambda t, r, k, n: decide(t, False, r, k, n), [pending, who, tok, notes], [result, pending])
+    x.wire(demo, tabs, surah_dd, verse_dd)
 
 if __name__ == "__main__":
     demo.launch(inbrowser=True)

@@ -1,0 +1,359 @@
+[
+ {
+  "q": "How many pillars of Islam are there?",
+  "correct": "Five",
+  "wrong": [
+   "Three",
+   "Four",
+   "Six",
+   "Seven"
+  ],
+  "explain": "The five pillars are the declaration of faith (shahada), prayer (salah), zakat, fasting in Ramadan (sawm) and pilgrimage (Hajj)."
+ },
+ {
+  "q": "Which is the first pillar of Islam?",
+  "correct": "Shahada (the declaration of faith)",
+  "wrong": [
+   "Salah (prayer)",
+   "Zakat (obligatory charity)",
+   "Hajj (pilgrimage)",
+   "Sawm (fasting)"
+  ],
+  "explain": "The shahada is bearing witness that there is no god but Allah and that Muhammad ﷺ is His Messenger."
+ },
+ {
+  "q": "How many obligatory prayers are there each day?",
+  "correct": "Five",
+  "wrong": [
+   "Three",
+   "Four",
+   "Six",
+   "Seven"
+  ],
+  "explain": "Fajr, Dhuhr, Asr, Maghrib and Isha."
+ },
+ {
+  "q": "In which month do Muslims fast from dawn to sunset?",
+  "correct": "Ramadan",
+  "wrong": [
+   "Muharram",
+   "Rajab",
+   "Shawwal",
+   "Dhul Hijjah"
+  ],
+  "explain": "Fasting in Ramadan is prescribed in the Quran (see 2:183)."
+ },
+ {
+  "q": "In which city is the Kaaba?",
+  "correct": "Makkah",
+  "wrong": [
+   "Madinah",
+   "Jerusalem",
+   "Taif",
+   "Jeddah"
+  ],
+  "explain": "The Kaaba is at the centre of the Sacred Mosque (Masjid al-Haram) in Makkah."
+ },
+ {
+  "q": "What is the direction that Muslims face in prayer called?",
+  "correct": "Qibla",
+  "wrong": [
+   "Mihrab",
+   "Minbar",
+   "Adhan",
+   "Imam"
+  ],
+  "explain": "The qibla is the direction of the Kaaba in Makkah."
+ },
+ {
+  "q": "Which angel conveyed the revelation to the Prophet Muhammad ﷺ?",
+  "correct": "Jibreel (Gabriel)",
+  "wrong": [
+   "Mikail (Michael)",
+   "Israfil",
+   "Malik",
+   "Munkar"
+  ],
+  "explain": "The Quran says Jibreel brought it down upon the Prophet's heart (see 2:97)."
+ },
+ {
+  "q": "Which scripture was revealed to the Prophet Musa (Moses)?",
+  "correct": "The Tawrat (Torah)",
+  "wrong": [
+   "The Zabur (Psalms)",
+   "The Injil (Gospel)",
+   "The Quran"
+  ],
+  "explain": "Muslims believe in the Tawrat, Zabur, Injil and Quran as revelations from Allah."
+ },
+ {
+  "q": "Which scripture was revealed to the Prophet Isa (Jesus)?",
+  "correct": "The Injil (Gospel)",
+  "wrong": [
+   "The Tawrat (Torah)",
+   "The Zabur (Psalms)",
+   "The Quran"
+  ],
+  "explain": "Muslims believe in the Injil as revelation given to Isa."
+ },
+ {
+  "q": "Which scripture was revealed to the Prophet Dawud (David)?",
+  "correct": "The Zabur (Psalms)",
+  "wrong": [
+   "The Tawrat (Torah)",
+   "The Injil (Gospel)",
+   "The Quran"
+  ],
+  "explain": "Muslims believe in the Zabur as revelation given to Dawud."
+ },
+ {
+  "q": "Which prophet is described in the Quran as a close friend (khalil) of Allah?",
+  "correct": "Ibrahim (Abraham)",
+  "wrong": [
+   "Musa (Moses)",
+   "Nuh (Noah)",
+   "Yusuf (Joseph)",
+   "Isa (Jesus)"
+  ],
+  "explain": "See 4:125: Allah took Ibrahim as a close friend."
+ },
+ {
+  "q": "Which prophet was swallowed by a great fish?",
+  "correct": "Yunus (Jonah)",
+  "wrong": [
+   "Ayyub (Job)",
+   "Yusuf (Joseph)",
+   "Hud",
+   "Salih"
+  ],
+  "explain": "His supplication from inside the fish is recorded in 21:87."
+ },
+ {
+  "q": "What is the night that is better than a thousand months called?",
+  "correct": "Laylat al-Qadr (the Night of Decree)",
+  "wrong": [
+   "Laylat al-Mi'raj",
+   "Laylat al-Hijra",
+   "The night of Arafah"
+  ],
+  "explain": "Surah Al-Qadr (97:3) says the Night of Decree is better than a thousand months."
+ },
+ {
+  "q": "In which month was the Quran first revealed?",
+  "correct": "Ramadan",
+  "wrong": [
+   "Rajab",
+   "Shawwal",
+   "Muharram",
+   "Dhul Qa'dah"
+  ],
+  "explain": "See 2:185: the month of Ramadan is the one in which the Quran was revealed."
+ },
+ {
+  "q": "What is the Prophet's ﷺ migration from Makkah to Madinah called?",
+  "correct": "The Hijrah",
+  "wrong": [
+   "The Isra",
+   "The Mi'raj",
+   "The Hajj",
+   "The Umrah"
+  ],
+  "explain": "The Hijrah marks the beginning of the Islamic calendar."
+ },
+ {
+  "q": "What is the major annual pilgrimage to Makkah called?",
+  "correct": "Hajj",
+  "wrong": [
+   "Zakat",
+   "Sawm",
+   "Adhan",
+   "Iftar"
+  ],
+  "explain": "Hajj is one of the five pillars, required once in a lifetime for those who are able."
+ },
+ {
+  "q": "What does 'Bismillah' mean?",
+  "correct": "In the name of Allah",
+  "wrong": [
+   "All praise is for Allah",
+   "Glory be to Allah",
+   "Allah is the Greatest",
+   "If Allah wills"
+  ],
+  "explain": "Muslims say it before beginning an action."
+ },
+ {
+  "q": "What does 'Alhamdulillah' mean?",
+  "correct": "All praise is for Allah",
+  "wrong": [
+   "In the name of Allah",
+   "Glory be to Allah",
+   "Allah is the Greatest",
+   "I seek forgiveness from Allah"
+  ],
+  "explain": "It expresses gratitude and praise."
+ },
+ {
+  "q": "What does 'SubhanAllah' mean?",
+  "correct": "Glory be to Allah",
+  "wrong": [
+   "All praise is for Allah",
+   "Allah is the Greatest",
+   "If Allah wills",
+   "Peace be upon you"
+  ],
+  "explain": "It declares that Allah is far above any imperfection."
+ },
+ {
+  "q": "What does 'InshaAllah' mean?",
+  "correct": "If Allah wills",
+  "wrong": [
+   "Praise be to Allah",
+   "Allah is the Greatest",
+   "May Allah reward you with good",
+   "As Allah has willed"
+  ],
+  "explain": "It is said when speaking about the future."
+ },
+ {
+  "q": "What does 'Astaghfirullah' mean?",
+  "correct": "I seek forgiveness from Allah",
+  "wrong": [
+   "All praise is for Allah",
+   "Glory be to Allah",
+   "I seek refuge in Allah",
+   "Allah is the Greatest"
+  ],
+  "explain": "It is a short form of seeking forgiveness (istighfar)."
+ },
+ {
+  "q": "What does 'Jazakallahu khairan' mean?",
+  "correct": "May Allah reward you with good",
+  "wrong": [
+   "May Allah forgive you",
+   "Peace be upon you",
+   "In the name of Allah",
+   "All praise is for Allah"
+  ],
+  "explain": "It is said to thank someone."
+ },
+ {
+  "q": "What does 'Assalamu alaikum' mean?",
+  "correct": "Peace be upon you",
+  "wrong": [
+   "Praise be to Allah",
+   "Glory be to Allah",
+   "Welcome to you",
+   "Good morning to you"
+  ],
+  "explain": "It is the Islamic greeting; the reply is 'Wa alaikum assalam'."
+ },
+ {
+  "q": "What does 'Allahu Akbar' mean?",
+  "correct": "Allah is the Greatest",
+  "wrong": [
+   "Allah is One",
+   "Allah is Merciful",
+   "All praise is for Allah",
+   "Glory be to Allah"
+  ],
+  "explain": "It is said in the call to prayer and in the prayer itself."
+ },
+ {
+  "q": "What is the call to prayer called?",
+  "correct": "The Adhan",
+  "wrong": [
+   "The Takbir",
+   "The Tasbih",
+   "The Khutbah",
+   "The Dua"
+  ],
+  "explain": "The Adhan is called out before each of the five daily prayers."
+ },
+ {
+  "q": "Which day is the weekly congregational prayer day for Muslims?",
+  "correct": "Friday (Jumu'ah)",
+  "wrong": [
+   "Thursday",
+   "Saturday",
+   "Sunday",
+   "Monday"
+  ],
+  "explain": "Surah Al-Jumu'ah (62:9-10) speaks about the Friday prayer."
+ },
+ {
+  "q": "Which festival comes at the end of Ramadan?",
+  "correct": "Eid al-Fitr",
+  "wrong": [
+   "Eid al-Adha",
+   "The Day of Arafah",
+   "Ashura",
+   "Isra and Mi'raj"
+  ],
+  "explain": "Eid al-Fitr celebrates the completion of the month of fasting."
+ },
+ {
+  "q": "Which prophet is called the Seal of the Prophets?",
+  "correct": "Muhammad ﷺ",
+  "wrong": [
+   "Isa (Jesus)",
+   "Musa (Moses)",
+   "Ibrahim (Abraham)",
+   "Adam"
+  ],
+  "explain": "See 33:40."
+ },
+ {
+  "q": "Which prophet raised the foundations of the Kaaba together with his son Ismail?",
+  "correct": "Ibrahim (Abraham)",
+  "wrong": [
+   "Nuh (Noah)",
+   "Musa (Moses)",
+   "Dawud (David)"
+  ],
+  "explain": "See 2:127."
+ },
+ {
+  "q": "About how many years was the Quran revealed over?",
+  "correct": "About 23 years",
+  "wrong": [
+   "About 3 years",
+   "About 10 years",
+   "About 40 years",
+   "About 63 years"
+  ],
+  "explain": "It was revealed gradually, in Makkah and Madinah."
+ },
+ {
+  "q": "In which city was the Prophet Muhammad ﷺ born?",
+  "correct": "Makkah",
+  "wrong": [
+   "Madinah",
+   "Taif",
+   "Jerusalem"
+  ],
+  "explain": "He ﷺ was born in Makkah and later migrated to Madinah."
+ },
+ {
+  "q": "Which surah is the only one that does not begin with 'Bismillah'?",
+  "correct": "At-Tawba (Surah 9)",
+  "wrong": [
+   "Al-Anfal",
+   "Yunus",
+   "Al-Ikhlas",
+   "Al-Fatiha"
+  ],
+  "explain": "Every other surah is preceded by the Bismillah."
+ },
+ {
+  "q": "Which surah contains the first verses revealed to the Prophet ﷺ?",
+  "correct": "Al-Alaq (96:1-5)",
+  "wrong": [
+   "Al-Fatiha",
+   "Al-Baqara",
+   "Al-Ikhlas",
+   "An-Nas"
+  ],
+  "explain": "The first verses begin: 'Recite in the name of your Lord who created'."
+ }
+]

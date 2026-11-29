@@ -52,15 +52,21 @@ GENERATE = ChatPromptTemplate.from_messages([
      "   - emotional_support: be warm and supportive, do not claim religious authority.\n"
      "   - religious_ruling: do NOT issue a ruling. Explain what the evidence says and "
      "state that a qualified scholar should be consulted.\n"
-     "4. Keep the explanation under 180 words. Express uncertainty honestly."),
-    ("human", "Question: {question}\n\nEvidence:\n{evidence}"),
+     "4. Keep the explanation under 180 words. Express uncertainty honestly.\n"
+     "5. Do NOT write verse numbers, hadith numbers, surah names or collection names in the "
+     "explanation; the app shows every reference separately. Say 'the verse above' or 'the hadith "
+     "above' instead. Only restate or gently reflect on what the evidence says."),
+    ("human", "Question: {question}\n\nEvidence:\n{evidence}\n\n{feedback}"),
 ])
 
 SAFETY = ChatPromptTemplate.from_messages([
     ("system",
-     "Check the answer against the evidence. has_unsupported_claims=true if the answer "
-     "states religious facts, rulings, references, or quotations not supported by the "
-     "evidence, or claims scholarly authority. List the issues."),
+     "You check an answer against its evidence. Set has_unsupported_claims=true ONLY if the answer "
+     "(a) states a specific religious fact, ruling, story, number or quotation that is NOT in the "
+     "evidence, (b) names a verse, hadith or scholar that is not in the evidence, or (c) claims "
+     "religious authority. Do NOT flag: restating or summarising the evidence, gentle supportive or "
+     "encouraging wording, general encouragement to reflect, or advice to consult a scholar. "
+     "When unsure, do not flag. List only genuine problems in issues."),
     ("human", "Evidence:\n{evidence}\n\nAnswer:\n{answer}"),
 ])
 

@@ -158,23 +158,47 @@ def broaden_node(state: GraphState) -> dict:
 def generate_node(state: GraphState) -> dict:
     ans = (prompts.GENERATE | llm.structured(FinalAnswer)).invoke({
         "question": state["standalone_question"], "category": state["analysis"]["category"],
-        "evidence": _evidence_block(state["evidence"])})
+        "evidence": _evidence_block(state["evidence"]), "feedback": ""})
     return {"answer": ans.model_dump()}
 
 
-def validate_node(state: GraphState) -> dict:
-    """Citation + safety validation: hydrate citations from metadata, check unsupported claims."""
-    ans, evs, notes = state["answer"], state["evidence"], []
-    cited = render.sort_evidence(guardrails.hydrate_citations(ans["used_evidence_ids"], evs))
-    bad_refs = guardrails.find_unsupported_refs(ans["explanation"], evs)
+def _problems(explanation: str, evs: list[dict]) -> list[str]:
+    """Why an explanation is not safe to show (empty list = fine)."""
+    problems = []
+    bad = guardrails.find_unsupported_refs(explanation, evs)
+    if bad:
+        problems.append(f"it mentions verse numbers that are not in the evidence: {bad}")
     safety = (prompts.SAFETY | llm.structured(SafetyCheck)).invoke(
-        {"evidence": _evidence_block(evs), "answer": ans["explanation"]})
+        {"evidence": _evidence_block(evs), "answer": explanation})
+    if safety.has_unsupported_claims:
+        problems.append("it contains claims not supported by the evidence: "
+                        + "; ".join(safety.issues or ["unspecified"]))
+    return problems
+
+
+def validate_node(state: GraphState) -> dict:
+    """Citation + safety validation. One regeneration attempt with feedback before giving up."""
+    ans, evs, notes = state["answer"], state["evidence"], []
+    problems = _problems(ans["explanation"], evs)
+    if problems:                                   # retry once, telling the model what was wrong
+        print("[validator] attempt 1 rejected:", "; ".join(problems))
+        feedback = ("Your previous explanation was rejected because " + "; ".join(problems) +
+                    ". Rewrite it using ONLY the evidence, without any verse or hadith numbers.")
+        retry = (prompts.GENERATE | llm.structured(FinalAnswer)).invoke({
+            "question": state["standalone_question"], "category": state["analysis"]["category"],
+            "evidence": _evidence_block(evs), "feedback": feedback})
+        ans = retry.model_dump()
+        problems = _problems(ans["explanation"], evs)
+        if problems:
+            print("[validator] attempt 2 rejected:", "; ".join(problems))
+    ids = guardrails.resolve_ids(ans["used_evidence_ids"], evs)
+    # If the model returned no usable IDs, show the evidence that already passed relevance grading.
+    cited = render.sort_evidence(guardrails.hydrate_citations(ids, evs) or evs)
     explanation = ans["explanation"]
-    if bad_refs or safety.has_unsupported_claims or not cited:
+    if problems:
         # Never show unverified prose: fall back to showing verified evidence only.
         explanation = ("I found the following verified sources, but I could not produce an "
                        "explanation I can fully support from them.")
-        cited = cited or render.sort_evidence(evs)
         notes.append("Explanation withheld by the safety validator.")
     if state["analysis"]["requires_human_review"]:
         notes.append(guardrails.SCHOLAR_NOTE)
