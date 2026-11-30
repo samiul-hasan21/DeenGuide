@@ -54,8 +54,16 @@ def daily_ayah(day: date) -> dict:
     return v
 
 
+MAX_DAILY_HADITH_CHARS = 1200
+
+
+def eligible_hadith() -> list[dict]:
+    """Hadith short enough to read at a glance (long story hadith live in the Stories tab)."""
+    return [h for h in content.curated_hadith() if len(h["text"]) <= MAX_DAILY_HADITH_CHARS]
+
+
 def daily_hadith(day: date) -> dict:
-    items = content.curated_hadith()
+    items = eligible_hadith()
     return dict(items[pick_index(day, len(items), "hadith")])
 
 

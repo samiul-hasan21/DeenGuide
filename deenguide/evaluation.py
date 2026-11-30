@@ -11,7 +11,11 @@ def source_index() -> dict:
     """id -> (text, arabic) straight from the curated dataset files."""
     from .ingest import load_hadith, load_quran
     docs = load_quran(config.DATA_DIR / "quran.json") + load_hadith(config.DATA_DIR / "hadith.json")
-    return {d.metadata["id"]: (d.page_content, d.metadata.get("arabic", "")) for d in docs}
+    index = {d.metadata["id"]: (d.page_content, d.metadata.get("arabic", "")) for d in docs}
+    from . import stories
+    for v in stories.story_verses_for_rag():
+        index.setdefault(f"quran:{v['surah']}:{v['ayah']}", (v["translation"], v["arabic"]))
+    return index
 
 
 def citation_errors(shown: list[dict], index: dict) -> list[str]:

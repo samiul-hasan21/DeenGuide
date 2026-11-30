@@ -85,6 +85,14 @@ def ingest_all() -> dict:
             counts[name] = len(docs)
         else:
             counts[name] = f"missing ({path.name})"
+    from . import stories
+    story_rows = stories.story_verses_for_rag()
+    if story_rows:                                  # same ids as quran.json verses, so nothing is duplicated
+        tmp = config.STORAGE_DIR / "story_verses.json"
+        tmp.write_text(json.dumps(story_rows, ensure_ascii=False), encoding="utf-8")
+        docs = load_quran(tmp)
+        get_store("quran").add_documents(docs, ids=[d.metadata["id"] for d in docs])
+        counts["story_verses"] = len(docs)
     ref_docs = []
     for f in sorted((config.DATA_DIR / "reference_docs").glob("*")):
         if f.suffix.lower() in {".pdf", ".txt", ".md"}:

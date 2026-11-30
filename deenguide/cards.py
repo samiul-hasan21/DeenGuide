@@ -1,7 +1,7 @@
 """HTML for the Today, Journal, Bookmarks and Quiz tabs. Every piece of text is escaped."""
 import html
 
-from . import userdata
+from . import content, stories, userdata
 
 e = html.escape
 
@@ -118,4 +118,28 @@ def quiz_review_html(wrong: list[dict]) -> str:
                    + (f'<br><span class="dg-when">{e(w["body"][:160])}</span>' if w.get("body") else "")
                    + f'<br>Your answer: {e(w["picked"])} · Correct: <b>{e(w["correct"])}</b><br>{e(w["explanation"])}</div>')
     out.append("</div>")
+    return "".join(out)
+
+
+def story_html(story: dict) -> str:
+    """A whole story: summary (clearly labelled), then every passage and hadith it is based on."""
+    tags = "".join(f'<span class="dg-tag">{e(t)}</span>' for t in story["themes"])
+    out = [f'<div class="dg-card"><div class="dg-cardhead">{e(story["group"])}</div>'
+           f'<div class="dg-cardtitle">{e(story["title"])}</div><div>{tags}</div>'
+           f'<div class="dg-note"><b>Summary</b>, written for DeenGuide from the sources below. '
+           f'The verses and hadith are the sources.<br>{e(story["summary"])}</div></div>']
+    for i, p in enumerate(story["passages"]):
+        s_, a, b = stories.parse_range(p["quran"])
+        label = f"Quran {s_}:{a}" + (f"–{b}" if b != a else "")
+        verses = "".join(
+            f'<div class="dg-ayah"><div class="dg-row"><span class="dg-num">{v["surah"]}:{v["a"]}</span></div>'
+            f'<div class="dg-ar" dir="rtl" lang="ar">{e(v["ar"])}</div><div class="dg-en">{e(v["en"])}</div></div>'
+            for v in stories.passage_verses(p))
+        out.append(f'<div class="dg-card"><details{" open" if i == 0 else ""}><summary><b>{e(p["title"])}</b> · '
+                   f'{e(label)}</summary>{verses}</details></div>')
+    for hid in story["hadith"]:
+        info = content.resolve_ref(hid)
+        if info:
+            out.append(f'<div class="dg-card"><details><summary><b>Hadith</b> · {e(info["title"])}</summary>'
+                       f'{reference_html(info, audio=False)}</details></div>')
     return "".join(out)

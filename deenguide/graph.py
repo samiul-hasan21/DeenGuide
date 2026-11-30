@@ -9,7 +9,7 @@ from langchain_core.messages import AIMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
-from . import config, guardrails, llm, prompts, render
+from . import config, guardrails, llm, prompts, render, stories
 from .filters import HADITH_COLLECTIONS, describe, is_restricted, normalize_filters
 from .retrieval import TOOLS, reciprocal_rank_fusion
 from .schemas import (ChatReply, FinalAnswer, QueryVariants, QuestionAnalysis, RetrievalGrade,
@@ -42,6 +42,7 @@ class GraphState(TypedDict, total=False):
     shown: list[dict]           # evidence displayed THIS turn (empty on refusal/crisis)
     filters: dict               # UI source filters for THIS turn
     smalltalk: str              # kind of small talk detected by rules ('' if none)
+    story: str                  # story id (or '_index') when the user asked for a story
 
 
 def _evidence_block(evs: list[dict]) -> str:
@@ -58,10 +59,13 @@ def _history(messages) -> str:
 def rewrite_node(state: GraphState) -> dict:
     q = state["question"]
     reset = {"retries": 0, "evidence": [], "preloaded_ids": [], "notes": [],
-             "answer": {}, "sufficient": False, "final_text": "", "shown": [], "smalltalk": ""}
+             "answer": {}, "sufficient": False, "final_text": "", "shown": [], "smalltalk": "", "story": ""}
     kind = guardrails.smalltalk_kind(q)
     if kind:                                       # greetings/thanks: no LLM, no retrieval
         return {**reset, "standalone_question": q, "smalltalk": kind}
+    sid = stories.match_question(q) or (stories.INDEX_ID if stories.is_list_request(q) else "")
+    if sid:                                        # "tell me the story of Yusuf": answered from the curated story
+        return {**reset, "standalone_question": q, "story": sid}
     prior = state.get("last_refs") or []
     if len(state["messages"]) <= 1:
         return {**reset, "standalone_question": q}
@@ -84,7 +88,24 @@ def classify_node(state: GraphState) -> dict:
 
 
 def route_after_rewrite(state: GraphState) -> str:
-    return "chitchat" if state.get("smalltalk") else "classify"
+    if state.get("smalltalk"):
+        return "chitchat"
+    return "story" if state.get("story") else "classify"
+
+
+def story_node(state: GraphState) -> dict:
+    """Direct, reliable answer for story requests: the curated summary + key verses/hadith with exact references."""
+    sid = state["story"]
+    if sid == stories.INDEX_ID:
+        return {"final_text": stories.index_markdown()}
+    st = stories.get(sid)
+    evs = render.sort_evidence(stories.evidence_for(st))
+    extras = [f"📖 Read the full story, with every passage, in the **Stories** tab: *{st['title']}*."]
+    if stories.long_hadith_titles(st):
+        extras.append("Also read: " + ", ".join(stories.long_hadith_titles(st)) + " (long; full text in the Stories tab).")
+    extras.append("The summary above was written for DeenGuide from the sources shown; the verses and hadith are the sources.")
+    text = render.render_answer(f"### 📖 {st['title']}\n\n{st['summary']}", evs, [], extras)
+    return {"final_text": text, "shown": evs, "last_refs": evs or state.get("last_refs", [])}
 
 
 def route_after_classify(state: GraphState) -> str:
@@ -208,7 +229,9 @@ def validate_node(state: GraphState) -> dict:
 
 
 def respond_node(state: GraphState) -> dict:
-    text = render.render_answer(state["answer"]["explanation"], state["evidence"], state["notes"])
+    found = stories.stories_for_evidence(state["evidence"])
+    extras = [f"📖 More in the **Stories** tab: {', '.join(x['title'] for x in found[:3])}."] if found else []
+    text = render.render_answer(state["answer"]["explanation"], state["evidence"], state["notes"], extras)
     return {"final_text": text, "last_refs": state["evidence"], "shown": state["evidence"]}
 
 
@@ -230,14 +253,15 @@ def finish_node(state: GraphState) -> dict:
 def build_chat_graph(checkpointer):
     g = StateGraph(GraphState)
     for name, fn in [("rewrite", rewrite_node), ("classify", classify_node),
-                     ("crisis", crisis_node), ("chitchat", chitchat_node), ("retrieve", retrieve_node),
+                     ("crisis", crisis_node), ("chitchat", chitchat_node), ("story", story_node), ("retrieve", retrieve_node),
                      ("grade", grade_node), ("broaden", broaden_node),
                      ("generate", generate_node), ("validate", validate_node),
                      ("respond", respond_node), ("insufficient", insufficient_node),
                      ("finish", finish_node)]:
         g.add_node(name, fn)
     g.add_edge(START, "rewrite")
-    g.add_conditional_edges("rewrite", route_after_rewrite, {"chitchat": "chitchat", "classify": "classify"})
+    g.add_conditional_edges("rewrite", route_after_rewrite,
+                            {"chitchat": "chitchat", "story": "story", "classify": "classify"})
     g.add_conditional_edges("classify", route_after_classify,
                             {"crisis": "crisis", "chitchat": "chitchat", "retrieve": "retrieve"})
     g.add_edge("retrieve", "grade")
@@ -246,7 +270,7 @@ def build_chat_graph(checkpointer):
     g.add_edge("broaden", "retrieve")
     g.add_edge("generate", "validate")
     g.add_edge("validate", "respond")
-    for end in ("respond", "insufficient", "crisis", "chitchat"):
+    for end in ("respond", "insufficient", "crisis", "chitchat", "story"):
         g.add_edge(end, "finish")
     g.add_edge("finish", END)
     return g.compile(checkpointer=checkpointer)

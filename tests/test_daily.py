@@ -12,11 +12,19 @@ def test_same_day_same_result_and_references_exist():
 
 
 def test_any_full_window_shows_every_item_exactly_once():
-    for items, fn, key in ((content.curated_quran(), daily.daily_ayah, "ref"), (content.curated_hadith(), daily.daily_hadith, "id")):
+    for items, fn, key in ((content.curated_quran(), daily.daily_ayah, "ref"), (daily.eligible_hadith(), daily.daily_hadith, "id")):
         n = len(items)
         for start in (date(2026, 1, 1), date(2026, 7, 19), date(2031, 2, 3)):
             window = [fn(start + timedelta(days=i))[key] for i in range(n)]
             assert len(set(window)) == n, (key, start)
+
+
+def test_long_story_hadith_are_never_the_hadith_of_the_day():
+    short = {h["id"] for h in daily.eligible_hadith()}
+    assert all(len(h["text"]) <= daily.MAX_DAILY_HADITH_CHARS for h in daily.eligible_hadith())
+    assert len(short) < len(content.curated_hadith()) and "hadith:sahih-muslim:3005" not in short
+    for i in range(500):
+        assert daily.daily_hadith(date(2026, 1, 1) + timedelta(days=i))["id"] in short
 
 
 def test_never_the_same_item_two_days_in_a_row():

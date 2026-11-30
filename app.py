@@ -293,6 +293,8 @@ with gr.Blocks(title="DeenGuide", head=reader.HEAD + cards.HEAD_EXTRA) as demo:
                            [bookmark, banner, page_html], js=SAVE_JS)
             resume_btn.click(on_resume, [bookmark, reciter_dd, english_cb],
                              [surah_dd, page_html, page_slider, verse_dd, banner])
+        with gr.Tab("Stories", id="stories"):
+            x.build_stories()
         with gr.Tab("Quiz", id="quiz"):
             x.build_quiz()
         with gr.Tab("Journal", id="journal"):

@@ -7,7 +7,7 @@ from datetime import timedelta
 
 import gradio as gr
 
-from . import cards, content, daily, quiz, reader
+from . import cards, content, daily, quiz, reader, stories
 from . import userdata as U
 
 # ---------------------------------------------------------------------------- browser-side JavaScript
@@ -285,6 +285,38 @@ def bm_reflect(store_json, bid):
     return b["ref"], gr.Tabs(selected="journal"), ""
 
 
+# ---------------------------------------------------------------------------- Stories
+def _story_choices(group):
+    return [(st["title"], st["id"]) for st in stories.by_group(group)]
+
+
+def on_story_group(group):
+    choices = _story_choices(group)
+    first = choices[0][1] if choices else None
+    return gr.update(choices=choices, value=first), (cards.story_html(stories.get(first)) if first else "")
+
+
+def on_story_pick(story_id):
+    st = stories.get(story_id)
+    return cards.story_html(st) if st else gr.update()
+
+
+def on_story_random(group):
+    choices = _story_choices(group)
+    if not choices:
+        return gr.update(), gr.update()
+    sid = random.choice(choices)[1]
+    return gr.update(value=sid), cards.story_html(stories.get(sid))
+
+
+def on_story_reflect(story_id):
+    st = stories.get(story_id)
+    ref = stories.first_ref(st) if st else None
+    if not ref:
+        return gr.update(), gr.update(), gr.update()
+    return ref, gr.Tabs(selected="journal"), ""
+
+
 # ---------------------------------------------------------------------------- Quiz
 def quiz_stats_md(store_json):
     s = U.quiz_stats(U.loads(store_json))
@@ -383,6 +415,19 @@ class Extras:
             self.r_save = gr.Button("⭐ Save this verse", scale=2)
             self.r_reflect = gr.Button("✍ Reflect on this verse", scale=2)
         self.r_status = gr.Markdown()
+
+    # ---- Stories
+    def build_stories(self):
+        gr.Markdown("Stories of the prophets and other Islamic narrations, told from the Quran and authentic hadith. "
+                    "Each story shows a short summary and then the verses and hadith it is based on.")
+        self.s_group = gr.Radio(choices=[("All", "all")] + [(g, g) for g in stories.GROUPS], value="all", label="Show")
+        first = stories.by_group("all")[0]
+        with gr.Row():
+            self.s_pick = gr.Dropdown(choices=_story_choices("all"), value=first["id"], label="Story", scale=4)
+            self.s_random = gr.Button("🎲 Surprise me", scale=1)
+        self.s_html = gr.HTML(cards.story_html(first))
+        self.s_reflect = gr.Button("✍ Reflect on this story")
+        gr.Markdown("You can also ask about them in the Chat tab, for example “Tell me the story of Prophet Yusuf”.")
 
     # ---- Quiz
     def build_quiz(self):
@@ -540,6 +585,12 @@ class Extras:
         self.b_move_btn.click(bm_move, [s, self.b_select, self.b_move_to], [s, self.b_status])
         self.b_remove.click(bm_remove, [s, self.b_select], [s, self.b_status])
         self.b_reflect.click(bm_reflect, [s, self.b_select], reflect_out)
+
+        # Stories
+        self.s_group.input(on_story_group, self.s_group, [self.s_pick, self.s_html])
+        self.s_pick.input(on_story_pick, self.s_pick, self.s_html)
+        self.s_random.click(on_story_random, self.s_group, [self.s_pick, self.s_html])
+        self.s_reflect.click(on_story_reflect, self.s_pick, reflect_out)
 
         # Quiz
         view = [self.q_progress, self.q_html, self.q_choice, self.q_feedback, self.q_check, self.q_next]

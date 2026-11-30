@@ -1,4 +1,4 @@
-ORDER = {"quran": 0, "hadith": 1, "reference_doc": 2}
+ORDER = {"quran": 0, "hadith": 1, "reference_doc": 2, "story": 3}
 
 
 def sort_evidence(evs: list[dict]) -> list[dict]:
@@ -21,10 +21,11 @@ def render_evidence(evs: list[dict]) -> str:
     return "\n\n".join(blocks)
 
 
-def render_answer(explanation: str, evs: list[dict], notes: list[str]) -> str:
+def render_answer(explanation: str, evs: list[dict], notes: list[str], extras: list[str] | None = None) -> str:
     parts = [explanation.strip()]
     if evs:
         parts += ["### Evidence", render_evidence(evs),
                   "### Sources", "\n".join(f"- {e['citation']}" for e in evs)]
+    parts += [x for x in (extras or []) if x]
     parts += [f"⚠️ {n}" for n in notes if n]
     return "\n\n".join(parts)

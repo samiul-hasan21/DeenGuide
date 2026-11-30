@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e"><title>DeenGuide</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--tx:#14201c;--mu:#5c6b65;--ac:#0f766e;--bd:#dfe5e1}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1311;--card:#171e1b;--tx:#e8efeb;--mu:#93a39b;--ac:#34d399;--bd:#26302c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(66px + env(safe-area-inset-bottom))}
+header{padding:12px 16px;font-weight:700;font-size:1.2rem;color:var(--ac)}main{max-width:720px;margin:0 auto;padding:0 12px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0}
+.ar{font-family:Amiri,'Noto Naskh Arabic','Traditional Arabic',serif;font-size:1.7rem;line-height:2.2;text-align:right}
+.mu{color:var(--mu);font-size:.85rem}
+button,select,textarea,input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
+button{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;border-radius:0;background:none;padding:8px 0;font-size:.7rem;color:var(--mu)}nav button.on{color:var(--ac);font-weight:700}nav span{display:block;font-size:1.35rem}
+.u{background:var(--ac);color:#fff;margin:8px 0 0 18%;border-radius:14px;padding:8px 12px}.b{margin:8px 4% 0 0}
+blockquote{margin:6px 0;padding-left:10px;border-left:3px solid var(--ac)}
+.row{display:flex;gap:8px;margin:8px 0}.row>*{flex:1}.v.hi{outline:2px solid #22c55e}.v.mk{border-color:#f59e0b}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.ok{background:#16a34a;color:#fff}.opt.no{background:#dc2626;color:#fff}
+textarea,input{width:100%}
+</style></head><body>
+<header>DeenGuide</header><main>
+<section id="chat" class="on"><div id="msgs"></div>
+<div class="row"><input id="q" placeholder="Ask, or tell me how you feel…" style="flex:4"><button class="p" id="send">Send</button></div>
+<button id="new" class="mu">New chat</button></section>
+<section id="today"></section>
+<section id="read"><div class="row"><select id="sur"></select><button id="cont">📍 Continue</button></div><div id="verses"></div></section>
+<section id="quiz"><div id="qbox"></div></section>
+<section id="journal"><textarea id="jt" rows="5" placeholder="What is on your heart today?"></textarea><div id="jr" class="mu"></div>
+<div class="row"><select id="jm"><option>😊 Grateful</option><option>😌 Peaceful</option><option>🌱 Hopeful</option><option selected>🤔 Reflective</option><option>😟 Anxious</option><option>😢 Sad</option></select><button class="p" id="js">Save</button></div>
+<p class="mu">Saved only on this device. Clearing the app's data erases it.</p><div id="jl"></div></section>
+</main>
+<nav id="nav"></nav><audio id="au"></audio>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+const api=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||'Error '+r.status);return r.json()};
+const inl=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
+function md(t){let o='',q=false;for(const l of E(t).split('\n')){const b=l.startsWith('&gt; ');if(q&&!b){o+='</blockquote>';q=false}
+ if(b){if(!q){o+='<blockquote>';q=true}o+='<span dir="auto">'+inl(l.slice(5))+'</span><br>';continue}
+ o+=l.startsWith('### ')?'<h3>'+inl(l.slice(4))+'</h3>':l.startsWith('- ')?'• '+inl(l.slice(2))+'<br>':inl(l)+'<br>'}return o+(q?'</blockquote>':'')}
+// ---- navigation
+const TABS=[['chat','💬','Chat'],['today','🌙','Today'],['read','📖','Read'],['quiz','🎓','Quiz'],['journal','📓','Journal']],inited={};
+$('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==id));
+ if(!inited[id]){inited[id]=1;({today,read:initRead,quiz:qsetup,journal:jrender}[id]||(()=>{}))()}}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+// ---- audio
+function play(u,cb){const a=$('#au');a.onended=cb||null;a.onerror=()=>alert('Could not load the audio. Check your internet connection.');a.src=u;a.play().catch(()=>{})}
+// ---- chat
+let tid=localStorage.dg_thread||(localStorage.dg_thread=Date.now().toString(36)+Math.random().toString(36).slice(2));
+const add=(c,h)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;$('#msgs').append(d);return d};
+async function send(){const q=$('#q').value.trim();if(!q)return;$('#q').value='';add('u',E(q));const w=add('b','⏳ …');
+ try{const r=await api('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,thread_id:tid})});w.innerHTML=md(r.text)}catch(e){w.textContent='⚠️ '+e.message}w.scrollIntoView()}
+$('#send').onclick=send;$('#q').onkeydown=e=>{if(e.key=='Enter')send()};
+$('#new').onclick=()=>{tid=localStorage.dg_thread=Date.now().toString(36)+Math.random().toString(36).slice(2);$('#msgs').innerHTML=''};
+// ---- today
+let D={};
+async function today(){const d=new Date(),p=n=>String(n).padStart(2,'0'),day=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+ try{const r=await api('/api/daily?day='+day);D={ayah:r.ayah,hadith:r.hadith};
+ $('#today').innerHTML=`<h3>${E(r.label)}</h3>`+card(r.ayah,'Ayah of the day','ayah')+card(r.hadith,'Hadith of the day','hadith')+`<p class="mu">💡 ${E(r.prompt)}</p>`}catch(e){$('#today').textContent='⚠️ '+e.message}}
+const card=(x,h,k)=>`<div class="card"><div class="mu">${h}</div><b>${E(x.title)}</b>${x.arabic?`<div class="ar" dir="rtl">${E(x.arabic)}</div>`:''}<div>${E(x.en)}</div><div class="row">${x.audio?`<button onclick="play('${E(x.audio)}')">▶ Listen</button>`:''}<button onclick="jot('${k}')">✍ Reflect</button></div></div>`;
+// ---- read & listen
+let cur=null,lr=ls.get('dg_lr',null);
+async function initRead(){try{const s=await api('/api/surahs');$('#sur').innerHTML=s.map(x=>`<option value="${x.n}">${x.n}. ${E(x.name)} · ${E(x.meaning)}</option>`).join('');
+ $('#sur').onchange=()=>load($('#sur').value);load(lr?lr.s:1,lr?lr.a:0)}catch(e){$('#verses').textContent='⚠️ '+e.message}}
+async function load(n,a){cur=await api('/api/surah/'+n);cur.n=+n;$('#sur').value=n;
+ $('#verses').innerHTML=(cur.basmala?`<div class="ar" style="text-align:center" dir="rtl">${E(cur.basmala)}</div>`:'')+cur.verses.map(v=>`<div class="card v${lr&&lr.s==n&&lr.a==v.a?' mk':''}" id="v${v.a}"><span class="mu">${n}:${v.a}</span> <button onclick="pv(${v.a})">▶</button> <button onclick="mark(${v.a})">📍</button><div class="ar" dir="rtl">${E(v.ar)}</div><div>${E(v.en)}</div></div>`).join('');
+ if(a)document.getElementById('v'+a)?.scrollIntoView({block:'center'})}
+function pv(a){const f=i=>{if(i>=cur.verses.length)return;const v=cur.verses[i];document.querySelectorAll('.v.hi').forEach(e=>e.classList.remove('hi'));const el=document.getElementById('v'+v.a);el.classList.add('hi');el.scrollIntoView({block:'center',behavior:'smooth'});play(v.audio,()=>f(i+1))};f(a-1)}
+function mark(a){lr={s:cur.n,a};ls.set('dg_lr',lr);document.querySelectorAll('.v.mk').forEach(e=>e.classList.remove('mk'));document.getElementById('v'+a).classList.add('mk')}
+$('#cont').onclick=()=>lr&&load(lr.s,lr.a);
+// ---- quiz
+let Q=[],qi=0,sc=0;
+function qsetup(){$('#qbox').innerHTML=`<div class="card"><p>Questions come from DeenGuide's verified collection.</p><select id="qc"><option value="mixed">Mixed</option><option value="quran">Quran</option><option value="hadith">Hadith</option><option value="basics">Islamic basics</option></select><button class="p" style="margin-top:8px;width:100%" onclick="qstart()">Start (10 questions)</button></div>`}
+async function qstart(){try{Q=await api('/api/quiz?n=10&category='+$('#qc').value);qi=0;sc=0;qshow()}catch(e){$('#qbox').textContent='⚠️ '+e.message}}
+function qshow(){if(qi>=Q.length){const h=ls.get('dg_quiz',[]);h.push({d:new Date().toISOString().slice(0,10),s:sc,t:Q.length});ls.set('dg_quiz',h.slice(-30));
+ $('#qbox').innerHTML=`<div class="card"><h3>🏁 ${sc}/${Q.length}</h3><p class="mu">Quizzes taken: ${h.length}</p><button class="p" onclick="qsetup()">Play again</button></div>`;return}
+ const q=Q[qi];$('#qbox').innerHTML=`<div class="card"><div class="mu">Question ${qi+1} of ${Q.length}</div><b>${E(q.prompt)}</b>${q.arabic?`<div class="ar" dir="rtl">${E(q.arabic)}</div>`:''}<p>${E(q.body)}</p>${q.choices.map((c,i)=>`<button class="opt" onclick="qans(${i})">${E(c)}</button>`).join('')}<div id="qf"></div></div>`}
+function qans(i){const q=Q[qi];document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k==q.answer)b.classList.add('ok');else if(k==i)b.classList.add('no')});if(i==q.answer)sc++;
+ $('#qf').innerHTML=`<p>${i==q.answer?'✅ Correct!':'❌ Not quite.'} ${E(q.explanation)}</p><button class="p" onclick="qi++;qshow()">Next ▶</button>`}
+// ---- journal (stored only on this device)
+let jref=null;
+function jot(k){jref=D[k];show('journal');$('#jr').textContent='📎 Attached: '+jref.title;$('#jt').focus()}
+$('#js').onclick=()=>{const t=$('#jt').value.trim();if(!t)return;const j=ls.get('dg_journal',[]);
+ j.unshift({id:Date.now(),t,m:$('#jm').value,at:new Date().toISOString().slice(0,10),r:jref&&{title:jref.title,en:jref.en}});ls.set('dg_journal',j.slice(0,1000));
+ $('#jt').value='';jref=null;$('#jr').textContent='';jrender()};
+function jrender(){$('#jl').innerHTML=ls.get('dg_journal',[]).map(e=>`<div class="card"><span class="mu">${E(e.at)} · ${E(e.m)}</span>${e.r?`<blockquote><b>${E(e.r.title)}</b><br>${E(e.r.en.slice(0,200))}</blockquote>`:''}<div>${E(e.t).replace(/\n/g,'<br>')}</div><button onclick="jdel(${e.id})">Delete</button></div>`).join('')||'<p class="mu">No entries yet.</p>'}
+function jdel(id){if(confirm('Delete this entry?')){ls.set('dg_journal',ls.get('dg_journal',[]).filter(e=>e.id!=id));jrender()}}
+show('chat');
+</script></body></html>
