@@ -110,6 +110,11 @@ def test_other_questions_are_not_story_requests(text):
     assert stories.match_question(text) is None
 
 
+def test_every_full_title_is_recognised_as_its_own_story():
+    for s in stories.load():
+        assert stories.match_question(f"Tell me the story of {s['title']}") == s["id"], s["title"]
+
+
 def test_list_requests_and_index():
     for t in ("What stories do you have?", "islamic stories", "stories of the prophets", "list of stories", "prophet stories"):
         assert stories.is_list_request(t), t

@@ -10,7 +10,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
-from . import config, ingest, llm, prompts
+from . import config, hybrid, ingest, llm, prompts
 from .schemas import DocumentProposal
 
 ALLOWED = {".pdf", ".txt", ".md"}
@@ -69,6 +69,7 @@ def index_node(state: AdminState) -> dict:
             "doc_type": prop["doc_type"], "title": prop["title"][:200]}
     docs = ingest.chunk_pages(state["pages"], state["doc_name"], meta)
     get_store("reference_docs").add_documents(docs, ids=[x.metadata["id"] for x in docs])
+    hybrid.invalidate("reference_docs")
     return {"status": f"published ({len(docs)} chunks)"}
 
 

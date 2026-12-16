@@ -14,8 +14,7 @@ PENDING_FILE = STORAGE_DIR / "pending_reviews.json"
 
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 PRIMARY_MODEL = os.getenv("PRIMARY_MODEL", "gemini-2.5-flash")
-FALLBACK_MODEL = os.getenv("FALLBACK_MODEL", "openai/gpt-4o-mini")
-FALLBACK_PROVIDER = os.getenv("FALLBACK_PROVIDER", "openrouter")
+FALLBACK_MODEL = os.getenv("FALLBACK_MODEL", "gpt-4o-mini")
 SIMULATE_PRIMARY_FAILURE = os.getenv("SIMULATE_PRIMARY_FAILURE", "0") == "1"
 REVIEWER_TOKEN = os.getenv("REVIEWER_TOKEN", "change-me")
 

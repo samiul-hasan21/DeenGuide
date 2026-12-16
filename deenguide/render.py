@@ -29,3 +29,32 @@ def render_answer(explanation: str, evs: list[dict], notes: list[str], extras: l
     parts += [x for x in (extras or []) if x]
     parts += [f"⚠️ {n}" for n in notes if n]
     return "\n\n".join(parts)
+
+
+METHOD_LABELS = {"keyword": "🔎 keyword", "vector": "🧠 meaning", "previous answer": "💬 earlier in this chat"}
+
+
+def render_transparency(conf: dict, search_info: dict, evs: list[dict]) -> str:
+    """Shows the work: confidence and why, the searches run, and how each source was found."""
+    lines = ["### How this answer was found",
+             f"**Confidence: {conf['level']} ({conf['score']}/100)**, a rule-based estimate, not a guarantee."]
+    lines += [f"- {r}" for r in conf["reasons"]]
+    queries = (search_info or {}).get("queries") or []
+    if queries:
+        lines += ["", "**Searches run:** " + " · ".join(f"“{q}”" for q in queries)]
+    if (search_info or {}).get("candidates") is not None:
+        lines.append(f"**Candidates examined:** {search_info['candidates']}"
+                     + (" (after widening the search)" if search_info.get("retried") else ""))
+    rows = []
+    for e in evs:
+        t = e.get("trace") or {}
+        if not t.get("methods"):
+            continue
+        how = " + ".join(METHOD_LABELS.get(m, m) for m in t["methods"])
+        detail = f" · rank #{t['rank']}" if t.get("rank") else ""
+        if t.get("queries"):
+            detail += f" · matched {t['found_by']}/{t['queries']} searches"
+        rows.append(f"- {e['citation']}: {how}{detail}")
+    if rows:
+        lines += ["", "**Sources:**"] + rows
+    return "\n".join(lines)

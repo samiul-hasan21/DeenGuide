@@ -21,22 +21,26 @@ STATUS = {
 }
 
 
-def stream_chat(graph, thread_id: str, question: str, filters: dict | None = None):
+def stream_chat(graph, thread_id: str, question: str, filters: dict | None = None, transparency: bool = True):
     """Yield {"type": "status", "node", "text"} while the graph runs, then one {"type": "final", "text"}."""
     cfg = {"configurable": {"thread_id": thread_id}, "run_name": "deenguide_chat",
            "tags": ["chat"], "metadata": {"thread_id": thread_id}}
     inputs = {"question": question, "messages": [HumanMessage(question)],
-              "filters": normalize_filters(filters)}
-    final = ""
+              "filters": normalize_filters(filters), "transparency": bool(transparency)}
+    final, suggestions = "", None
     for chunk in graph.stream(inputs, cfg, stream_mode="updates"):
         for node, update in chunk.items():
             if node in STATUS:
                 yield {"type": "status", "node": node, "text": STATUS[node]}
             if isinstance(update, dict) and update.get("final_text"):
                 final = update["final_text"]
-    if not final:
-        final = graph.get_state(cfg).values.get("final_text", "")
-    yield {"type": "final", "text": final}
+            if isinstance(update, dict) and update.get("suggestions") is not None:
+                suggestions = update["suggestions"]
+    if not final or suggestions is None:
+        values = graph.get_state(cfg).values
+        final = final or values.get("final_text", "")
+        suggestions = values.get("suggestions", []) if suggestions is None else suggestions
+    yield {"type": "final", "text": final, "suggestions": suggestions or []}
 
 
 def reveal_steps(text: str, words_per_step: int = 6) -> list[str]:

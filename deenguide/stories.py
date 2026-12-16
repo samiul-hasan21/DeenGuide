@@ -97,7 +97,7 @@ def match_question(text: str) -> str | None:
         return None
     t, best, best_len = _norm(text), None, 0
     for s in load():
-        for alias in s["aliases"]:
+        for alias in [*s["aliases"], s["title"]]:          # the full title too, so suggested questions always match
             a = _norm(alias)
             if len(a) > best_len and re.search(rf"(?<![a-z0-9]){re.escape(a)}(?![a-z0-9])", t):
                 best, best_len = s["id"], len(a)

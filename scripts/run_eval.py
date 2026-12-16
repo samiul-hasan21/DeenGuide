@@ -3,6 +3,7 @@
     python -m scripts.run_eval                      # all 46 cases
     python -m scripts.run_eval --only quran hadith  # categories
     python -m scripts.run_eval --simulate-outage --limit 10   # Demo 5: fallback run
+    python -m scripts.run_eval --vector-only        # same questions WITHOUT keyword search, to see what hybrid adds
 Outputs eval/results/<timestamp>[_outage].csv and .md. Fill the manual_* columns by hand.
 """
 import argparse
@@ -18,7 +19,10 @@ ap.add_argument("--only", nargs="*")
 ap.add_argument("--limit", type=int)
 ap.add_argument("--simulate-outage", action="store_true")
 ap.add_argument("--no-baseline", action="store_true")
+ap.add_argument("--vector-only", action="store_true", help="turn hybrid (keyword + meaning) search off, for comparison")
 args = ap.parse_args()
+if args.vector_only:
+    os.environ["HYBRID_SEARCH"] = "0"              # compare: run once normally, once with --vector-only
 if args.simulate_outage:
     os.environ["SIMULATE_PRIMARY_FAILURE"] = "1"   # must be set before deenguide.config is imported
 
@@ -82,7 +86,9 @@ def main():
                      "latency_s": r["latency"], "answer": r["final_text"][:700],
                      "manual_relevance_0_2": "", "manual_faithful_y_n": "", "manual_notes": ""})
     summ = summarize(scores, baseline)
-    stamp = time.strftime("%Y%m%d_%H%M%S") + ("_outage" if args.simulate_outage else "")
+    stamp = (time.strftime("%Y%m%d_%H%M%S") + ("_outage" if args.simulate_outage else "")
+             + ("_vectoronly" if args.vector_only else ""))
+    summ["search_mode"] = "vector only" if args.vector_only else "hybrid (keyword + meaning)"
     outdir = ROOT / "eval" / "results"
     outdir.mkdir(parents=True, exist_ok=True)
     with open(outdir / f"{stamp}.csv", "w", newline="", encoding="utf-8") as f:

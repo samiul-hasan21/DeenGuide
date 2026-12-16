@@ -9,7 +9,7 @@ from langchain_core.messages import AIMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
-from . import config, guardrails, llm, prompts, render, stories
+from . import config, confidence, guardrails, hybrid, llm, prompts, render, stories, suggestions
 from .filters import HADITH_COLLECTIONS, describe, is_restricted, normalize_filters
 from .retrieval import TOOLS, reciprocal_rank_fusion
 from .schemas import (ChatReply, FinalAnswer, QueryVariants, QuestionAnalysis, RetrievalGrade,
@@ -43,10 +43,19 @@ class GraphState(TypedDict, total=False):
     filters: dict               # UI source filters for THIS turn
     smalltalk: str              # kind of small talk detected by rules ('' if none)
     story: str                  # story id (or '_index') when the user asked for a story
+    search_info: dict           # queries run, candidates examined (for transparency)
+    validation: dict            # did the safety check force a rewrite / withhold?
+    confidence: dict            # {score, level, reasons}
+    suggestions: list           # contextual follow-up questions
+    transparency: bool          # show the 'how this answer was found' block
 
 
 def _evidence_block(evs: list[dict]) -> str:
     return "\n\n".join(f"[{e['id']}] ({e['citation']})\n{e['text']}" for e in evs)
+
+
+def _asked(state) -> list[str]:
+    return [str(m.content) for m in state.get("messages", []) if getattr(m, "type", "") == "human"]
 
 
 def _history(messages) -> str:
@@ -59,7 +68,8 @@ def _history(messages) -> str:
 def rewrite_node(state: GraphState) -> dict:
     q = state["question"]
     reset = {"retries": 0, "evidence": [], "preloaded_ids": [], "notes": [],
-             "answer": {}, "sufficient": False, "final_text": "", "shown": [], "smalltalk": "", "story": ""}
+             "answer": {}, "sufficient": False, "final_text": "", "shown": [], "smalltalk": "", "story": "",
+             "search_info": {}, "validation": {}, "confidence": {}, "suggestions": []}
     kind = guardrails.smalltalk_kind(q)
     if kind:                                       # greetings/thanks: no LLM, no retrieval
         return {**reset, "standalone_question": q, "smalltalk": kind}
@@ -73,7 +83,8 @@ def rewrite_node(state: GraphState) -> dict:
     res = (prompts.REWRITE | llm.structured(RewriteResult)).invoke(
         {"history": _history(state["messages"]), "question": q, "last_refs": last_refs})
     by_id = {e["id"]: e for e in prior}
-    pre = [by_id[i] for i in res.referenced_ids if i in by_id]
+    pre = [{**by_id[i], "trace": {"methods": ["previous answer"], "found_by": 0, "queries": 0, "rank": 0}}
+           for i in res.referenced_ids if i in by_id]
     return {**reset, "standalone_question": res.standalone_question or q,
             "evidence": pre, "preloaded_ids": [e["id"] for e in pre]}
 
@@ -97,7 +108,7 @@ def story_node(state: GraphState) -> dict:
     """Direct, reliable answer for story requests: the curated summary + key verses/hadith with exact references."""
     sid = state["story"]
     if sid == stories.INDEX_ID:
-        return {"final_text": stories.index_markdown()}
+        return {"final_text": stories.index_markdown(), "suggestions": suggestions.starters(_asked(state))}
     st = stories.get(sid)
     evs = render.sort_evidence(stories.evidence_for(st))
     extras = [f"📖 Read the full story, with every passage, in the **Stories** tab: *{st['title']}*."]
@@ -105,7 +116,8 @@ def story_node(state: GraphState) -> dict:
         extras.append("Also read: " + ", ".join(stories.long_hadith_titles(st)) + " (long; full text in the Stories tab).")
     extras.append("The summary above was written for DeenGuide from the sources shown; the verses and hadith are the sources.")
     text = render.render_answer(f"### 📖 {st['title']}\n\n{st['summary']}", evs, [], extras)
-    return {"final_text": text, "shown": evs, "last_refs": evs or state.get("last_refs", [])}
+    return {"final_text": text, "shown": evs, "last_refs": evs or state.get("last_refs", []),
+            "suggestions": suggestions.for_story(st, _asked(state))}
 
 
 def route_after_classify(state: GraphState) -> str:
@@ -119,13 +131,13 @@ def chitchat_node(state: GraphState) -> dict:
     other casual messages go to a small, citation-free chat prompt. Evidence memory is untouched."""
     kind = state.get("smalltalk")
     if kind:
-        return {"final_text": guardrails.SMALLTALK_REPLIES[kind]}
+        return {"final_text": guardrails.SMALLTALK_REPLIES[kind], "suggestions": suggestions.starters(_asked(state))}
     try:
         reply = (prompts.CHITCHAT | llm.structured(ChatReply)).invoke(
             {"history": _history(state["messages"]), "question": state["question"]}).reply.strip()
     except Exception:                              # never fail a hello because a model is down
         reply = ""
-    return {"final_text": reply or guardrails.SMALLTALK_REPLIES["about"]}
+    return {"final_text": reply or guardrails.SMALLTALK_REPLIES["about"], "suggestions": suggestions.starters(_asked(state))}
 
 
 def crisis_node(state: GraphState) -> dict:
@@ -145,14 +157,27 @@ def retrieve_node(state: GraphState) -> dict:
     variants = (prompts.QUERY_GEN | llm.structured(QueryVariants)).invoke({"question": q, "n": n}).queries
     queries = list(dict.fromkeys([q, a["search_query"], *variants]))
     k = config.RETRIEVAL_K * (1 + retries)
+    candidates = 0
     for col in cols:
         extra = {}
         if col == "hadith" and len(filters["hadith_collections"]) < len(HADITH_COLLECTIONS):
             extra = {"collections": filters["hadith_collections"]}
         rankings = [TOOLS[col].invoke({"query": qq, "k": k, **extra}) for qq in queries]
-        for e in reciprocal_rank_fusion(rankings)[:config.EVIDENCE_PER_COLLECTION * (1 + retries)]:
-            merged.setdefault(e["id"], e)
-    return {"evidence": list(merged.values())}
+        seen: dict[str, dict] = {}                  # how often, and by which method, each source was found
+        for ranking in rankings:
+            for e in ranking:
+                st = seen.setdefault(e["id"], {"found_by": 0, "methods": set()})
+                st["found_by"] += 1
+                st["methods"] |= set((e.get("trace") or {}).get("methods", []))
+        fused = reciprocal_rank_fusion(rankings)
+        candidates += len(fused)
+        for pos, e in enumerate(fused[:config.EVIDENCE_PER_COLLECTION * (1 + retries)], 1):
+            st = seen[e["id"]]
+            merged.setdefault(e["id"], {**e, "trace": {"methods": sorted(st["methods"]), "found_by": st["found_by"],
+                                                      "queries": len(queries), "rank": pos, "collection": col}})
+    return {"evidence": list(merged.values()),
+            "search_info": {"queries": queries, "candidates": candidates, "retried": retries > 0,
+                            "hybrid": hybrid.enabled()}}
 
 
 def grade_node(state: GraphState) -> dict:
@@ -201,6 +226,7 @@ def validate_node(state: GraphState) -> dict:
     """Citation + safety validation. One regeneration attempt with feedback before giving up."""
     ans, evs, notes = state["answer"], state["evidence"], []
     problems = _problems(ans["explanation"], evs)
+    regenerated = bool(problems)
     if problems:                                   # retry once, telling the model what was wrong
         print("[validator] attempt 1 rejected:", "; ".join(problems))
         feedback = ("Your previous explanation was rejected because " + "; ".join(problems) +
@@ -225,25 +251,39 @@ def validate_node(state: GraphState) -> dict:
         notes.append(guardrails.SCHOLAR_NOTE)
     if ans.get("safety_note"):
         notes.append(ans["safety_note"])
-    return {"answer": {**ans, "explanation": explanation}, "evidence": cited, "notes": notes}
+    return {"answer": {**ans, "explanation": explanation}, "evidence": cited, "notes": notes,
+            "validation": {"regenerated": regenerated, "withheld": bool(problems)}}
 
 
 def respond_node(state: GraphState) -> dict:
-    found = stories.stories_for_evidence(state["evidence"])
+    evs, info = state["evidence"], state.get("search_info", {})
+    found = stories.stories_for_evidence(evs)
     extras = [f"📖 More in the **Stories** tab: {', '.join(x['title'] for x in found[:3])}."] if found else []
-    text = render.render_answer(state["answer"]["explanation"], state["evidence"], state["notes"], extras)
-    return {"final_text": text, "last_refs": state["evidence"], "shown": state["evidence"]}
+    v = state.get("validation", {})
+    conf = confidence.assess(evs, classifier_conf=state["analysis"].get("confidence", 1.0),
+                             answer_conf=state["answer"].get("confidence", 0.8),
+                             retried_search=bool(info.get("retried")), regenerated=bool(v.get("regenerated")),
+                             withheld=bool(v.get("withheld")), hybrid=bool(info.get("hybrid", True)))
+    text = render.render_answer(state["answer"]["explanation"], evs, state["notes"], extras)
+    if state.get("transparency", True):
+        text += "\n\n" + render.render_transparency(conf, info, evs)
+    return {"final_text": text, "last_refs": evs, "shown": evs, "confidence": conf,
+            "suggestions": suggestions.suggest(state["analysis"]["category"], evs, found, _asked(state))}
 
 
 def insufficient_node(state: GraphState) -> dict:
     text = guardrails.NO_EVIDENCE_REPLY
+    info = state.get("search_info", {})
     f = normalize_filters(state.get("filters"))
     if is_restricted(f):
         text += (f"\n\nNote: your source filter currently searches only {describe(f)}. "
                  "Relevant material may exist in the sources you turned off.")
     if state["analysis"]["requires_human_review"]:
         text += "\n\n⚠️ " + guardrails.SCHOLAR_NOTE
-    return {"final_text": text}
+    conf = {"score": 0, "level": "Low", "reasons": ["No source was judged relevant to your question."]}
+    if state.get("transparency", True) and info:
+        text += "\n\n" + render.render_transparency(conf, info, [])
+    return {"final_text": text, "confidence": conf, "suggestions": suggestions.starters(_asked(state))}
 
 
 def finish_node(state: GraphState) -> dict:

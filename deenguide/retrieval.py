@@ -2,7 +2,7 @@
 from collections import defaultdict
 from langchain_core.documents import Document
 from langchain_core.tools import tool
-from . import config
+from . import config, hybrid
 
 
 def build_where(extra: dict | None = None) -> dict:
@@ -11,10 +11,35 @@ def build_where(extra: dict | None = None) -> dict:
     return conds[0] if len(conds) == 1 else {"$and": conds}
 
 
+def _vector_search(collection: str, query: str, k: int, flt: dict) -> list[Document]:
+    from .vectorstore import get_store
+    return get_store(collection).similarity_search(query, k=k, filter=flt)
+
+
+def _signature(collection: str):
+    """A cheap marker that changes when documents are added (so the keyword index is rebuilt)."""
+    from .vectorstore import get_store
+    store = get_store(collection)
+    try:
+        return store._collection.count()
+    except Exception:
+        return len(store.get(include=[])["ids"])
+
+
+def _all_docs(collection: str) -> list[Document]:
+    from .vectorstore import get_store
+    data = get_store(collection).get(where={"approved": True}, include=["documents", "metadatas"])
+    return [Document(page_content=t, metadata=m) for t, m in zip(data["documents"], data["metadatas"])]
+
+
 def retrieve(collection: str, query: str, k: int = config.RETRIEVAL_K,
              where: dict | None = None) -> list[Document]:
-    from .vectorstore import get_store
-    return get_store(collection).similarity_search(query, k=k, filter=build_where(where))
+    """Hybrid (keyword + meaning) search by default; HYBRID_SEARCH=0 gives vector-only."""
+    flt = build_where(where)
+    if hybrid.enabled():
+        return hybrid.search(collection, query, k, flt, vector_fn=_vector_search,
+                             signature_fn=_signature, docs_fn=_all_docs)
+    return _vector_search(collection, query, k, flt)
 
 
 def _key(item) -> str:
@@ -44,7 +69,7 @@ def to_evidence(d: Document) -> dict:
     m = d.metadata
     return {
         "id": m["id"], "source_type": m["source_type"], "citation": citation_for(m),
-        "text": d.page_content, "arabic": m.get("arabic", ""),
+        "text": d.page_content, "arabic": m.get("arabic", ""), "trace": dict(m.get("_trace", {})),
         "extra": {k: m[k] for k in ("grade", "translation_source", "source_url") if m.get(k)},
     }
 
