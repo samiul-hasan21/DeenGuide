@@ -31,6 +31,6 @@ for src, name in [("reader/quran_full.json", "quran_full"), ("quran.json", "qura
                   ("stories/stories.json", "stories"), ("quiz/basics.json", "basics"), ("quiz/vocabulary.json", "vocabulary")]:
     shutil.copy(D / src, OUT / "data" / f"{name}.json")
 
-key, model = env("GOOGLE_API_KEY"), env("PRIMARY_MODEL") or "gemini-2.5-flash"
+key, model = env("GOOGLE_API_KEY"), env("APP_MODEL") or "gemini-3.5-flash-lite"   # PRIMARY_MODEL (PC app) is not reused: models get retired
 (OUT / "config.js").write_text("window.DG_CFG=" + json.dumps({"gemini": key, "model": model}) + ";\n", encoding="utf-8")
 print(f"assets ready in {OUT}  |  chat key: {'FOUND' if key else 'MISSING (chat will say it is not set up)'}")

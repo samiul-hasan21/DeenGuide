@@ -1,527 +1,2302 @@
 [
- {
-  "id": "adam",
-  "group": "Prophets",
-  "title": "Prophet Adam",
-  "summary": "Allah announced that He would place a successor on earth, taught Adam the names of things, and the angels were told to prostrate to him. Iblis refused out of pride. Adam and his wife were placed in the garden and told to avoid one tree. Satan caused them to slip, they asked Allah for forgiveness, and He accepted their repentance before sending them down to earth.",
-  "themes": [
-   "repentance",
-   "pride",
-   "forgiveness"
-  ],
-  "passages": [
-   {
-    "title": "The creation of Adam and the test of the tree",
-    "quran": "2:30-39"
-   },
-   {
-    "title": "Iblis, the garden and Adam's repentance",
-    "quran": "7:11-25"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "adam"
-  ]
- },
- {
-  "id": "nuh",
-  "group": "Prophets",
-  "title": "Prophet Nuh (Noah)",
-  "summary": "Nuh called his people to worship Allah alone and warned them of a painful punishment, but most rejected him. He was told to build the ark, and when Allah's command came the flood overtook the disbelievers. Nuh and the believers on board were saved. His own son refused to board and was among those drowned.",
-  "themes": [
-   "perseverance",
-   "faith",
-   "obedience"
-  ],
-  "passages": [
-   {
-    "title": "Nuh calls his people, the ark and the flood",
-    "quran": "11:25-48"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "nuh",
-   "noah"
-  ]
- },
- {
-  "id": "ibrahim",
-  "group": "Prophets",
-  "title": "Prophet Ibrahim (Abraham)",
-  "summary": "Ibrahim questioned his people's worship of idols and broke them, and was thrown into a fire, which Allah made cool and safe for him. Later he was shown in a dream that he should sacrifice his son. Both submitted, and Allah ransomed the son with a great sacrifice.",
-  "themes": [
-   "tawhid",
-   "submission",
-   "trust in Allah"
-  ],
-  "passages": [
-   {
-    "title": "Ibrahim and the idols",
-    "quran": "21:51-70"
-   },
-   {
-    "title": "The great test",
-    "quran": "37:99-113"
-   }
-  ],
-  "hadith": [
-   "hadith:sahih-al-bukhari:4563"
-  ],
-  "aliases": [
-   "ibrahim",
-   "abraham"
-  ]
- },
- {
-  "id": "yusuf",
-  "group": "Prophets",
-  "title": "Prophet Yusuf (Joseph)",
-  "summary": "Yusuf told his father Yaqub of a dream in which eleven stars, the sun and the moon bowed to him. His jealous brothers threw him into a well and he was sold in Egypt. He resisted temptation, was imprisoned unjustly, interpreted dreams, and rose to be trusted with the storehouses of the land. Years later his brothers came to him, the family was reunited, and Yusuf forgave them.",
-  "themes": [
-   "patience",
-   "forgiveness",
-   "trust in Allah"
-  ],
-  "passages": [
-   {
-    "title": "The dream and the well",
-    "quran": "12:4-20"
-   },
-   {
-    "title": "In Egypt",
-    "quran": "12:21-35"
-   },
-   {
-    "title": "Prison and rise to trust",
-    "quran": "12:36-57"
-   },
-   {
-    "title": "The brothers return, and the reunion",
-    "quran": "12:58-101"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "yusuf",
-   "joseph"
-  ]
- },
- {
-  "id": "musa",
-  "group": "Prophets",
-  "title": "Prophet Musa (Moses)",
-  "summary": "Fearing for the infant Musa, his mother was inspired to place him in the river, and he was returned to her. As a man he left Egypt after a man died by his hand, reached Madyan, and there found refuge and work. At the burning bush Allah chose him and sent him to Pharaoh. When Pharaoh's people pursued the Children of Israel, the sea was split and they were saved.",
-  "themes": [
-   "trust in Allah",
-   "courage",
-   "deliverance"
-  ],
-  "passages": [
-   {
-    "title": "The infant and the river",
-    "quran": "28:7-13"
-   },
-   {
-    "title": "Leaving Egypt and Madyan",
-    "quran": "28:14-28"
-   },
-   {
-    "title": "The burning bush",
-    "quran": "28:29-35"
-   },
-   {
-    "title": "The sea is split",
-    "quran": "26:52-68"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "musa",
-   "moses"
-  ]
- },
- {
-  "id": "yunus",
-  "group": "Prophets",
-  "title": "Prophet Yunus (Jonah)",
-  "summary": "Yunus left his people and boarded a laden ship, and was swallowed by a great fish. In the darkness he called out that there is no god but Allah, glorified Him and admitted he had been among the wrongdoers. Allah rescued him, and he was sent to a great number of people who believed.",
-  "themes": [
-   "repentance",
-   "hope",
-   "dua"
-  ],
-  "passages": [
-   {
-    "title": "Yunus and the fish",
-    "quran": "37:139-148"
-   },
-   {
-    "title": "His call in the darkness",
-    "quran": "21:87-88"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "yunus",
-   "yunis",
-   "jonah"
-  ]
- },
- {
-  "id": "ayyub",
-  "group": "Prophets",
-  "title": "Prophet Ayyub (Job)",
-  "summary": "Ayyub was tried with severe hardship and called upon his Lord, saying that distress had touched him. Allah answered, removed his affliction, restored his family and gave more like them, as a mercy and a reminder. The Quran describes him as patient and an excellent servant.",
-  "themes": [
-   "patience",
-   "hope",
-   "dua"
-  ],
-  "passages": [
-   {
-    "title": "Ayyub's call and Allah's answer",
-    "quran": "21:83-84"
-   },
-   {
-    "title": "Patient and an excellent servant",
-    "quran": "38:41-44"
-   }
-  ],
-  "hadith": [
-   "hadith:sahih-al-bukhari:3391"
-  ],
-  "aliases": [
-   "ayyub",
-   "ayub",
-   "prophet job"
-  ]
- },
- {
-  "id": "sulaiman",
-  "group": "Prophets",
-  "title": "Prophet Sulaiman (Solomon)",
-  "summary": "Allah gave Sulaiman and his father Dawud knowledge. Sulaiman was taught the speech of birds and heard an ant warn its colony. His forces of jinn, men and birds were gathered before him. The hoopoe brought news of a queen and her people who worshipped the sun; after letters and a test, the queen said she submitted with Sulaiman to Allah, Lord of the worlds.",
-  "themes": [
-   "gratitude",
-   "humility",
-   "wisdom"
-  ],
-  "passages": [
-   {
-    "title": "Sulaiman, the ant and the hoopoe, and the Queen of Sheba",
-    "quran": "27:15-44"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "sulaiman",
-   "suleiman",
-   "solomon"
-  ]
- },
- {
-  "id": "zakariya_yahya",
-  "group": "Prophets",
-  "title": "Prophet Zakariya and Yahya",
-  "summary": "Zakariya, old in age and with a wife who could not bear children, called upon his Lord quietly, asking for an heir. Allah gave him the good news of Yahya, who was given judgement as a child, and was kind to his parents, and neither arrogant nor disobedient.",
-  "themes": [
-   "dua",
-   "hope",
-   "gratitude"
-  ],
-  "passages": [
-   {
-    "title": "Zakariya's quiet call",
-    "quran": "19:1-15"
-   },
-   {
-    "title": "Zakariya and the good news",
-    "quran": "3:37-41"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "zakariya",
-   "zakariyya",
-   "zechariah",
-   "yahya"
-  ]
- },
- {
-  "id": "isa_maryam",
-  "group": "Prophets",
-  "title": "Maryam and Prophet Isa (Jesus)",
-  "summary": "Maryam devoted herself to worship. Angels gave her the good news of a word from Allah, whose name is the Messiah, Isa son of Maryam. She asked how she could have a child when no man had touched her, and was told that Allah creates what He wills. Baby Isa spoke from the cradle, saying he was a servant of Allah who was given the Scripture and made a prophet.",
-  "themes": [
-   "faith",
-   "trust in Allah",
-   "miracles"
-  ],
-  "passages": [
-   {
-    "title": "The good news to Maryam",
-    "quran": "3:42-51"
-   },
-   {
-    "title": "Maryam and the birth of Isa",
-    "quran": "19:16-36"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "isa",
-   "jesus",
-   "maryam",
-   "mary"
-  ]
- },
- {
-  "id": "luqman",
-  "group": "Quranic narratives",
-  "title": "Luqman's advice to his son",
-  "summary": "Allah gave Luqman wisdom. He advised his son to be grateful to Allah and never to associate partners with Him, to be kind to his parents, to establish prayer, to enjoin what is good and forbid what is wrong, to be patient, not to be arrogant, to walk with humility and to lower his voice.",
-  "themes": [
-   "wisdom",
-   "gratitude",
-   "good character"
-  ],
-  "passages": [
-   {
-    "title": "Luqman's advice",
-    "quran": "31:12-19"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "luqman"
-  ]
- },
- {
-  "id": "kahf_cave",
-  "group": "Quranic narratives",
-  "title": "The People of the Cave",
-  "summary": "A group of young believers took refuge in a cave to protect their faith and prayed for mercy and guidance. Allah cast sleep over them for many years and then raised them, and they wondered how long they had stayed. They became a sign for people, and the Quran teaches that knowledge of their number belongs to Allah.",
-  "themes": [
-   "faith",
-   "trust in Allah",
-   "guidance"
-  ],
-  "passages": [
-   {
-    "title": "The young men in the cave",
-    "quran": "18:9-26"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "people of the cave",
-   "companions of the cave",
-   "ashab al kahf",
-   "ashab al-kahf"
-  ]
- },
- {
-  "id": "dhulqarnayn",
-  "group": "Quranic narratives",
-  "title": "Dhul-Qarnayn",
-  "summary": "Allah established Dhul-Qarnayn on earth and gave him the means to everything. He travelled to the west and to the east and dealt with people with justice. When a people complained of Gog and Magog, he built a barrier of iron and molten copper between them, saying it was a mercy from his Lord.",
-  "themes": [
-   "justice",
-   "humility",
-   "power with responsibility"
-  ],
-  "passages": [
-   {
-    "title": "The journeys of Dhul-Qarnayn",
-    "quran": "18:83-98"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "dhul qarnayn",
-   "dhul-qarnayn",
-   "dhulqarnayn",
-   "zulqarnain"
-  ]
- },
- {
-  "id": "musa_khidr",
-  "group": "Quranic narratives",
-  "title": "Musa and the servant of Allah",
-  "summary": "Musa travelled to meet a servant of Allah who had been given special knowledge, and asked to follow him in order to learn. Three events, a damaged boat, a youth who was killed and a wall repaired without payment, tested Musa's patience. The servant explained each, and said he had not done any of it on his own accord.",
-  "themes": [
-   "patience",
-   "humility in knowledge"
-  ],
-  "passages": [
-   {
+  {
+    "id": "adam",
+    "group": "Prophets",
+    "title": "Prophet Adam",
+    "summary": "Allah announced that He would place a successor on earth, taught Adam the names of things, and the angels were told to prostrate to him. Iblis refused out of pride. Adam and his wife were placed in the garden and told to avoid one tree. Satan caused them to slip, they asked Allah for forgiveness, and He accepted their repentance before sending them down to earth.",
+    "themes": [
+      "repentance",
+      "pride",
+      "forgiveness"
+    ],
+    "passages": [
+      {
+        "title": "The creation of Adam and the test of the tree",
+        "quran": "2:30-39"
+      },
+      {
+        "title": "Iblis, the garden and Adam's repentance",
+        "quran": "7:11-25"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "adam"
+    ]
+  },
+  {
+    "id": "nuh",
+    "group": "Prophets",
+    "title": "Prophet Nuh (Noah)",
+    "summary": "Nuh called his people to worship Allah alone and warned them of a painful punishment, but most rejected him. He was told to build the ark, and when Allah's command came the flood overtook the disbelievers. Nuh and the believers on board were saved. His own son refused to board and was among those drowned.",
+    "themes": [
+      "perseverance",
+      "faith",
+      "obedience"
+    ],
+    "passages": [
+      {
+        "title": "Nuh calls his people, the ark and the flood",
+        "quran": "11:25-48"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "nuh",
+      "noah"
+    ]
+  },
+  {
+    "id": "ibrahim",
+    "group": "Prophets",
+    "title": "Prophet Ibrahim (Abraham)",
+    "summary": "Ibrahim questioned his people's worship of idols and broke them, and was thrown into a fire, which Allah made cool and safe for him. Later he was shown in a dream that he should sacrifice his son. Both submitted, and Allah ransomed the son with a great sacrifice.",
+    "themes": [
+      "tawhid",
+      "submission",
+      "trust in Allah"
+    ],
+    "passages": [
+      {
+        "title": "Ibrahim and the idols",
+        "quran": "21:51-70"
+      },
+      {
+        "title": "The great test",
+        "quran": "37:99-113"
+      }
+    ],
+    "hadith": [
+      "hadith:sahih-al-bukhari:4563"
+    ],
+    "aliases": [
+      "ibrahim",
+      "abraham"
+    ]
+  },
+  {
+    "id": "yusuf",
+    "group": "Prophets",
+    "title": "Prophet Yusuf (Joseph)",
+    "summary": "Yusuf told his father Yaqub of a dream in which eleven stars, the sun and the moon bowed to him. His jealous brothers threw him into a well and he was sold in Egypt. He resisted temptation, was imprisoned unjustly, interpreted dreams, and rose to be trusted with the storehouses of the land. Years later his brothers came to him, the family was reunited, and Yusuf forgave them.",
+    "themes": [
+      "patience",
+      "forgiveness",
+      "trust in Allah"
+    ],
+    "passages": [
+      {
+        "title": "The dream and the well",
+        "quran": "12:4-20"
+      },
+      {
+        "title": "In Egypt",
+        "quran": "12:21-35"
+      },
+      {
+        "title": "Prison and rise to trust",
+        "quran": "12:36-57"
+      },
+      {
+        "title": "The brothers return, and the reunion",
+        "quran": "12:58-101"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "yusuf",
+      "joseph"
+    ]
+  },
+  {
+    "id": "musa",
+    "group": "Prophets",
+    "title": "Prophet Musa (Moses)",
+    "summary": "Fearing for the infant Musa, his mother was inspired to place him in the river, and he was returned to her. As a man he left Egypt after a man died by his hand, reached Madyan, and there found refuge and work. At the burning bush Allah chose him and sent him to Pharaoh. When Pharaoh's people pursued the Children of Israel, the sea was split and they were saved.",
+    "themes": [
+      "trust in Allah",
+      "courage",
+      "deliverance"
+    ],
+    "passages": [
+      {
+        "title": "The infant and the river",
+        "quran": "28:7-13"
+      },
+      {
+        "title": "Leaving Egypt and Madyan",
+        "quran": "28:14-28"
+      },
+      {
+        "title": "The burning bush",
+        "quran": "28:29-35"
+      },
+      {
+        "title": "The sea is split",
+        "quran": "26:52-68"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "musa",
+      "moses"
+    ]
+  },
+  {
+    "id": "yunus",
+    "group": "Prophets",
+    "title": "Prophet Yunus (Jonah)",
+    "summary": "Yunus left his people and boarded a laden ship, and was swallowed by a great fish. In the darkness he called out that there is no god but Allah, glorified Him and admitted he had been among the wrongdoers. Allah rescued him, and he was sent to a great number of people who believed.",
+    "themes": [
+      "repentance",
+      "hope",
+      "dua"
+    ],
+    "passages": [
+      {
+        "title": "Yunus and the fish",
+        "quran": "37:139-148"
+      },
+      {
+        "title": "His call in the darkness",
+        "quran": "21:87-88"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "yunus",
+      "yunis",
+      "jonah"
+    ]
+  },
+  {
+    "id": "ayyub",
+    "group": "Prophets",
+    "title": "Prophet Ayyub (Job)",
+    "summary": "Ayyub was tried with severe hardship and called upon his Lord, saying that distress had touched him. Allah answered, removed his affliction, restored his family and gave more like them, as a mercy and a reminder. The Quran describes him as patient and an excellent servant.",
+    "themes": [
+      "patience",
+      "hope",
+      "dua"
+    ],
+    "passages": [
+      {
+        "title": "Ayyub's call and Allah's answer",
+        "quran": "21:83-84"
+      },
+      {
+        "title": "Patient and an excellent servant",
+        "quran": "38:41-44"
+      }
+    ],
+    "hadith": [
+      "hadith:sahih-al-bukhari:3391"
+    ],
+    "aliases": [
+      "ayyub",
+      "ayub",
+      "prophet job"
+    ]
+  },
+  {
+    "id": "sulaiman",
+    "group": "Prophets",
+    "title": "Prophet Sulaiman (Solomon)",
+    "summary": "Allah gave Sulaiman and his father Dawud knowledge. Sulaiman was taught the speech of birds and heard an ant warn its colony. His forces of jinn, men and birds were gathered before him. The hoopoe brought news of a queen and her people who worshipped the sun; after letters and a test, the queen said she submitted with Sulaiman to Allah, Lord of the worlds.",
+    "themes": [
+      "gratitude",
+      "humility",
+      "wisdom"
+    ],
+    "passages": [
+      {
+        "title": "Sulaiman, the ant and the hoopoe, and the Queen of Sheba",
+        "quran": "27:15-44"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "sulaiman",
+      "suleiman",
+      "solomon"
+    ]
+  },
+  {
+    "id": "zakariya_yahya",
+    "group": "Prophets",
+    "title": "Prophet Zakariya and Yahya",
+    "summary": "Zakariya, old in age and with a wife who could not bear children, called upon his Lord quietly, asking for an heir. Allah gave him the good news of Yahya, who was given judgement as a child, and was kind to his parents, and neither arrogant nor disobedient.",
+    "themes": [
+      "dua",
+      "hope",
+      "gratitude"
+    ],
+    "passages": [
+      {
+        "title": "Zakariya's quiet call",
+        "quran": "19:1-15"
+      },
+      {
+        "title": "Zakariya and the good news",
+        "quran": "3:37-41"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "zakariya",
+      "zakariyya",
+      "zechariah",
+      "yahya"
+    ]
+  },
+  {
+    "id": "isa_maryam",
+    "group": "Prophets",
+    "title": "Maryam and Prophet Isa (Jesus)",
+    "summary": "Maryam devoted herself to worship. Angels gave her the good news of a word from Allah, whose name is the Messiah, Isa son of Maryam. She asked how she could have a child when no man had touched her, and was told that Allah creates what He wills. Baby Isa spoke from the cradle, saying he was a servant of Allah who was given the Scripture and made a prophet.",
+    "themes": [
+      "faith",
+      "trust in Allah",
+      "miracles"
+    ],
+    "passages": [
+      {
+        "title": "The good news to Maryam",
+        "quran": "3:42-51"
+      },
+      {
+        "title": "Maryam and the birth of Isa",
+        "quran": "19:16-36"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "isa",
+      "jesus",
+      "maryam",
+      "mary"
+    ]
+  },
+  {
+    "id": "luqman",
+    "group": "Quranic narratives",
+    "title": "Luqman's advice to his son",
+    "summary": "Allah gave Luqman wisdom. He advised his son to be grateful to Allah and never to associate partners with Him, to be kind to his parents, to establish prayer, to enjoin what is good and forbid what is wrong, to be patient, not to be arrogant, to walk with humility and to lower his voice.",
+    "themes": [
+      "wisdom",
+      "gratitude",
+      "good character"
+    ],
+    "passages": [
+      {
+        "title": "Luqman's advice",
+        "quran": "31:12-19"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "luqman"
+    ]
+  },
+  {
+    "id": "kahf_cave",
+    "group": "Quranic narratives",
+    "title": "The People of the Cave",
+    "summary": "A group of young believers took refuge in a cave to protect their faith and prayed for mercy and guidance. Allah cast sleep over them for many years and then raised them, and they wondered how long they had stayed. They became a sign for people, and the Quran teaches that knowledge of their number belongs to Allah.",
+    "themes": [
+      "faith",
+      "trust in Allah",
+      "guidance"
+    ],
+    "passages": [
+      {
+        "title": "The young men in the cave",
+        "quran": "18:9-26"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "people of the cave",
+      "companions of the cave",
+      "ashab al kahf",
+      "ashab al-kahf"
+    ]
+  },
+  {
+    "id": "dhulqarnayn",
+    "group": "Quranic narratives",
+    "title": "Dhul-Qarnayn",
+    "summary": "Allah established Dhul-Qarnayn on earth and gave him the means to everything. He travelled to the west and to the east and dealt with people with justice. When a people complained of Gog and Magog, he built a barrier of iron and molten copper between them, saying it was a mercy from his Lord.",
+    "themes": [
+      "justice",
+      "humility",
+      "power with responsibility"
+    ],
+    "passages": [
+      {
+        "title": "The journeys of Dhul-Qarnayn",
+        "quran": "18:83-98"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "dhul qarnayn",
+      "dhul-qarnayn",
+      "dhulqarnayn",
+      "zulqarnain"
+    ]
+  },
+  {
+    "id": "musa_khidr",
+    "group": "Quranic narratives",
     "title": "Musa and the servant of Allah",
-    "quran": "18:60-82"
-   }
-  ],
-  "hadith": [],
-  "aliases": [
-   "khidr",
-   "khadir",
-   "khizr",
-   "musa and khidr"
-  ]
- },
- {
-  "id": "ukhdud",
-  "group": "Quranic narratives",
-  "title": "The People of the Trench",
-  "summary": "The Quran mentions the companions of the trench, who sat by a fire full of fuel and witnessed what they did to the believers, resenting them only because they believed in Allah. A hadith tells of a young man who was sent to learn magic for a king's magician, met a monk, and was impressed by his words. It ends with the king ordering trenches dug and fire lit, and a child telling his hesitant mother to endure, for it was the Truth.",
-  "themes": [
-   "steadfastness",
-   "faith under persecution"
-  ],
-  "passages": [
-   {
-    "title": "The companions of the trench",
-    "quran": "85:1-11"
-   }
-  ],
-  "hadith": [
-   "hadith:sahih-muslim:3005"
-  ],
-  "aliases": [
-   "people of the trench",
-   "ukhdud",
-   "boy and the king",
-   "companions of the trench"
-  ]
- },
- {
-  "id": "hira",
-  "group": "Hadith stories",
-  "title": "The first revelation",
-  "summary": "Aisha describes how revelation began with true dreams, then a love of seclusion in the cave of Hira. There the angel came and told the Prophet to read. He replied that he did not know how to read, and the angel pressed him three times before the first verses of Surah Al-Alaq were revealed. He returned with his heart beating hard and went to Khadija, who took him to her cousin Waraqa bin Nawfal.",
-  "themes": [
-   "revelation",
-   "the beginning of prophethood"
-  ],
-  "passages": [
-   {
-    "title": "The first verses revealed",
-    "quran": "96:1-5"
-   }
-  ],
-  "hadith": [
-   "hadith:sahih-al-bukhari:3"
-  ],
-  "aliases": [
-   "first revelation",
-   "cave of hira",
-   "hira"
-  ]
- },
- {
-  "id": "three_cave",
-  "group": "Hadith stories",
-  "title": "The three men in the cave",
-  "summary": "Three men sheltering from rain were trapped when a rock blocked the mouth of their cave. Each prayed to Allah, mentioning a deed done only for His sake: one cared for his elderly parents, one held back from wrongdoing out of fear of Allah, and one returned a worker's wages in full. After each prayer the rock moved, until it was completely removed.",
-  "themes": [
-   "sincerity",
-   "dua",
-   "kindness to parents",
-   "honesty"
-  ],
-  "passages": [],
-  "hadith": [
-   "hadith:sahih-al-bukhari:2215"
-  ],
-  "aliases": [
-   "three men in the cave",
-   "three men trapped",
-   "three men and the rock",
-   "rock blocked the cave"
-  ]
- },
- {
-  "id": "killer_99",
-  "group": "Hadith stories",
-  "title": "The man who repented",
-  "summary": "A man from Bani Israel who had killed ninety-nine people asked a monk whether his repentance could be accepted. The monk said no, so he killed him as well. He kept asking until he was advised to go to a certain village, but death overtook him on the way. The angels of mercy and punishment disputed over him; the distances were measured, he was found a span closer to the village he was heading to, and he was forgiven.",
-  "themes": [
-   "repentance",
-   "mercy of Allah"
-  ],
-  "passages": [],
-  "hadith": [
-   "hadith:sahih-al-bukhari:3470"
-  ],
-  "aliases": [
-   "ninety nine",
-   "99 people",
-   "man who killed"
-  ]
- },
- {
-  "id": "three_tested",
-  "group": "Hadith stories",
-  "title": "The leper, the bald man and the blind man",
-  "summary": "Allah tested three men of Bani Israel: one with leprosy, one bald and one blind. An angel asked each what he wished for most, healed each and gave each property. Later the angel came as a poor traveller asking for help. The blind man acknowledged Allah's favour and told him to take whatever he needed, and the angel said that Allah was pleased with him and angry with his two companions.",
-  "themes": [
-   "gratitude",
-   "generosity"
-  ],
-  "passages": [],
-  "hadith": [
-   "hadith:sahih-al-bukhari:3464"
-  ],
-  "aliases": [
-   "leper",
-   "bald man",
-   "blind man"
-  ]
- },
- {
-  "id": "dog_well",
-  "group": "Hadith stories",
-  "title": "The woman and the thirsty dog",
-  "summary": "A prostitute passed a panting dog beside a well, close to dying of thirst. She took off her shoe, tied it to her head-cover and drew water for it. Allah forgave her because of that. A similar hadith tells of a man who gave water to a thirsty dog, and Allah thanked him and forgave him.",
-  "themes": [
-   "mercy to animals",
-   "forgiveness",
-   "small deeds"
-  ],
-  "passages": [],
-  "hadith": [
-   "hadith:sahih-al-bukhari:3321",
-   "hadith:sahih-al-bukhari:2363"
-  ],
-  "aliases": [
-   "thirsty dog",
-   "woman and the dog",
-   "prostitute and the dog"
-  ]
- },
- {
-  "id": "hijrah_cave",
-  "group": "Hadith stories",
-  "title": "The Prophet and Abu Bakr in the cave",
-  "summary": "During the migration to Madinah the Prophet and Abu Bakr hid in a cave. Abu Bakr said that if any of the pursuers looked down at his feet he would see them. The Prophet asked what Abu Bakr thought of two people whose third is Allah. The Quran says the Prophet told his companion not to grieve, for Allah was with them.",
-  "themes": [
-   "trust in Allah",
-   "friendship",
-   "reassurance"
-  ],
-  "passages": [
-   {
-    "title": "In the cave",
-    "quran": "9:40"
-   }
-  ],
-  "hadith": [
-   "hadith:sahih-al-bukhari:3653"
-  ],
-  "aliases": [
-   "abu bakr in the cave",
-   "cave of thawr",
-   "hijrah cave"
-  ]
- }
+    "summary": "Musa travelled to meet a servant of Allah who had been given special knowledge, and asked to follow him in order to learn. Three events, a damaged boat, a youth who was killed and a wall repaired without payment, tested Musa's patience. The servant explained each, and said he had not done any of it on his own accord.",
+    "themes": [
+      "patience",
+      "humility in knowledge"
+    ],
+    "passages": [
+      {
+        "title": "Musa and the servant of Allah",
+        "quran": "18:60-82"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "khidr",
+      "khadir",
+      "khizr",
+      "musa and khidr"
+    ]
+  },
+  {
+    "id": "ukhdud",
+    "group": "Quranic narratives",
+    "title": "The People of the Trench",
+    "summary": "The Quran mentions the companions of the trench, who sat by a fire full of fuel and witnessed what they did to the believers, resenting them only because they believed in Allah. A hadith tells of a young man who was sent to learn magic for a king's magician, met a monk, and was impressed by his words. It ends with the king ordering trenches dug and fire lit, and a child telling his hesitant mother to endure, for it was the Truth.",
+    "themes": [
+      "steadfastness",
+      "faith under persecution"
+    ],
+    "passages": [
+      {
+        "title": "The companions of the trench",
+        "quran": "85:1-11"
+      }
+    ],
+    "hadith": [
+      "hadith:sahih-muslim:3005"
+    ],
+    "aliases": [
+      "people of the trench",
+      "ukhdud",
+      "boy and the king",
+      "companions of the trench"
+    ]
+  },
+  {
+    "id": "hira",
+    "group": "Hadith stories",
+    "title": "The first revelation",
+    "summary": "Aisha describes how revelation began with true dreams, then a love of seclusion in the cave of Hira. There the angel came and told the Prophet to read. He replied that he did not know how to read, and the angel pressed him three times before the first verses of Surah Al-Alaq were revealed. He returned with his heart beating hard and went to Khadija, who took him to her cousin Waraqa bin Nawfal.",
+    "themes": [
+      "revelation",
+      "the beginning of prophethood"
+    ],
+    "passages": [
+      {
+        "title": "The first verses revealed",
+        "quran": "96:1-5"
+      }
+    ],
+    "hadith": [
+      "hadith:sahih-al-bukhari:3"
+    ],
+    "aliases": [
+      "first revelation",
+      "cave of hira",
+      "hira"
+    ]
+  },
+  {
+    "id": "three_cave",
+    "group": "Hadith stories",
+    "title": "The three men in the cave",
+    "summary": "Three men sheltering from rain were trapped when a rock blocked the mouth of their cave. Each prayed to Allah, mentioning a deed done only for His sake: one cared for his elderly parents, one held back from wrongdoing out of fear of Allah, and one returned a worker's wages in full. After each prayer the rock moved, until it was completely removed.",
+    "themes": [
+      "sincerity",
+      "dua",
+      "kindness to parents",
+      "honesty"
+    ],
+    "passages": [],
+    "hadith": [
+      "hadith:sahih-al-bukhari:2215"
+    ],
+    "aliases": [
+      "three men in the cave",
+      "three men trapped",
+      "three men and the rock",
+      "rock blocked the cave"
+    ]
+  },
+  {
+    "id": "killer_99",
+    "group": "Hadith stories",
+    "title": "The man who repented",
+    "summary": "A man from Bani Israel who had killed ninety-nine people asked a monk whether his repentance could be accepted. The monk said no, so he killed him as well. He kept asking until he was advised to go to a certain village, but death overtook him on the way. The angels of mercy and punishment disputed over him; the distances were measured, he was found a span closer to the village he was heading to, and he was forgiven.",
+    "themes": [
+      "repentance",
+      "mercy of Allah"
+    ],
+    "passages": [],
+    "hadith": [
+      "hadith:sahih-al-bukhari:3470"
+    ],
+    "aliases": [
+      "ninety nine",
+      "99 people",
+      "man who killed"
+    ]
+  },
+  {
+    "id": "three_tested",
+    "group": "Hadith stories",
+    "title": "The leper, the bald man and the blind man",
+    "summary": "Allah tested three men of Bani Israel: one with leprosy, one bald and one blind. An angel asked each what he wished for most, healed each and gave each property. Later the angel came as a poor traveller asking for help. The blind man acknowledged Allah's favour and told him to take whatever he needed, and the angel said that Allah was pleased with him and angry with his two companions.",
+    "themes": [
+      "gratitude",
+      "generosity"
+    ],
+    "passages": [],
+    "hadith": [
+      "hadith:sahih-al-bukhari:3464"
+    ],
+    "aliases": [
+      "leper",
+      "bald man",
+      "blind man"
+    ]
+  },
+  {
+    "id": "dog_well",
+    "group": "Hadith stories",
+    "title": "The woman and the thirsty dog",
+    "summary": "A prostitute passed a panting dog beside a well, close to dying of thirst. She took off her shoe, tied it to her head-cover and drew water for it. Allah forgave her because of that. A similar hadith tells of a man who gave water to a thirsty dog, and Allah thanked him and forgave him.",
+    "themes": [
+      "mercy to animals",
+      "forgiveness",
+      "small deeds"
+    ],
+    "passages": [],
+    "hadith": [
+      "hadith:sahih-al-bukhari:3321",
+      "hadith:sahih-al-bukhari:2363"
+    ],
+    "aliases": [
+      "thirsty dog",
+      "woman and the dog",
+      "prostitute and the dog"
+    ]
+  },
+  {
+    "id": "hijrah_cave",
+    "group": "Hadith stories",
+    "title": "The Prophet and Abu Bakr in the cave",
+    "summary": "During the migration to Madinah the Prophet and Abu Bakr hid in a cave. Abu Bakr said that if any of the pursuers looked down at his feet he would see them. The Prophet asked what Abu Bakr thought of two people whose third is Allah. The Quran says the Prophet told his companion not to grieve, for Allah was with them.",
+    "themes": [
+      "trust in Allah",
+      "friendship",
+      "reassurance"
+    ],
+    "passages": [
+      {
+        "title": "In the cave",
+        "quran": "9:40"
+      }
+    ],
+    "hadith": [
+      "hadith:sahih-al-bukhari:3653"
+    ],
+    "aliases": [
+      "abu bakr in the cave",
+      "cave of thawr",
+      "hijrah cave"
+    ]
+  },
+  {
+    "id": "hud",
+    "group": "Prophets",
+    "title": "Prophet Hud and the people of ʿAd",
+    "summary": "Hud was sent to the people of ʿAd, a strong and proud nation. He called them to worship Allah alone and to remember His favours. They called him foolish and refused, so Allah saved Hud and the believers and ended those who denied the message.",
+    "themes": [
+      "pride",
+      "gratitude",
+      "warning"
+    ],
+    "passages": [
+      {
+        "title": "Hud calls ʿAd to Allah",
+        "quran": "7:65-72"
+      },
+      {
+        "title": "Hud’s message and the people’s answer",
+        "quran": "11:50-60"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "prophet hud and the people of ʿad",
+      "hud"
+    ]
+  },
+  {
+    "id": "salih",
+    "group": "Prophets",
+    "title": "Prophet Salih and the she-camel",
+    "summary": "Salih was sent to Thamud with a clear sign: a she-camel they were told to leave to graze on Allah’s earth without harm. They hamstrung her. Salih gave them three days, then the punishment came, and Salih and the believers were saved.",
+    "themes": [
+      "signs",
+      "arrogance",
+      "warning"
+    ],
+    "passages": [
+      {
+        "title": "The sign of the she-camel",
+        "quran": "7:73-79"
+      },
+      {
+        "title": "Three days to repent",
+        "quran": "11:61-68"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "prophet salih and the she-camel",
+      "salih"
+    ]
+  },
+  {
+    "id": "lut",
+    "group": "Prophets",
+    "title": "Prophet Lut",
+    "summary": "Lut called his people away from their wrongdoing, but they refused to listen. Messengers came to him and told him to leave at night with his family, except his wife. The people were then struck by the punishment, as a lesson for later generations.",
+    "themes": [
+      "steadfastness",
+      "warning",
+      "salvation"
+    ],
+    "passages": [
+      {
+        "title": "Lut’s guests and his people",
+        "quran": "11:77-83"
+      },
+      {
+        "title": "Lut’s warning",
+        "quran": "7:80-84"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "prophet lut",
+      "lut"
+    ]
+  },
+  {
+    "id": "shuayb",
+    "group": "Prophets",
+    "title": "Prophet Shuayb and Madyan",
+    "summary": "Shuayb told the people of Madyan to worship Allah and to give full measure and weight, not to cheat people or spread corruption. Most mocked him and the chiefs threatened him. The punishment seized them, while Shuayb and the believers were saved.",
+    "themes": [
+      "honesty",
+      "justice",
+      "business"
+    ],
+    "passages": [
+      {
+        "title": "Shuayb and the people of Madyan",
+        "quran": "11:84-95"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "prophet shuayb and madyan",
+      "shuayb"
+    ]
+  },
+  {
+    "id": "ibrahim_guests",
+    "group": "Prophets",
+    "title": "Ibrahim and the honoured guests",
+    "summary": "Messengers came to Ibrahim with peace. He quickly brought them food, but they did not eat, and he felt uneasy. They reassured him, gave glad tidings of Ishaq and then Yaqub, and said they were sent to the people of Lut. Ibrahim still pleaded for them.",
+    "themes": [
+      "hospitality",
+      "glad tidings",
+      "mercy"
+    ],
+    "passages": [
+      {
+        "title": "The angels visit Ibrahim",
+        "quran": "11:69-76"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "ibrahim and the honoured guests",
+      "ibrahim guests"
+    ]
+  },
+  {
+    "id": "ibrahim_kaaba",
+    "group": "Prophets",
+    "title": "Ibrahim and Ismail raise the House",
+    "summary": "Allah tested Ibrahim with commands, and he fulfilled them. Then Ibrahim and Ismail raised the foundations of the House, asking Allah to accept it from them, to make them submissive to Him, and to send a messenger from among their descendants.",
+    "themes": [
+      "sincerity",
+      "dua",
+      "worship"
+    ],
+    "passages": [
+      {
+        "title": "Ibrahim is tested; the House is raised",
+        "quran": "2:124-129"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "ibrahim and ismail raise the house",
+      "ibrahim kaaba"
+    ]
+  },
+  {
+    "id": "ibrahim_king",
+    "group": "Prophets",
+    "title": "Ibrahim and the king who argued",
+    "summary": "A king who had been given power argued with Ibrahim about his Lord. When Ibrahim said his Lord gives life and causes death, the king claimed the same. Ibrahim replied that Allah brings the sun from the east, so let him bring it from the west, and the disbeliever was left speechless.",
+    "themes": [
+      "argument",
+      "truth",
+      "proof"
+    ],
+    "passages": [
+      {
+        "title": "The argument with the king",
+        "quran": "2:258"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "ibrahim and the king who argued",
+      "ibrahim king"
+    ]
+  },
+  {
+    "id": "ibrahim_stars",
+    "group": "Prophets",
+    "title": "Ibrahim and the star, the moon and the sun",
+    "summary": "Ibrahim questioned his father’s idols, then looked at a star, the moon and the sun. Each one set, and he said he did not love things that set. He turned his face to the Creator of the heavens and the earth, and told his people he did not fear what they associated with Allah.",
+    "themes": [
+      "reflection",
+      "tawhid",
+      "reason"
+    ],
+    "passages": [
+      {
+        "title": "Searching for the truth",
+        "quran": "6:74-83"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "ibrahim and the star, the moon and the sun",
+      "ibrahim stars"
+    ]
+  },
+  {
+    "id": "ibrahim_birds",
+    "group": "Prophets",
+    "title": "Ibrahim and the four birds",
+    "summary": "Ibrahim asked Allah to show him how He gives life to the dead. Asked if he did not believe, he said he did, but wanted his heart at ease. He was told to take four birds, place a part of them on each hill and call them, and they came to him in haste.",
+    "themes": [
+      "certainty",
+      "faith",
+      "resurrection"
+    ],
+    "passages": [
+      {
+        "title": "A request for reassurance",
+        "quran": "2:260"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "ibrahim and the four birds",
+      "ibrahim birds"
+    ]
+  },
+  {
+    "id": "dawud_jalut",
+    "group": "Prophets",
+    "title": "Talut, Jalut and Dawud",
+    "summary": "The Israelites asked their prophet for a king, and Allah appointed Talut, though some objected. At the river only a few kept faith. Facing Jalut and his army, they prayed for patience. Dawud killed Jalut, and Allah gave him kingship and wisdom.",
+    "themes": [
+      "courage",
+      "patience",
+      "leadership"
+    ],
+    "passages": [
+      {
+        "title": "Talut is chosen and tested",
+        "quran": "2:246-251"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "talut, jalut and dawud",
+      "dawud jalut"
+    ]
+  },
+  {
+    "id": "dawud_disputants",
+    "group": "Prophets",
+    "title": "Dawud and the two disputants",
+    "summary": "Two men came to Dawud in his chamber to settle a dispute: one had ninety-nine ewes and the other had only one. Dawud gave his judgement, then realised he was being tested. He asked forgiveness, fell down and turned to Allah, and Allah forgave him.",
+    "themes": [
+      "justice",
+      "repentance",
+      "humility"
+    ],
+    "passages": [
+      {
+        "title": "The case and the test",
+        "quran": "38:21-26"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "dawud and the two disputants",
+      "dawud disputants"
+    ]
+  },
+  {
+    "id": "idris",
+    "group": "Prophets",
+    "title": "Prophet Idris",
+    "summary": "The Quran mentions Idris briefly: he was a truthful man and a prophet, and Allah raised him to a high station. Little else is told in the text, so this story keeps to what the verses themselves say and does not add details from other sources.",
+    "themes": [
+      "truthfulness",
+      "honour"
+    ],
+    "passages": [
+      {
+        "title": "Idris in the Quran",
+        "quran": "19:56-57"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "prophet idris",
+      "idris"
+    ]
+  },
+  {
+    "id": "ilyas",
+    "group": "Prophets",
+    "title": "Prophet Ilyas (Elijah)",
+    "summary": "Ilyas asked his people whether they would not fear Allah, when they called upon Baal and left the best of creators. They denied him and would face punishment, except Allah’s sincere servants. Allah left praise for Ilyas among later generations.",
+    "themes": [
+      "tawhid",
+      "reminder"
+    ],
+    "passages": [
+      {
+        "title": "Ilyas and his people",
+        "quran": "37:123-132"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "prophet ilyas (elijah)",
+      "ilyas"
+    ]
+  },
+  {
+    "id": "musa_magicians",
+    "group": "Prophets",
+    "title": "Musa and Pharaoh’s magicians",
+    "summary": "Musa came to Pharaoh with clear signs, and Pharaoh’s chiefs called him a magician. The magicians were gathered, and Musa’s staff swallowed what they had faked. They fell down and believed in the Lord of Musa and Harun, and prayed to Allah for patience when Pharaoh threatened them.",
+    "themes": [
+      "truth",
+      "courage",
+      "faith"
+    ],
+    "passages": [
+      {
+        "title": "The signs and the contest",
+        "quran": "7:103-126"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "musa and pharaoh’s magicians",
+      "musa magicians"
+    ]
+  },
+  {
+    "id": "pharaoh_end",
+    "group": "Prophets",
+    "title": "The end of Pharaoh",
+    "summary": "After Bani Israel crossed the sea, Pharaoh and his army followed them. As the water overtook him, Pharaoh declared belief, but it was too late. Allah said his body would be saved as a sign for those who come after, though many people ignore Our signs.",
+    "themes": [
+      "pride",
+      "last chance",
+      "warning"
+    ],
+    "passages": [
+      {
+        "title": "Pharaoh’s last words",
+        "quran": "10:90-92"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the end of pharaoh",
+      "pharaoh end"
+    ]
+  },
+  {
+    "id": "golden_calf",
+    "group": "Prophets",
+    "title": "The golden calf",
+    "summary": "While Musa was away to meet his Lord, his people were tried, and a man named Samiri made a calf that lowed. Harun warned them, but they kept to it. Musa returned angry, questioned Harun and Samiri, and said that their God is Allah alone, whose knowledge covers everything.",
+    "themes": [
+      "idolatry",
+      "leadership",
+      "repentance"
+    ],
+    "passages": [
+      {
+        "title": "Musa returns to his people",
+        "quran": "20:83-98"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the golden calf",
+      "golden calf"
+    ]
+  },
+  {
+    "id": "cow",
+    "group": "Prophets",
+    "title": "Bani Israel and the cow",
+    "summary": "Musa told his people that Allah commands them to slaughter a cow. They kept asking questions about it, making it harder, and at last did it, though they nearly did not. Part of the cow was struck against the dead man, showing how Allah gives life.",
+    "themes": [
+      "obedience",
+      "excuses",
+      "life after death"
+    ],
+    "passages": [
+      {
+        "title": "The command to slaughter a cow",
+        "quran": "2:67-73"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "bani israel and the cow",
+      "cow"
+    ]
+  },
+  {
+    "id": "qarun",
+    "group": "Prophets",
+    "title": "Qarun and his treasures",
+    "summary": "Qarun, of Musa’s people, had treasures whose keys alone burdened a group of strong men. His people told him not to exult and to seek the Hereafter. He said it was due to his own knowledge, and Allah made the earth swallow him and his home.",
+    "themes": [
+      "wealth",
+      "arrogance",
+      "gratitude"
+    ],
+    "passages": [
+      {
+        "title": "Qarun’s wealth and downfall",
+        "quran": "28:76-82"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "qarun and his treasures",
+      "qarun"
+    ]
+  },
+  {
+    "id": "believer_pharaoh",
+    "group": "Prophets",
+    "title": "The believer from Pharaoh’s family",
+    "summary": "A man from Pharaoh’s family who hid his faith asked whether they would kill someone for saying his Lord is Allah. He reminded them of earlier nations and of the Day of Judgement. Threatened, he said he entrusted his affair to Allah, who protected him from their plots.",
+    "themes": [
+      "courage",
+      "faith",
+      "trust in Allah"
+    ],
+    "passages": [
+      {
+        "title": "The believing man speaks",
+        "quran": "40:28-45"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the believer from pharaoh’s family",
+      "believer pharaoh"
+    ]
+  },
+  {
+    "id": "asiya",
+    "group": "Prophets",
+    "title": "Asiya, the wife of Pharaoh",
+    "summary": "When Pharaoh’s household took the baby Musa from the river, Pharaoh’s wife said he would be a joy to the eye for her and for him, and asked that he not be killed. Allah also gives her as an example for believers, praying for a house with Him in Paradise.",
+    "themes": [
+      "mercy",
+      "faith",
+      "dua"
+    ],
+    "passages": [
+      {
+        "title": "The baby Musa is found",
+        "quran": "28:8-9"
+      },
+      {
+        "title": "An example for the believers",
+        "quran": "66:11"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "asiya, the wife of pharaoh",
+      "asiya"
+    ]
+  },
+  {
+    "id": "imran_wife",
+    "group": "Prophets",
+    "title": "The wife of Imran and the birth of Maryam",
+    "summary": "The wife of Imran vowed to dedicate what was in her womb to Allah. When she gave birth to a girl, she named her Maryam and sought Allah’s protection for her. Allah accepted her well, and Zakariya cared for her, finding provision in her chamber.",
+    "themes": [
+      "dua",
+      "sincerity",
+      "trust"
+    ],
+    "passages": [
+      {
+        "title": "A mother’s vow",
+        "quran": "3:35-37"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the wife of imran and the birth of maryam",
+      "imran wife"
+    ]
+  },
+  {
+    "id": "isa_disciples",
+    "group": "Prophets",
+    "title": "Isa, the disciples and the table",
+    "summary": "Allah reminds Isa of His favours: miracles by His permission, such as healing the blind and the leper and raising the dead. The disciples were inspired to believe and asked for a table from heaven. Isa told them to fear Allah, then prayed, and Allah answered with a warning.",
+    "themes": [
+      "miracles",
+      "gratitude",
+      "faith"
+    ],
+    "passages": [
+      {
+        "title": "The favours to Isa and the table",
+        "quran": "5:110-115"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "isa, the disciples and the table",
+      "isa disciples"
+    ]
+  },
+  {
+    "id": "isra",
+    "group": "Prophets",
+    "title": "The Night Journey",
+    "summary": "The Quran says Allah took His servant by night from the Sacred Mosque to the Farthest Mosque, whose surroundings He blessed, to show him some of His signs. More details of the journey are found in the hadith; this story follows only the Quran’s own words.",
+    "themes": [
+      "honour",
+      "signs",
+      "Al-Aqsa"
+    ],
+    "passages": [
+      {
+        "title": "The Night Journey",
+        "quran": "17:1"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the night journey",
+      "isra"
+    ]
+  },
+  {
+    "id": "habil_qabil",
+    "group": "Quranic narratives",
+    "title": "The two sons of Adam",
+    "summary": "Two sons of Adam each offered a sacrifice. It was accepted from one and not from the other, who threatened to kill his brother. The righteous one refused to raise his hand against him, saying Allah accepts from the God-fearing. He was killed, and Allah sent a raven to teach the killer how to bury him.",
+    "themes": [
+      "envy",
+      "taqwa",
+      "regret"
+    ],
+    "passages": [
+      {
+        "title": "The sacrifice and the crime",
+        "quran": "5:27-31"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the two sons of adam",
+      "habil qabil"
+    ]
+  },
+  {
+    "id": "garden_owners",
+    "group": "Quranic narratives",
+    "title": "The owners of the garden",
+    "summary": "The owners of a garden swore to pick its fruit in the morning, planning to keep the poor away and not saying “if Allah wills”. A calamity struck it during the night. At dawn they found it ruined, admitted their wrong and turned to Allah, hoping for something better.",
+    "themes": [
+      "arrogance",
+      "greed",
+      "repentance"
+    ],
+    "passages": [
+      {
+        "title": "The garden and its owners",
+        "quran": "68:17-33"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the owners of the garden",
+      "garden owners"
+    ]
+  },
+  {
+    "id": "two_gardens",
+    "group": "Quranic narratives",
+    "title": "The man of two gardens",
+    "summary": "A man with two fruitful gardens boasted to his companion and doubted the Hour. His companion reminded him that he was created from dust and that he should have said, “what Allah wills; there is no power but with Allah.” The gardens were ruined, and he wished he had not associated anyone with his Lord.",
+    "themes": [
+      "pride",
+      "wealth",
+      "gratitude"
+    ],
+    "passages": [
+      {
+        "title": "The parable of the two men",
+        "quran": "18:32-44"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the man of two gardens",
+      "two gardens"
+    ]
+  },
+  {
+    "id": "saba",
+    "group": "Quranic narratives",
+    "title": "The people of Saba",
+    "summary": "The people of Saba lived in a land with two gardens on either side, and were told to eat from their Lord’s provision and be grateful. They turned away, so Allah sent the flood of the dam, and replaced their gardens with bitter fruit, tamarisk and a few lote trees.",
+    "themes": [
+      "gratitude",
+      "blessing",
+      "loss"
+    ],
+    "passages": [
+      {
+        "title": "The garden and the flood",
+        "quran": "34:15-19"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the people of saba",
+      "saba"
+    ]
+  },
+  {
+    "id": "ruined_town",
+    "group": "Quranic narratives",
+    "title": "The man and the ruined town",
+    "summary": "A man passing by a town fallen in ruins wondered how Allah would bring it back to life. Allah caused him to die for a hundred years and then raised him. His food had not spoiled while his donkey had decayed. When this became clear to him, he said Allah is capable of all things.",
+    "themes": [
+      "resurrection",
+      "time",
+      "certainty"
+    ],
+    "passages": [
+      {
+        "title": "A hundred years",
+        "quran": "2:259"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the man and the ruined town",
+      "ruined town"
+    ]
+  },
+  {
+    "id": "abasa",
+    "group": "Quranic narratives",
+    "title": "The blind man and the Prophet’s frown",
+    "summary": "The Prophet frowned and turned away when a blind man came to him, while he was busy with another. Allah gently corrected him: the one who comes seeking purification and who fears Allah deserves attention, and the Quran is a reminder for whoever wishes to take it.",
+    "themes": [
+      "humility",
+      "sincerity",
+      "equality"
+    ],
+    "passages": [
+      {
+        "title": "A gentle correction",
+        "quran": "80:1-12"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the blind man and the prophet’s frown",
+      "abasa"
+    ]
+  },
+  {
+    "id": "khawla",
+    "group": "Quranic narratives",
+    "title": "The woman who pleaded her case",
+    "summary": "Allah heard the woman who argued with the Prophet about her husband and complained to Allah, and He hears the conversation between them. The surah then gives clear guidance, including an expiation, on the practice of zihar, in which a man declares his wife to be like his mother.",
+    "themes": [
+      "justice",
+      "dua",
+      "Allah hears"
+    ],
+    "passages": [
+      {
+        "title": "Allah hears her complaint",
+        "quran": "58:1-4"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the woman who pleaded her case",
+      "khawla"
+    ]
+  },
+  {
+    "id": "ifk",
+    "group": "Quranic narratives",
+    "title": "The false rumour",
+    "summary": "A false accusation was spread by a group among the believers. Allah told them not to think it bad for them, and said that when they heard it, believers should have thought well of their own and called it a clear lie. They are warned not to repeat what they have no knowledge of.",
+    "themes": [
+      "truthfulness",
+      "good opinion",
+      "speech"
+    ],
+    "passages": [
+      {
+        "title": "The rumour and the lesson",
+        "quran": "24:11-20"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the false rumour",
+      "ifk"
+    ]
+  },
+  {
+    "id": "ansar",
+    "group": "Quranic narratives",
+    "title": "The Muhajirun and the Ansar",
+    "summary": "The Quran praises the emigrants who left their homes seeking Allah’s favour, and the believers who were settled before them and love those who came to them. They find no jealousy in their hearts and prefer others over themselves, even when in need. Later believers pray for forgiveness for those before them.",
+    "themes": [
+      "brotherhood",
+      "generosity",
+      "unity"
+    ],
+    "passages": [
+      {
+        "title": "A community of generosity",
+        "quran": "59:8-10"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the muhajirun and the ansar",
+      "ansar"
+    ]
+  },
+  {
+    "id": "badr",
+    "group": "Quranic narratives",
+    "title": "The Battle of Badr",
+    "summary": "Some believers disliked going out, and wished for the unarmed party, but Allah willed to establish the truth. They asked their Lord for help, and He answered with a thousand angels in succession. He sent calm sleep and rain upon them, and cast terror into the hearts of those who disbelieved.",
+    "themes": [
+      "trust in Allah",
+      "help",
+      "tawakkul"
+    ],
+    "passages": [
+      {
+        "title": "Allah’s help at Badr",
+        "quran": "8:5-14"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the battle of badr",
+      "badr"
+    ]
+  },
+  {
+    "id": "uhud",
+    "group": "Quranic narratives",
+    "title": "The Battle of Uhud",
+    "summary": "Allah had fulfilled His promise at first, until they lost courage, disputed and disobeyed. He turned them away from their enemy to test them, yet He pardoned them. As they fled up the hill, the Messenger called them back. Allah sent distress, then calm, and pardoned them.",
+    "themes": [
+      "patience",
+      "obedience",
+      "forgiveness"
+    ],
+    "passages": [
+      {
+        "title": "The test at Uhud",
+        "quran": "3:152-155"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the battle of uhud",
+      "uhud"
+    ]
+  },
+  {
+    "id": "ahzab",
+    "group": "Quranic narratives",
+    "title": "The Confederates (the Battle of the Trench)",
+    "summary": "Allah reminds the believers of His favour when armies came against them. He sent a wind and forces they could not see. Eyes turned in fear and hearts reached the throats, and thoughts about Allah wavered. There the believers were tested and greatly shaken.",
+    "themes": [
+      "fear",
+      "faith",
+      "steadfastness"
+    ],
+    "passages": [
+      {
+        "title": "When the armies came",
+        "quran": "33:9-11"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the confederates (the battle of the trench)",
+      "ahzab"
+    ]
+  },
+  {
+    "id": "hudaybiyyah",
+    "group": "Quranic narratives",
+    "title": "The pledge under the tree",
+    "summary": "Allah was pleased with the believers when they pledged their loyalty to the Prophet under the tree. He knew what was in their hearts, sent down tranquility upon them and rewarded them with a near victory and much gain.",
+    "themes": [
+      "loyalty",
+      "tranquility",
+      "reward"
+    ],
+    "passages": [
+      {
+        "title": "Allah is pleased with the believers",
+        "quran": "48:18-19"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the pledge under the tree",
+      "hudaybiyyah"
+    ]
+  },
+  {
+    "id": "victory",
+    "group": "Quranic narratives",
+    "title": "The victory and the forgiveness",
+    "summary": "When Allah’s help and the conquest come, and people enter His religion in crowds, the Prophet is told to glorify his Lord with praise and ask His forgiveness. At the height of success, the Quran answers with humility and gratitude, because Allah is ever accepting of repentance.",
+    "themes": [
+      "humility",
+      "gratitude",
+      "istighfar"
+    ],
+    "passages": [
+      {
+        "title": "Surah An-Nasr",
+        "quran": "110:1-3"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the victory and the forgiveness",
+      "victory"
+    ]
+  },
+  {
+    "id": "abu_lahab",
+    "group": "Quranic narratives",
+    "title": "Abu Lahab and his wife",
+    "summary": "Abu Lahab is the one opponent the Quran names directly. It declares that his hands have perished and neither his wealth nor his earnings will help him. It says he will burn in a flaming fire, together with his wife, who carried firewood.",
+    "themes": [
+      "arrogance",
+      "opposition",
+      "accountability"
+    ],
+    "passages": [
+      {
+        "title": "Surah Al-Masad",
+        "quran": "111:1-5"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "abu lahab and his wife",
+      "abu lahab"
+    ]
+  },
+  {
+    "id": "elephant",
+    "group": "Quranic narratives",
+    "title": "The people of the elephant",
+    "summary": "The Quran asks whether you have not seen how your Lord dealt with the companions of the elephant. He made their plan go astray and sent flocks of birds upon them, striking them with stones of baked clay, leaving them like eaten straw.",
+    "themes": [
+      "protection",
+      "power of Allah",
+      "the Kaaba"
+    ],
+    "passages": [
+      {
+        "title": "Surah Al-Fil",
+        "quran": "105:1-5"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the people of the elephant",
+      "elephant"
+    ]
+  },
+  {
+    "id": "hunayn",
+    "group": "Quranic narratives",
+    "title": "The Day of Hunayn",
+    "summary": "Allah reminds the believers that He helped them in many places, and on the day of Hunayn, when their great numbers pleased them but did not help, and the earth seemed narrow. They turned back in flight. Then Allah sent down tranquility and unseen forces, and accepts the repentance of whom He wills.",
+    "themes": [
+      "pride",
+      "tranquility",
+      "repentance"
+    ],
+    "passages": [
+      {
+        "title": "When numbers did not help",
+        "quran": "9:25-27"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the day of hunayn",
+      "hunayn"
+    ]
+  },
+  {
+    "id": "ibrahim_father",
+    "group": "Prophets",
+    "title": "Ibrahim and his father",
+    "summary": "Ibrahim spoke gently to his father, asking why he worshipped what neither hears, sees nor helps. His father threatened him and told him to leave. Ibrahim answered with peace, said he would ask his Lord to forgive him, and withdrew from them, calling only upon Allah.",
+    "themes": [
+      "gentleness",
+      "tawhid",
+      "patience"
+    ],
+    "passages": [
+      {
+        "title": "A gentle appeal to his father",
+        "quran": "19:41-50"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "ibrahim and his father",
+      "ibrahim father"
+    ]
+  },
+  {
+    "id": "ismail",
+    "group": "Prophets",
+    "title": "Prophet Ismail",
+    "summary": "The Quran remembers Ismail as true to his promise, and as a messenger and prophet. He used to command his family to pray and to give zakah, and he was pleasing to his Lord. This story keeps to what the verses say about him.",
+    "themes": [
+      "truthfulness",
+      "prayer",
+      "family"
+    ],
+    "passages": [
+      {
+        "title": "Ismail, true to his promise",
+        "quran": "19:54-55"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "prophet ismail",
+      "ismail"
+    ]
+  },
+  {
+    "id": "yaqub_advice",
+    "group": "Prophets",
+    "title": "Yaqub’s last advice",
+    "summary": "Ibrahim and Yaqub urged their sons to hold firmly to the faith and not to die except as Muslims. At Yaqub’s deathbed he asked his sons what they would worship after him. They answered that they would worship his God and the God of his fathers, one God, to whom they submit.",
+    "themes": [
+      "legacy",
+      "tawhid",
+      "family"
+    ],
+    "passages": [
+      {
+        "title": "The deathbed question",
+        "quran": "2:132-133"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "yaqub’s last advice",
+      "yaqub advice"
+    ]
+  },
+  {
+    "id": "musa_fire",
+    "group": "Prophets",
+    "title": "Musa and the burning fire",
+    "summary": "Musa saw a fire and told his family to wait while he went to bring a brand or find guidance. He was called: take off your sandals, you are in the sacred valley of Tuwa. Allah told him to worship Him and establish prayer, gave him the staff and the white hand, and sent him to Pharaoh.",
+    "themes": [
+      "revelation",
+      "prayer",
+      "mission"
+    ],
+    "passages": [
+      {
+        "title": "The call at the fire",
+        "quran": "20:9-24"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "musa and the burning fire",
+      "musa fire"
+    ]
+  },
+  {
+    "id": "musa_mountain",
+    "group": "Prophets",
+    "title": "Musa’s forty nights and the mountain",
+    "summary": "Musa was given forty nights to meet his Lord and left Harun in charge. He asked to see Allah and was told he could not, but to look at the mountain. It crumbled and Musa fell unconscious. Then Allah chose him for His messages and words, and told him to hold firmly to the tablets.",
+    "themes": [
+      "longing",
+      "humility",
+      "revelation"
+    ],
+    "passages": [
+      {
+        "title": "Musa asks to see his Lord",
+        "quran": "7:142-145"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "musa’s forty nights and the mountain",
+      "musa mountain"
+    ]
+  },
+  {
+    "id": "sulaiman_power",
+    "group": "Prophets",
+    "title": "Sulaiman and the jinn",
+    "summary": "Allah subjected the wind to Sulaiman, made a spring of molten copper flow for him, and set some jinn to work for him by His permission. When death came to Sulaiman, only a creature eating his staff showed that he had died, and the jinn realised they would not have stayed in humiliating labour had they known the unseen.",
+    "themes": [
+      "power",
+      "gratitude",
+      "unseen"
+    ],
+    "passages": [
+      {
+        "title": "The gifts to Sulaiman",
+        "quran": "34:12-14"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "sulaiman and the jinn",
+      "sulaiman power"
+    ]
+  },
+  {
+    "id": "dawud_gifts",
+    "group": "Prophets",
+    "title": "The gifts to Dawud",
+    "summary": "Allah gave Dawud favour: the mountains and the birds glorified Him together with him, and iron was made soft for him to make armour. He was told to do good work. He is remembered as a man of strength who always turned back to Allah, and was given wisdom and decisive speech.",
+    "themes": [
+      "strength",
+      "praise",
+      "wisdom"
+    ],
+    "passages": [
+      {
+        "title": "Mountains and birds with Dawud",
+        "quran": "34:10-11"
+      },
+      {
+        "title": "Dawud, endowed with strength",
+        "quran": "38:17-20"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the gifts to dawud",
+      "dawud gifts"
+    ]
+  },
+  {
+    "id": "isa_helpers",
+    "group": "Prophets",
+    "title": "Isa and the helpers",
+    "summary": "When Isa sensed disbelief from his people, he asked who would be his helpers for Allah. The disciples said they were Allah’s helpers, believed, and bore witness that they submit. Those who disbelieved plotted, and Allah planned, and He is the best of planners.",
+    "themes": [
+      "faith",
+      "support",
+      "trust"
+    ],
+    "passages": [
+      {
+        "title": "Who will be my helpers?",
+        "quran": "3:52-55"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "isa and the helpers",
+      "isa helpers"
+    ]
+  },
+  {
+    "id": "steadfast_three",
+    "group": "Prophets",
+    "title": "Ismail, Idris and Dhul-Kifl: the steadfast",
+    "summary": "The Quran mentions Ismail, Idris and Dhul-Kifl together and says that each was among the steadfast. Allah admitted them into His mercy, for they were among the righteous. The text gives no further details, so this story stays with what the verses say.",
+    "themes": [
+      "patience",
+      "mercy"
+    ],
+    "passages": [
+      {
+        "title": "The steadfast",
+        "quran": "21:85-86"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "ismail, idris and dhul-kifl: the steadfast",
+      "steadfast three"
+    ]
+  },
+  {
+    "id": "ibrahim_dua",
+    "group": "Prophets",
+    "title": "Ibrahim’s prayer for Makkah",
+    "summary": "Ibrahim prayed that this land be made secure and that he and his sons be kept from worshipping idols. He settled some of his family in a barren valley by the Sacred House so they would establish prayer, and asked Allah to incline hearts toward them and provide for them. He also prayed for his parents and the believers.",
+    "themes": [
+      "dua",
+      "safety",
+      "family"
+    ],
+    "passages": [
+      {
+        "title": "A prayer for the land and his family",
+        "quran": "14:35-41"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "ibrahim’s prayer for makkah",
+      "ibrahim dua"
+    ]
+  },
+  {
+    "id": "hajj_call",
+    "group": "Prophets",
+    "title": "The call to Hajj",
+    "summary": "Allah showed Ibrahim the site of the House and told him not to associate anything with Him and to purify it for those who circle it, stand, bow and prostrate. He was told to call the people to Hajj, and they would come on foot and on every lean camel, from every distant pass.",
+    "themes": [
+      "pilgrimage",
+      "purity",
+      "worship"
+    ],
+    "passages": [
+      {
+        "title": "Ibrahim is told to call the people",
+        "quran": "22:26-29"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the call to hajj",
+      "hajj call"
+    ]
+  },
+  {
+    "id": "duha",
+    "group": "Prophets",
+    "title": "The morning light (Ad-Duha)",
+    "summary": "Allah swears by the morning light and the night that He has not abandoned His Messenger, and that the Hereafter is better for him. He reminds him that He found him an orphan and sheltered him, lost and guided him, poor and enriched him, and he is told to be kind to the orphan and the beggar.",
+    "themes": [
+      "comfort",
+      "gratitude",
+      "kindness"
+    ],
+    "passages": [
+      {
+        "title": "Allah has not forsaken you",
+        "quran": "93:1-11"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the morning light (ad-duha)",
+      "duha"
+    ]
+  },
+  {
+    "id": "sharh",
+    "group": "Prophets",
+    "title": "Relief after hardship",
+    "summary": "Allah reminds His Messenger that He expanded his chest, removed the burden that weighed on his back and raised his reputation. Then comes the promise, repeated twice: with hardship comes ease. When he finishes one task, he should strive again and turn to his Lord with hope.",
+    "themes": [
+      "hope",
+      "patience",
+      "ease"
+    ],
+    "passages": [
+      {
+        "title": "With hardship comes ease",
+        "quran": "94:1-8"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "relief after hardship",
+      "sharh"
+    ]
+  },
+  {
+    "id": "harun_calf",
+    "group": "Prophets",
+    "title": "Harun and the calf",
+    "summary": "Harun had told the people that they were being tested and to follow him. When Musa returned angry, he seized Harun by the head. Harun said the people had overpowered him and almost killed him, and asked not to be counted among the wrongdoers. Musa then prayed for forgiveness for himself and his brother.",
+    "themes": [
+      "leadership",
+      "brotherhood",
+      "forgiveness"
+    ],
+    "passages": [
+      {
+        "title": "Harun’s answer to Musa",
+        "quran": "20:90-94"
+      },
+      {
+        "title": "Musa and Harun",
+        "quran": "7:150-151"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "harun and the calf",
+      "harun calf"
+    ]
+  },
+  {
+    "id": "nuh_call",
+    "group": "Prophets",
+    "title": "Nuh’s call night and day",
+    "summary": "Nuh said he called his people night and day, openly and in private, but his call only made them flee. He urged them to seek forgiveness from a Forgiving Lord who would send rain and give them wealth and children. They put their fingers in their ears and persisted in pride, so Nuh prayed against the wrongdoers.",
+    "themes": [
+      "perseverance",
+      "dawah",
+      "istighfar"
+    ],
+    "passages": [
+      {
+        "title": "Nuh’s long call",
+        "quran": "71:1-28"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "nuh’s call night and day",
+      "nuh call"
+    ]
+  },
+  {
+    "id": "gentle_speech",
+    "group": "Prophets",
+    "title": "Gentle words for Pharaoh",
+    "summary": "Allah sent Musa and Harun to Pharaoh with signs and told them not to weaken in remembering Him. They were told to speak to him with gentle words, hoping that he might remember or fear. When they said they feared he would act against them, Allah said not to fear, for He was with them, hearing and seeing.",
+    "themes": [
+      "gentleness",
+      "courage",
+      "trust"
+    ],
+    "passages": [
+      {
+        "title": "Go to Pharaoh",
+        "quran": "20:42-48"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "gentle words for pharaoh",
+      "gentle speech"
+    ]
+  },
+  {
+    "id": "musa_dua",
+    "group": "Prophets",
+    "title": "Musa’s prayer before Pharaoh",
+    "summary": "Before going to Pharaoh, Musa prayed: Lord, expand my chest, ease my task, untie the knot in my tongue so that they understand my speech, and give me a helper from my family, Harun, my brother. Strengthen my back through him and let him share my task. Allah answered that his request was granted.",
+    "themes": [
+      "dua",
+      "help",
+      "brotherhood"
+    ],
+    "passages": [
+      {
+        "title": "Expand my chest",
+        "quran": "20:25-36"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "musa’s prayer before pharaoh",
+      "musa dua"
+    ]
+  },
+  {
+    "id": "holy_land",
+    "group": "Quranic narratives",
+    "title": "Bani Israel and the holy land",
+    "summary": "Musa reminded his people of Allah’s favours and told them to enter the holy land. They said a powerful people were there and they would not enter until those people left. Two God-fearing men urged them to enter through the gate, but they refused, and were left wandering for forty years.",
+    "themes": [
+      "fear",
+      "courage",
+      "consequence"
+    ],
+    "passages": [
+      {
+        "title": "The refusal to enter",
+        "quran": "5:20-26"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "bani israel and the holy land",
+      "holy land"
+    ]
+  },
+  {
+    "id": "sabbath",
+    "group": "Quranic narratives",
+    "title": "The people who broke the Sabbath",
+    "summary": "Allah tested a town by the sea whose people broke the Sabbath: fish came openly on that day and not on other days. Some warned them; others asked why they advised people Allah would destroy. When they ignored the warning, Allah saved those who forbade evil and seized the wrongdoers.",
+    "themes": [
+      "obedience",
+      "temptation",
+      "warning"
+    ],
+    "passages": [
+      {
+        "title": "The town by the sea",
+        "quran": "7:163-166"
+      },
+      {
+        "title": "A lesson for later generations",
+        "quran": "2:65-66"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the people who broke the sabbath",
+      "sabbath"
+    ]
+  },
+  {
+    "id": "desert_blessings",
+    "group": "Quranic narratives",
+    "title": "Manna, quails and the twelve springs",
+    "summary": "In the desert Allah shaded Bani Israel with clouds and sent them manna and quails, telling them to eat the good things provided. When Musa asked for water for his people, he was told to strike the rock with his staff, and twelve springs burst forth, so that every tribe knew its drinking place.",
+    "themes": [
+      "provision",
+      "gratitude",
+      "miracle"
+    ],
+    "passages": [
+      {
+        "title": "Shade, manna and quails",
+        "quran": "2:57"
+      },
+      {
+        "title": "Water from the rock",
+        "quran": "2:60"
+      },
+      {
+        "title": "The twelve springs",
+        "quran": "7:160"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "manna, quails and the twelve springs",
+      "desert blessings"
+    ]
+  },
+  {
+    "id": "dirar_mosque",
+    "group": "Quranic narratives",
+    "title": "The mosque of harm",
+    "summary": "Some people built a mosque to cause harm, to spread disbelief, to divide the believers and to serve as an outpost for those who had fought Allah and His Messenger. Allah told His Messenger never to stand in it. A mosque founded on piety from the first day is more worthy, where men love to purify themselves.",
+    "themes": [
+      "sincerity",
+      "hypocrisy",
+      "taqwa"
+    ],
+    "passages": [
+      {
+        "title": "The mosque built for harm",
+        "quran": "9:107-110"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the mosque of harm",
+      "dirar mosque"
+    ]
+  },
+  {
+    "id": "three_stayed",
+    "group": "Quranic narratives",
+    "title": "The three who were left behind",
+    "summary": "Allah turned in mercy to the Prophet, the emigrants and the helpers who followed him in the hour of hardship. He also turned to the three who were left behind, until the earth, vast as it is, felt narrow for them and their own souls felt confined. Then they understood there is no refuge from Allah except in Him.",
+    "themes": [
+      "repentance",
+      "honesty",
+      "mercy"
+    ],
+    "passages": [
+      {
+        "title": "Allah accepts their repentance",
+        "quran": "9:117-119"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the three who were left behind",
+      "three stayed"
+    ]
+  },
+  {
+    "id": "tabuk",
+    "group": "Quranic narratives",
+    "title": "The call to go out in Allah’s cause",
+    "summary": "The believers were called to march in Allah’s cause, but some clung heavily to the earth, preferring this life. Allah warned them that if they did not go, He would punish them and replace them. He reminded them how He helped His Messenger in the cave, and told the believers to go out, light or heavy, striving with their wealth and lives.",
+    "themes": [
+      "sacrifice",
+      "excuses",
+      "duty"
+    ],
+    "passages": [
+      {
+        "title": "Why do you cling to the earth?",
+        "quran": "9:38-41"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the call to go out in allah’s cause",
+      "tabuk"
+    ]
+  },
+  {
+    "id": "mubahala",
+    "group": "Quranic narratives",
+    "title": "Isa and Adam: the same example",
+    "summary": "The Quran says that Isa’s case before Allah is like Adam’s: He created him from dust and then said ‘Be’, and he was. The truth is from your Lord, so do not be among the doubters. If anyone argues after knowledge has come, they may be invited to a mutual supplication, asking that Allah’s curse fall upon the liars.",
+    "themes": [
+      "creation",
+      "truth",
+      "debate"
+    ],
+    "passages": [
+      {
+        "title": "An example like Adam",
+        "quran": "3:59-61"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "isa and adam: the same example",
+      "mubahala"
+    ]
+  },
+  {
+    "id": "decayed_bone",
+    "group": "Quranic narratives",
+    "title": "Who will give life to decayed bones?",
+    "summary": "A man argued against the resurrection, asking who could give life to bones once they have decayed. The answer is that the One who created them the first time will do so, and He knows every kind of creation. When He intends a thing, He only says to it ‘Be’, and it is.",
+    "themes": [
+      "resurrection",
+      "creation",
+      "power of Allah"
+    ],
+    "passages": [
+      {
+        "title": "The question and the answer",
+        "quran": "36:77-83"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "who will give life to decayed bones?",
+      "decayed bone"
+    ]
+  },
+  {
+    "id": "ayka",
+    "group": "Quranic narratives",
+    "title": "The people of the thicket",
+    "summary": "The people of the thicket denied the messengers. Shuayb asked whether they would not fear Allah, told them to give full measure and not to cheat, and to fear the One who created them. They called him bewitched and dared him to make pieces of the sky fall. The punishment of the day of gloom then seized them.",
+    "themes": [
+      "honesty",
+      "denial",
+      "warning"
+    ],
+    "passages": [
+      {
+        "title": "The people of the thicket",
+        "quran": "26:176-191"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the people of the thicket",
+      "ayka"
+    ]
+  },
+  {
+    "id": "iram",
+    "group": "Quranic narratives",
+    "title": "ʿAd, Thamud and Pharaoh: a reminder",
+    "summary": "The Quran asks whether you have seen how your Lord dealt with ʿAd, Iram of the lofty pillars, the like of which was never created in other lands, and with Thamud, who carved the rocks of the valley, and Pharaoh, who had stakes. They transgressed and spread corruption, so your Lord poured on them a scourge. Your Lord is ever watching.",
+    "themes": [
+      "power",
+      "corruption",
+      "accountability"
+    ],
+    "passages": [
+      {
+        "title": "Powerful nations and their end",
+        "quran": "89:6-14"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "ʿad, thamud and pharaoh: a reminder",
+      "iram"
+    ]
+  },
+  {
+    "id": "pharaoh_arrogance",
+    "group": "Quranic narratives",
+    "title": "Pharaoh’s boast",
+    "summary": "Allah called Musa in the sacred valley of Tuwa to go to Pharaoh, who had transgressed, and ask whether he wished to purify himself and be guided to fear his Lord. Musa showed him the great sign, but Pharaoh denied and disobeyed, gathered his people and said, I am your most exalted lord. Allah seized him, a lesson for whoever fears.",
+    "themes": [
+      "pride",
+      "denial",
+      "lesson"
+    ],
+    "passages": [
+      {
+        "title": "Pharaoh and the great sign",
+        "quran": "79:15-26"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "pharaoh’s boast",
+      "pharaoh arrogance"
+    ]
+  },
+  {
+    "id": "yasin_town",
+    "group": "Quranic narratives",
+    "title": "The town and the messengers",
+    "summary": "A town was sent two messengers, but denied them, so a third was sent to support them. The townspeople said they saw bad omens in them and threatened to stone them. A man came running from the farthest part of the city, urging them to follow the messengers, and was told to enter Paradise. Then one blast struck the town, and they were extinguished.",
+    "themes": [
+      "courage",
+      "advice",
+      "denial"
+    ],
+    "passages": [
+      {
+        "title": "The messengers and the man from the city",
+        "quran": "36:13-32"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the town and the messengers",
+      "yasin town"
+    ]
+  },
+  {
+    "id": "iblis_vow",
+    "group": "Quranic narratives",
+    "title": "Iblis and his vow",
+    "summary": "Allah told the angels He would create a human being from clay, and that when He had formed him they should prostrate. All did, except Iblis, who refused, saying he would not prostrate to one made of clay. He was cast out, asked for respite until the Day of Resurrection and swore to mislead people, except Allah’s sincere servants.",
+    "themes": [
+      "pride",
+      "temptation",
+      "protection"
+    ],
+    "passages": [
+      {
+        "title": "Iblis refuses",
+        "quran": "15:28-44"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "iblis and his vow",
+      "iblis vow"
+    ]
+  },
+  {
+    "id": "jinn_listen",
+    "group": "Quranic narratives",
+    "title": "The jinn who listened to the Quran",
+    "summary": "A group of jinn was directed to the Prophet and listened to the Quran. When it ended, they went back to their people as warners, saying they had heard a book sent after Musa that confirms what came before and guides to the truth. They urged their people to answer the caller to Allah and to believe in Him.",
+    "themes": [
+      "guidance",
+      "dawah",
+      "belief"
+    ],
+    "passages": [
+      {
+        "title": "The jinn listen and believe",
+        "quran": "46:29-32"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the jinn who listened to the quran",
+      "jinn listen"
+    ]
+  },
+  {
+    "id": "examples_66",
+    "group": "Quranic narratives",
+    "title": "Four women as examples",
+    "summary": "The Quran gives examples for believers and disbelievers. The wives of Nuh and Lut were married to righteous servants but betrayed them, and it did not help them before Allah. Pharaoh’s wife asked for a house in Paradise, and Maryam guarded her chastity. Faith, not family, decides one’s standing.",
+    "themes": [
+      "faith",
+      "responsibility",
+      "chastity"
+    ],
+    "passages": [
+      {
+        "title": "The wives of Nuh and Lut",
+        "quran": "66:10"
+      },
+      {
+        "title": "Pharaoh’s wife and Maryam",
+        "quran": "66:11-12"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "four women as examples",
+      "examples 66"
+    ]
+  },
+  {
+    "id": "true_dream",
+    "group": "Quranic narratives",
+    "title": "The promised entry to Makkah",
+    "summary": "Allah held back the hands of the opponents from the believers in the valley of Makkah. He sent down tranquility upon His Messenger and the believers, and kept them to the word of piety. He said He had fulfilled His Messenger’s vision in truth: they would enter the Sacred Mosque, if Allah wills, in safety.",
+    "themes": [
+      "promise",
+      "patience",
+      "peace"
+    ],
+    "passages": [
+      {
+        "title": "The vision fulfilled",
+        "quran": "48:24-27"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the promised entry to makkah",
+      "true dream"
+    ]
+  },
+  {
+    "id": "true_to_covenant",
+    "group": "Quranic narratives",
+    "title": "The men true to their covenant",
+    "summary": "Among the believers are men who were true to what they pledged to Allah. Some have fulfilled their vow by death and some are still waiting, and they have not changed in the least. Allah will reward the truthful for their truth, and punish the hypocrites if He wills or accept their repentance.",
+    "themes": [
+      "loyalty",
+      "sacrifice",
+      "truthfulness"
+    ],
+    "passages": [
+      {
+        "title": "True to their pledge",
+        "quran": "33:23-24"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the men true to their covenant",
+      "true to covenant"
+    ]
+  },
+  {
+    "id": "feeding_poor",
+    "group": "Quranic narratives",
+    "title": "Those who feed for Allah’s sake",
+    "summary": "The righteous fulfil their vows and fear a Day of harshness. They give food, though they love it themselves, to the needy, the orphan and the captive, saying they feed them only for Allah’s sake, wanting neither reward nor thanks. Allah will protect them from the evil of that Day and reward them with a garden.",
+    "themes": [
+      "generosity",
+      "sincerity",
+      "reward"
+    ],
+    "passages": [
+      {
+        "title": "Feeding for the face of Allah",
+        "quran": "76:5-12"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "those who feed for allah’s sake",
+      "feeding poor"
+    ]
+  },
+  {
+    "id": "pharaoh_plagues",
+    "group": "Quranic narratives",
+    "title": "The trials of Pharaoh’s people",
+    "summary": "Allah tried Pharaoh’s people with years of drought and shortage of fruit so they might take heed. When good came they said it was theirs; when harm came they blamed Musa. Then He sent the flood, locusts, lice, frogs and blood as clear signs, yet they stayed arrogant, and at last Allah drowned them.",
+    "themes": [
+      "warning",
+      "signs",
+      "arrogance"
+    ],
+    "passages": [
+      {
+        "title": "Signs upon signs",
+        "quran": "7:130-137"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the trials of pharaoh’s people",
+      "pharaoh plagues"
+    ]
+  },
+  {
+    "id": "arrogant_man",
+    "group": "Quranic narratives",
+    "title": "The man who thought and schemed",
+    "summary": "Allah says to leave Him with the one He created alone, and to whom He gave abundant wealth and sons. The man hoped for more and was stubborn toward Allah’s signs. He thought, plotted, frowned, scowled and turned away in arrogance, saying this is only magic. Allah warns that He will cast him into Saqar.",
+    "themes": [
+      "pride",
+      "denial",
+      "accountability"
+    ],
+    "passages": [
+      {
+        "title": "A warning to the arrogant",
+        "quran": "74:11-26"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the man who thought and schemed",
+      "arrogant man"
+    ]
+  },
+  {
+    "id": "bani_nadir",
+    "group": "Quranic narratives",
+    "title": "The expulsion of Bani Nadir",
+    "summary": "Allah is the One who expelled the disbelievers among the People of the Scripture from their homes at the first gathering. The believers did not think they would leave, and the others thought their fortresses would protect them. Allah came at them from where they did not expect and cast terror into their hearts.",
+    "themes": [
+      "trust in Allah",
+      "pride",
+      "lesson"
+    ],
+    "passages": [
+      {
+        "title": "They did not expect it",
+        "quran": "59:2-5"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the expulsion of bani nadir",
+      "bani nadir"
+    ]
+  },
+  {
+    "id": "migration_hope",
+    "group": "Quranic narratives",
+    "title": "The oppressed and the earth of Allah",
+    "summary": "Angels take the souls of those who wronged themselves by staying where they could not practise their faith, and ask where they were. They answer that they were oppressed, and are told Allah’s earth was wide enough to migrate in. The weak men, women and children without means are excused. Whoever migrates will find many places of refuge.",
+    "themes": [
+      "migration",
+      "hope",
+      "excuse"
+    ],
+    "passages": [
+      {
+        "title": "Migrating for the sake of Allah",
+        "quran": "4:97-100"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the oppressed and the earth of allah",
+      "migration hope"
+    ]
+  }
 ]

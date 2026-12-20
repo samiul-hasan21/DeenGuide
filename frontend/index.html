@@ -62,12 +62,13 @@ select{width:100%;border:1px solid var(--bd);background:var(--card);border-radiu
 /* quiz */
 .prog{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
-.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,transparent)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.opt.bad{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,transparent)}
 .score{font:700 3rem Amiri,serif;text-align:center;color:var(--gold)}
 /* journal */
 textarea{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:12px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}.toast.on{opacity:1}
 .st{font:700 1.4rem Amiri,serif;margin:6px 0 4px}.ph{font:700 1.1rem Amiri,serif;margin:20px 0 2px}.ph .mu{font:400 .8rem Figtree}
+.sin{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:10px 14px;margin:10px 0 4px}
 .sc{display:block;width:100%;text-align:left;color:inherit}.sc b{font:700 1.1rem Amiri,serif}
 .pl{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--card);border-top:1px solid var(--bd)}.pl[hidden]{display:none}.pl span{flex:1;font-size:.85rem;color:var(--mu)}
 .ov{position:fixed;inset:0;background:rgba(5,9,25,.65);display:grid;place-items:center;padding:20px;z-index:20}.ov[hidden]{display:none}
@@ -160,11 +161,11 @@ $('#cont').onclick=()=>lr?load(lr.s,lr.a):toast('No bookmark yet. Tap ★ on a v
 // stories
 let SG='all',SL=null;
 const GROUPS=[['all','All'],['Prophets','Prophets'],['Quranic narratives','Quranic narratives'],['Hadith stories','Hadith stories']];
-async function storiesInit(){const el=$('#stories');el.innerHTML='<h2 class="st">Stories</h2><div class="row" id="sgs"></div><div id="sl"><p class="mu">Loading…</p></div>';
+async function storiesInit(){const el=$('#stories');el.innerHTML='<h2 class="st">Stories</h2><div class="row" id="sgs"></div><input class="sin" id="ssq" type="search" placeholder="Search stories, e.g. patience, Musa, Badr" aria-label="Search stories"><div id="sl"><p class="mu">Loading…</p></div>';
  $('#sgs').innerHTML=GROUPS.map(g=>`<button class="chip${g[0]==SG?' on':''}" data-g="${E(g[0])}">${E(g[1])}</button>`).join('');
- $('#sgs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;SG=b.dataset.g;document.querySelectorAll('#sgs .chip').forEach(x=>x.classList.toggle('on',x==b));slist()};
+ $('#ssq').oninput=slist;$('#sgs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;SG=b.dataset.g;document.querySelectorAll('#sgs .chip').forEach(x=>x.classList.toggle('on',x==b));slist()};
  try{SL=SL||await api('/api/stories');slist()}catch(e){fail($('#sl'),e,()=>{inited.stories=0;show('stories')})}}
-const slist=()=>{$('#sl').innerHTML=SL.filter(s=>SG=='all'||s.group==SG).map(s=>`<button class="card sc" data-st="${E(s.id)}"><b>${E(s.title)}</b><div class="mu">${E(s.themes.join(' · '))}</div><div>${E(s.summary.slice(0,130))}…</div></button>`).join('')};
+const slist=()=>{const k=($('#ssq')?.value||'').trim().toLowerCase(),L=SL.filter(s=>(SG=='all'||s.group==SG)&&(!k||(s.title+' '+s.themes.join(' ')+' '+s.summary).toLowerCase().includes(k)));$('#sl').innerHTML=(L.length?'':'<p class="mu" style="text-align:center">No story matches that search.</p>')+L.map(s=>`<button class="card sc" data-st="${E(s.id)}"><b>${E(s.title)}</b><div class="mu">${E(s.themes.join(' · '))}</div><div>${E(s.summary.slice(0,130))}…</div></button>`).join('')};
 async function story(id){const el=$('#stories');el.innerHTML='<p class="mu">Loading…</p>';
  try{const s=await api('/api/story/'+encodeURIComponent(id)+'?reciter='+rc);
  el.innerHTML=`<button class="btn" id="sb">‹ All stories</button><h2 class="st" style="margin-top:12px">${E(s.title)}</h2><div class="mu">${E(s.group)} · ${E(s.themes.join(' · '))}</div><div class="quote"><b>Summary</b> (written for DeenGuide; the sources below are what counts)<br>${E(s.summary)}</div>`
@@ -180,7 +181,7 @@ async function qstart(){try{Q=await api('/api/quiz?n=10&category='+qc);qi=0;sc=0
 function qshow(){const el=$('#quiz');if(qi>=Q.length){const h=ls.get('dg_quiz',[]);h.push({d:new Date().toISOString().slice(0,10),s:sc,t:Q.length});ls.set('dg_quiz',h.slice(-30));
  el.innerHTML=`<div class="card"><div class="score">${sc}/${Q.length}</div><p class="mu" style="text-align:center">${sc>=Q.length*.8?'Excellent. Keep going.':sc>=Q.length*.5?'Good effort. Try again to beat it.':'A fine start. Read, then try again.'}</p><button class="btn p" style="width:100%" onclick="qsetup()">Play again</button></div>`;return}
  const q=Q[qi];el.innerHTML=`<div class="mu">Question ${qi+1} of ${Q.length}</div><div class="prog"><i style="width:${qi/Q.length*100}%"></i></div><div class="card"><b>${E(q.prompt)}</b>${q.arabic?`<div class="ar" dir="rtl">${E(q.arabic)}</div>`:''}<p>${E(q.body)}</p>${q.choices.map((c,i)=>`<button class="opt" onclick="qans(${i})">${E(c)}</button>`).join('')}<div id="qf"></div></div>`}
-function qans(i){const q=Q[qi];document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k==q.answer)b.classList.add('ok');else if(k==i)b.classList.add('no')});if(i==q.answer)sc++;
+function qans(i){const q=Q[qi];document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k==q.answer)b.classList.add('ok');else if(k==i)b.classList.add('bad')});if(i==q.answer)sc++;
  $('#qf').innerHTML=`<p><b>${i==q.answer?'Correct.':'Not quite.'}</b> ${E(q.explanation)}</p><button class="btn p" onclick="qi++;qshow()">${qi+1>=Q.length?'See result':'Next question'}</button>`;$('#qf').scrollIntoView({block:'nearest'})}
 // journal (this device only)
 const MOODS=['😊 Grateful','😌 Peaceful','🌱 Hopeful','🤔 Reflective','😟 Anxious','😢 Sad'];let jref=null,jm=MOODS[3],jd=0;
