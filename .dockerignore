@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.env
+storage
+tests
+eval
+*.bat
+.bat
+DEMO_GUIDE.md

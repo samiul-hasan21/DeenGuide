@@ -1,0 +1,32 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: deenguide
+    runtime: docker
+    plan: standard            # needs ~2 GB RAM (PyTorch + embedding model + Chroma) and a persistent disk
+    healthCheckPath: /healthz
+    disk:
+      name: deenguide-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      # secrets: Render asks for these when you create the service
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY    # optional fallback model; leave empty to run on Gemini alone
+        sync: false
+      - key: PRIMARY_MODEL
+        value: gemini-2.5-flash
+      - key: FALLBACK_MODEL
+        value: gpt-4o-mini
+      - key: LANGSMITH_TRACING
+        value: "false"
+      # abuse / cost protection (see api.py)
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip,x-forwarded-for
+      - key: CHAT_PER_MINUTE
+        value: "6"
+      - key: CHAT_PER_DAY
+        value: "60"
+      - key: CHAT_GLOBAL_PER_DAY
+        value: "1000"          # hard ceiling: at most this many LLM answers per 24 h, for everyone

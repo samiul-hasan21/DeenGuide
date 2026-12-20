@@ -1,92 +1,198 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f766e"><title>DeenGuide</title>
+<meta name="theme-color" content="#1c2f8f"><title>DeenGuide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f5;--card:#fff;--tx:#14201c;--mu:#5c6b65;--ac:#0f766e;--bd:#dfe5e1}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1311;--card:#171e1b;--tx:#e8efeb;--mu:#93a39b;--ac:#34d399;--bd:#26302c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(66px + env(safe-area-inset-bottom))}
-header{padding:12px 16px;font-weight:700;font-size:1.2rem;color:var(--ac)}main{max-width:720px;margin:0 auto;padding:0 12px}
+:root{--bg:#f3f5fb;--card:#fff;--ink:#12183a;--mu:#5d6585;--ac:#2a45c8;--on:#fff;--gold:#b97a0a;--bd:#dfe3f1;--hero1:#1c2f8f;--hero2:#2a45c8;--ok:#15803d;--no:#b91c1c;--r:16px}
+:root[data-t=dark]{--bg:#0a1022;--card:#121a35;--ink:#e9ecfa;--mu:#97a0c4;--ac:#8aa2ff;--on:#0a1022;--gold:#f0b44c;--bd:#232c52;--hero1:#16215c;--hero2:#24398f;--ok:#4ade80;--no:#f87171}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#0a1022;--card:#121a35;--ink:#e9ecfa;--mu:#97a0c4;--ac:#8aa2ff;--on:#0a1022;--gold:#f0b44c;--bd:#232c52;--hero1:#16215c;--hero2:#24398f;--ok:#4ade80;--no:#f87171}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.app{display:flex;flex-direction:column;height:100%;max-width:640px;margin:0 auto;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 18px 8px}
+header h1{margin:0;font:700 1.35rem Amiri,serif;letter-spacing:.2px}header h1 small{display:block;font:500 .72rem Figtree;color:var(--mu);letter-spacing:0}
+.ib{background:none;border:1px solid var(--bd);border-radius:50%;width:38px;height:38px;color:var(--mu)}
+main{flex:1;overflow-y:auto;padding:4px 16px 20px;scroll-behavior:smooth}
 section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0}
-.ar{font-family:Amiri,'Noto Naskh Arabic','Traditional Arabic',serif;font-size:1.7rem;line-height:2.2;text-align:right}
+#chat.on{display:flex;flex-direction:column;min-height:100%}
+nav{display:flex;background:var(--card);border-top:1px solid var(--bd);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;padding:6px 0 4px;font-size:.7rem;color:var(--mu);display:grid;justify-items:center;gap:2px;position:relative}
+nav button.on{color:var(--ac);font-weight:700}nav button.on::before{content:"";position:absolute;top:-5px;width:22px;height:3px;border-radius:3px;background:var(--gold)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;margin:12px 0}
 .mu{color:var(--mu);font-size:.85rem}
-button,select,textarea,input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
-button{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;border-radius:0;background:none;padding:8px 0;font-size:.7rem;color:var(--mu)}nav button.on{color:var(--ac);font-weight:700}nav span{display:block;font-size:1.35rem}
-.u{background:var(--ac);color:#fff;margin:8px 0 0 18%;border-radius:14px;padding:8px 12px}.b{margin:8px 4% 0 0}
-blockquote{margin:6px 0;padding-left:10px;border-left:3px solid var(--ac)}
-.row{display:flex;gap:8px;margin:8px 0}.row>*{flex:1}.v.hi{outline:2px solid #22c55e}.v.mk{border-color:#f59e0b}
-.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.ok{background:#16a34a;color:#fff}.opt.no{background:#dc2626;color:#fff}
-textarea,input{width:100%}
-</style></head><body>
-<header>DeenGuide</header><main>
-<section id="chat" class="on"><div id="msgs"></div>
-<div class="row"><input id="q" placeholder="Ask, or tell me how you feel…" style="flex:4"><button class="p" id="send">Send</button></div>
-<button id="new" class="mu">New chat</button></section>
+.ar{font:400 1.9rem/2.3 Amiri,'Noto Naskh Arabic',serif;text-align:right}
+.btn{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:500}
+.btn.p{background:var(--ac);border-color:var(--ac);color:var(--on)}.btn.g{background:none;border-color:rgba(255,255,255,.45);color:#fff}
+.btn:disabled{opacity:.5}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--ac)}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.hero{position:relative;overflow:hidden;color:#fff;border:0;background:linear-gradient(160deg,var(--hero1),var(--hero2));padding:20px 18px}
+.hero::before,.hero::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border:2px solid rgba(255,255,255,.12)}
+.hero::after{transform:rotate(45deg)}.hero>*{position:relative}.hero .mu{color:rgba(255,255,255,.75)}
+.hero .ar{font-size:2.1rem}
+.quote{border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin:14px 2px;color:var(--mu)}
+blockquote{margin:8px 0;padding-left:10px;border-left:3px solid var(--gold)}
+/* chat */
+#msgs{flex:1;padding-bottom:8px}
+.m{max-width:88%;margin:10px 0;padding:10px 14px;border-radius:18px;overflow-wrap:anywhere}
+.m.u{margin-left:auto;background:var(--ac);color:var(--on);border-bottom-right-radius:5px}
+.m.b{background:var(--card);border:1px solid var(--bd);border-bottom-left-radius:5px}
+.m h3{margin:.4em 0;font:700 1.05rem Amiri,serif}
+.pill{display:inline-block;font-size:.75rem;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;margin-top:6px}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mu);animation:b 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:.25}}
+.empty{text-align:center;padding:28px 8px}.empty h2{font:700 1.5rem Amiri,serif;margin:0 0 6px}.empty .sug{justify-content:center;margin-top:14px}
+.comp{position:sticky;bottom:0;background:var(--bg);padding:8px 0 4px}
+.comp .row{flex-wrap:nowrap}.comp input{flex:1;min-width:0;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:11px 16px}
+.tr{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--mu);margin:2px 4px}
+/* reader */
+.bar{position:sticky;top:-4px;z-index:2;background:var(--bg);padding:8px 0}
+select{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:10px 12px}
+.v{transition:border-color .2s,box-shadow .2s}.v.hi{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}.v.mk{border-color:var(--gold)}
+.vh{display:flex;align-items:center;gap:6px}.vh .sp{flex:1}
+.no{position:relative;width:34px;height:34px;display:grid;place-items:center;font-size:.7rem;font-weight:700;color:var(--gold)}
+.no::before,.no::after{content:"";position:absolute;width:22px;height:22px;border:1.5px solid var(--gold);border-radius:3px}.no::after{transform:rotate(45deg)}
+.sm{border:0;background:none;color:var(--mu);font-size:1.05rem;padding:6px 8px}.sm.on{color:var(--gold)}
+.bsm{text-align:center;font:400 1.8rem/2.2 Amiri,serif;margin:10px 0}
+/* quiz */
+.prog{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,transparent)}
+.score{font:700 3rem Amiri,serif;text-align:center;color:var(--gold)}
+/* journal */
+textarea{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:12px;resize:vertical}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}.toast.on{opacity:1}
+.st{font:700 1.4rem Amiri,serif;margin:6px 0 4px}.ph{font:700 1.1rem Amiri,serif;margin:20px 0 2px}.ph .mu{font:400 .8rem Figtree}
+.sc{display:block;width:100%;text-align:left;color:inherit}.sc b{font:700 1.1rem Amiri,serif}
+.pl{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--card);border-top:1px solid var(--bd)}.pl[hidden]{display:none}.pl span{flex:1;font-size:.85rem;color:var(--mu)}
+.ov{position:fixed;inset:0;background:rgba(5,9,25,.65);display:grid;place-items:center;padding:20px;z-index:20}.ov[hidden]{display:none}
+.dlg{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;max-width:420px;max-height:88vh;overflow:auto}
+.dlg h2{font:700 1.5rem Amiri,serif;margin:0 0 10px}.dlg p{margin:10px 0}.dlg a{color:var(--ac);font-weight:500}
+.err{text-align:center;padding:24px 8px;color:var(--mu)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><div class="app">
+<header><h1>DeenGuide<small id="hs">Quran &amp; Hadith companion</small></h1><div class="row" style="flex-wrap:nowrap"><button class="ib" id="ab" aria-label="About DeenGuide">i</button><button class="ib" id="th" aria-label="Switch light or dark theme">◐</button></div></header>
+<main id="main">
 <section id="today"></section>
-<section id="read"><div class="row"><select id="sur"></select><button id="cont">📍 Continue</button></div><div id="verses"></div></section>
-<section id="quiz"><div id="qbox"></div></section>
-<section id="journal"><textarea id="jt" rows="5" placeholder="What is on your heart today?"></textarea><div id="jr" class="mu"></div>
-<div class="row"><select id="jm"><option>😊 Grateful</option><option>😌 Peaceful</option><option>🌱 Hopeful</option><option selected>🤔 Reflective</option><option>😟 Anxious</option><option>😢 Sad</option></select><button class="p" id="js">Save</button></div>
-<p class="mu">Saved only on this device. Clearing the app's data erases it.</p><div id="jl"></div></section>
-</main>
-<nav id="nav"></nav><audio id="au"></audio>
+<section id="chat"><div id="msgs"></div><div class="comp"><label class="tr"><input type="checkbox" id="tr"> Show how answers were found</label>
+<div class="row"><input id="q" placeholder="Ask, or tell me how you feel…" enterkeyhint="send" autocomplete="off"><button class="btn p" id="send">Send</button></div></div></section>
+<section id="read"><h2 class="st">Read &amp; Listen</h2><div class="bar"><select id="sur" aria-label="Surah"></select><select id="rec" aria-label="Reciter" style="margin-top:8px"></select><div class="row" style="margin-top:8px"><button class="btn" id="cont">Continue where I stopped</button><label class="chip" style="margin-left:auto"><input type="checkbox" id="en" checked> Translation</label></div></div><div id="verses"></div></section>
+<section id="stories"></section>
+<section id="quiz"></section>
+<section id="journal"><div class="card"><textarea id="jt" rows="5" placeholder="What is on your heart today?"></textarea><div id="jr" class="mu"></div>
+<div class="row" id="jm" style="margin:10px 0"></div><button class="btn p" id="js">Save entry</button><p class="mu" style="margin-bottom:0">Saved only on this device. Clearing the app's data erases it.</p></div><div id="jl"></div></section>
+</main><div class="pl" id="pl" hidden><span>Recitation playing</span><button class="btn" id="pp">Pause</button><button class="btn p" id="ps">Stop</button></div><nav id="nav"></nav></div><div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt" hidden><div class="dlg">
+<h2 id="ovt">Before you begin</h2>
+<p>DeenGuide was made by <b>Samiul Hasan</b>, for one person: the brightest star of my life.</p>
+<p>I made it with care, but I am not a scholar and mistakes are possible. If you find anything incorrect, or anything that may be harmful, please forgive me, and tell me so I can correct it.</p>
+<p>For any religious ruling, please ask a qualified scholar.</p>
+<p>Contact: <a href="mailto:samiulhasan226@gmail.com">samiulhasan226@gmail.com</a></p>
+<button class="btn p" id="ok" style="width:100%">I understand</button></div></div>
+<audio id="au"></audio><div class="toast" id="toast"></div>
 <script>
-const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
-const api=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||'Error '+r.status);return r.json()};
+const BASE=window.DG_BASE||(location.protocol=='file:'?'http://localhost:8000':''),$=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const api=async(u,o)=>{if(window.DG_LOCAL)return DG_LOCAL(u,o);const r=await fetch(BASE+u,o);if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||'Error '+r.status);return r.json()};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)};
+const fail=(el,e,fn)=>{el.innerHTML=`<div class="err">${E(e.message=='Failed to fetch'?"Can't reach the server. Check your connection.":e.message)}<br><br><button class="btn" id="rt">Try again</button></div>`;el.querySelector('#rt').onclick=fn};
 const inl=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
 function md(t){let o='',q=false;for(const l of E(t).split('\n')){const b=l.startsWith('&gt; ');if(q&&!b){o+='</blockquote>';q=false}
  if(b){if(!q){o+='<blockquote>';q=true}o+='<span dir="auto">'+inl(l.slice(5))+'</span><br>';continue}
  o+=l.startsWith('### ')?'<h3>'+inl(l.slice(4))+'</h3>':l.startsWith('- ')?'• '+inl(l.slice(2))+'<br>':inl(l)+'<br>'}return o+(q?'</blockquote>':'')}
-// ---- navigation
-const TABS=[['chat','💬','Chat'],['today','🌙','Today'],['read','📖','Read'],['quiz','🎓','Quiz'],['journal','📓','Journal']],inited={};
-$('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
-function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==id));
- if(!inited[id]){inited[id]=1;({today,read:initRead,quiz:qsetup,journal:jrender}[id]||(()=>{}))()}}
+// theme
+const T=document.documentElement,setT=t=>{t?T.dataset.t=t:delete T.dataset.t};setT(ls.get('dg_theme',null));
+$('#th').onclick=()=>{const d=T.dataset.t?T.dataset.t=='dark':matchMedia('(prefers-color-scheme:dark)').matches,n=d?'light':'dark';setT(n);ls.set('dg_theme',n)};
+// nav
+const P={today:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',read:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>',stories:'<path d="M6 4h9a3 3 0 0 1 3 3v13H9a3 3 0 0 1-3-3z"/><path d="M9 8h6M9 12h6"/>',quiz:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.300l6-.7z"/>',journal:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13 7l4 4"/>'};
+const TABS=[['today','Today'],['chat','Chat'],['read','Read'],['stories','Stories'],['quiz','Quiz'],['journal','Journal']],inited={};
+$('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}"><svg class="i" viewBox="0 0 24 24">${P[t[0]]}</svg>${t[1]}</button>`).join('');
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==id));$('#main').scrollTop=0;
+ if(!inited[id]){inited[id]=1;({today,chat:chatInit,read:initRead,stories:storiesInit,quiz:qsetup,journal:jrender}[id])()}}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
-// ---- audio
-function play(u,cb){const a=$('#au');a.onended=cb||null;a.onerror=()=>alert('Could not load the audio. Check your internet connection.');a.src=u;a.play().catch(()=>{})}
-// ---- chat
-let tid=localStorage.dg_thread||(localStorage.dg_thread=Date.now().toString(36)+Math.random().toString(36).slice(2));
-const add=(c,h)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;$('#msgs').append(d);return d};
-async function send(){const q=$('#q').value.trim();if(!q)return;$('#q').value='';add('u',E(q));const w=add('b','⏳ …');
- try{const r=await api('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,thread_id:tid})});w.innerHTML=md(r.text)}catch(e){w.textContent='⚠️ '+e.message}w.scrollIntoView()}
-$('#send').onclick=send;$('#q').onkeydown=e=>{if(e.key=='Enter')send()};
-$('#new').onclick=()=>{tid=localStorage.dg_thread=Date.now().toString(36)+Math.random().toString(36).slice(2);$('#msgs').innerHTML=''};
-// ---- today
+// audio
+function play(u,cb){const a=$('#au');a.onended=cb||stopAudio;a.onerror=()=>{toast('Could not load the audio. Check your internet connection.');stopAudio()};a.src=u;$('#pl').hidden=false;$('#pp').textContent='Pause';a.play().catch(()=>{})}
+function stopAudio(){const a=$('#au');a.onended=a.onerror=null;a.pause();a.removeAttribute('src');a.load();$('#pl').hidden=true;document.querySelectorAll('.v.hi').forEach(e=>e.classList.remove('hi'))}
+$('#ps').onclick=stopAudio;$('#pp').onclick=()=>{const a=$('#au');if(a.paused){a.play();$('#pp').textContent='Pause'}else{a.pause();$('#pp').textContent='Resume'}};
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p)play(p.dataset.play);const j=e.target.closest('[data-jot]');if(j)jot(j.dataset.jot);const s=e.target.closest('[data-s]');if(s)send(s.dataset.s);const st=e.target.closest('[data-st]');if(st)story(st.dataset.st)});
+// today
 let D={};
-async function today(){const d=new Date(),p=n=>String(n).padStart(2,'0'),day=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
- try{const r=await api('/api/daily?day='+day);D={ayah:r.ayah,hadith:r.hadith};
- $('#today').innerHTML=`<h3>${E(r.label)}</h3>`+card(r.ayah,'Ayah of the day','ayah')+card(r.hadith,'Hadith of the day','hadith')+`<p class="mu">💡 ${E(r.prompt)}</p>`}catch(e){$('#today').textContent='⚠️ '+e.message}}
-const card=(x,h,k)=>`<div class="card"><div class="mu">${h}</div><b>${E(x.title)}</b>${x.arabic?`<div class="ar" dir="rtl">${E(x.arabic)}</div>`:''}<div>${E(x.en)}</div><div class="row">${x.audio?`<button onclick="play('${E(x.audio)}')">▶ Listen</button>`:''}<button onclick="jot('${k}')">✍ Reflect</button></div></div>`;
-// ---- read & listen
-let cur=null,lr=ls.get('dg_lr',null);
+async function today(){const el=$('#today'),d=new Date(),p=n=>String(n).padStart(2,'0'),day=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+ el.innerHTML='<p class="mu">Loading…</p>';
+ try{const r=await api('/api/daily?day='+day);D={ayah:r.ayah,hadith:r.hadith};$('#hs').textContent=r.label;
+ el.innerHTML=`<div class="card hero"><div class="mu">Ayah of the day · ${E(r.ayah.title)}</div>${r.ayah.arabic?`<div class="ar" dir="rtl">${E(r.ayah.arabic)}</div>`:''}<div>${E(r.ayah.en)}</div><div class="row" style="margin-top:12px">${r.ayah.audio?`<button class="btn g" data-play="${E(r.ayah.audio)}">Listen</button>`:''}<button class="btn g" data-jot="ayah">Reflect on this</button></div></div>
+ <div class="quote">${E(r.prompt)}</div>
+ <div class="card"><div class="mu">Hadith of the day · ${E(r.hadith.title)}</div>${r.hadith.arabic?`<div class="ar" dir="rtl" style="font-size:1.5rem">${E(r.hadith.arabic)}</div>`:''}<div>${E(r.hadith.en)}</div><div class="row" style="margin-top:10px"><button class="btn" data-jot="hadith">Reflect on this</button></div></div>`}catch(e){fail(el,e,()=>{inited.today=0;show('today')})}}
+// chat
+let tid=localStorage.dg_thread||(localStorage.dg_thread=Date.now().toString(36)+Math.random().toString(36).slice(2)),busy=false;
+const START=['How can I find patience?','I feel anxious today','Tell me the story of Prophet Yusuf'];
+function chatInit(){$('#msgs').innerHTML=`<div class="empty"><h2>Ask anything</h2><div class="mu">Answers come from the Quran and verified hadith, with sources.<br>You can also just tell me how you feel.</div><div class="sug">${START.map(s=>`<button class="chip" data-s="${E(s)}">${E(s)}</button>`).join('')}</div><p><button class="btn" id="new">Start a new conversation</button></p></div>`;$('#new').onclick=()=>{tid=localStorage.dg_thread=Date.now().toString(36)+Math.random().toString(36).slice(2);chatInit()}}
+const add=(c,h)=>{const d=document.createElement('div');d.className='m '+c;d.innerHTML=h;$('#msgs').append(d);d.scrollIntoView({block:'end'});return d};
+const conf=c=>{if(!c)return'';const l=String(c.level||c.label||'');return l?`<div><span class="pill" title="${E((c.reasons||[]).join(' · '))}">${E(/confid/i.test(l)?l:l+' confidence')}</span></div>`:''};
+async function send(text){const q=(text??$('#q').value).trim();if(!q||busy)return;busy=true;$('#send').disabled=true;$('#q').value='';document.querySelector('#msgs .empty')?.remove();document.querySelectorAll('.sug').forEach(s=>s.remove());
+ add('u',E(q));const w=add('b','<span class="dots"><span></span><span></span><span></span></span>');
+ try{const r=await api('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,thread_id:tid,transparency:$('#tr').checked})});
+ const sg=(r.suggestions||[]).map(s=>typeof s=='string'?s:s.text||s.question||'').filter(Boolean);
+ w.innerHTML=md(r.text)+conf(r.confidence)+(sg.length?`<div class="sug">${sg.map(s=>`<button class="chip" data-s="${E(s)}">${E(s)}</button>`).join('')}</div>`:'')}
+ catch(e){w.textContent=e.message=='Failed to fetch'?"Can't reach the server. Check your connection and try again.":e.message}
+ busy=false;$('#send').disabled=false;w.scrollIntoView({block:'end'})}
+$('#send').onclick=()=>send();$('#q').onkeydown=e=>{if(e.key=='Enter')send()};$('#tr').checked=ls.get('dg_trace',false);$('#tr').onchange=e=>ls.set('dg_trace',e.target.checked);
+// read
+const RECS=[['alafasy','Mishary Rashid Alafasy'],['husary','Mahmoud Khalil Al-Husary'],['abdulbasit','Abdul Basit (Murattal)'],['minshawy','Mohamed Siddiq Al-Minshawy (Murattal)'],['sudais','Abdurrahman As-Sudais'],['shuraym','Saood Ash-Shuraym']];
+let rc=ls.get('dg_rec','alafasy');if(!RECS.some(r=>r[0]==rc))rc='alafasy';
+$('#rec').innerHTML=RECS.map(r=>`<option value="${r[0]}">${E(r[1])}</option>`).join('');$('#rec').value=rc;
+$('#rec').onchange=()=>{rc=$('#rec').value;ls.set('dg_rec',rc);if(cur)load(cur.n)};
+let cur=null,lr=ls.get('dg_lr',null);$('#en').checked=ls.get('dg_en',true);
 async function initRead(){try{const s=await api('/api/surahs');$('#sur').innerHTML=s.map(x=>`<option value="${x.n}">${x.n}. ${E(x.name)} · ${E(x.meaning)}</option>`).join('');
- $('#sur').onchange=()=>load($('#sur').value);load(lr?lr.s:1,lr?lr.a:0)}catch(e){$('#verses').textContent='⚠️ '+e.message}}
-async function load(n,a){cur=await api('/api/surah/'+n);cur.n=+n;$('#sur').value=n;
- $('#verses').innerHTML=(cur.basmala?`<div class="ar" style="text-align:center" dir="rtl">${E(cur.basmala)}</div>`:'')+cur.verses.map(v=>`<div class="card v${lr&&lr.s==n&&lr.a==v.a?' mk':''}" id="v${v.a}"><span class="mu">${n}:${v.a}</span> <button onclick="pv(${v.a})">▶</button> <button onclick="mark(${v.a})">📍</button><div class="ar" dir="rtl">${E(v.ar)}</div><div>${E(v.en)}</div></div>`).join('');
- if(a)document.getElementById('v'+a)?.scrollIntoView({block:'center'})}
-function pv(a){const f=i=>{if(i>=cur.verses.length)return;const v=cur.verses[i];document.querySelectorAll('.v.hi').forEach(e=>e.classList.remove('hi'));const el=document.getElementById('v'+v.a);el.classList.add('hi');el.scrollIntoView({block:'center',behavior:'smooth'});play(v.audio,()=>f(i+1))};f(a-1)}
-function mark(a){lr={s:cur.n,a};ls.set('dg_lr',lr);document.querySelectorAll('.v.mk').forEach(e=>e.classList.remove('mk'));document.getElementById('v'+a).classList.add('mk')}
-$('#cont').onclick=()=>lr&&load(lr.s,lr.a);
-// ---- quiz
-let Q=[],qi=0,sc=0;
-function qsetup(){$('#qbox').innerHTML=`<div class="card"><p>Questions come from DeenGuide's verified collection.</p><select id="qc"><option value="mixed">Mixed</option><option value="quran">Quran</option><option value="hadith">Hadith</option><option value="basics">Islamic basics</option></select><button class="p" style="margin-top:8px;width:100%" onclick="qstart()">Start (10 questions)</button></div>`}
-async function qstart(){try{Q=await api('/api/quiz?n=10&category='+$('#qc').value);qi=0;sc=0;qshow()}catch(e){$('#qbox').textContent='⚠️ '+e.message}}
-function qshow(){if(qi>=Q.length){const h=ls.get('dg_quiz',[]);h.push({d:new Date().toISOString().slice(0,10),s:sc,t:Q.length});ls.set('dg_quiz',h.slice(-30));
- $('#qbox').innerHTML=`<div class="card"><h3>🏁 ${sc}/${Q.length}</h3><p class="mu">Quizzes taken: ${h.length}</p><button class="p" onclick="qsetup()">Play again</button></div>`;return}
- const q=Q[qi];$('#qbox').innerHTML=`<div class="card"><div class="mu">Question ${qi+1} of ${Q.length}</div><b>${E(q.prompt)}</b>${q.arabic?`<div class="ar" dir="rtl">${E(q.arabic)}</div>`:''}<p>${E(q.body)}</p>${q.choices.map((c,i)=>`<button class="opt" onclick="qans(${i})">${E(c)}</button>`).join('')}<div id="qf"></div></div>`}
+ $('#sur').onchange=()=>load($('#sur').value);load(lr?lr.s:1,lr?lr.a:0)}catch(e){fail($('#verses'),e,()=>{inited.read=0;show('read')})}}
+async function load(n,a){try{cur=await api('/api/surah/'+n+'?reciter='+rc)}catch(e){return fail($('#verses'),e,()=>load(n,a))}cur.n=+n;$('#sur').value=n;
+ $('#verses').innerHTML=(cur.basmala?`<div class="bsm" dir="rtl">${E(cur.basmala)}</div>`:'')+cur.verses.map(v=>`<div class="card v${lr&&lr.s==n&&lr.a==v.a?' mk':''}" id="v${v.a}"><div class="vh"><span class="no">${v.a}</span><span class="sp"></span><button class="sm" aria-label="Play from verse ${v.a}" onclick="pv(${v.a})">▶</button><button class="sm${lr&&lr.s==n&&lr.a==v.a?' on':''}" aria-label="Bookmark verse ${v.a}" onclick="mark(${v.a})">★</button></div><div class="ar" dir="rtl">${E(v.ar)}</div><div class="en">${E(v.en)}</div></div>`).join('');
+ togEn();if(a)document.getElementById('v'+a)?.scrollIntoView({block:'center'});else $('#main').scrollTop=0}
+const togEn=()=>document.querySelectorAll('.v .en').forEach(e=>e.style.display=$('#en').checked?'':'none');
+$('#en').onchange=()=>{ls.set('dg_en',$('#en').checked);togEn()};
+function pv(a){const f=i=>{if(i>=cur.verses.length){stopAudio();return}const v=cur.verses[i];document.querySelectorAll('.v.hi').forEach(e=>e.classList.remove('hi'));const el=document.getElementById('v'+v.a);el.classList.add('hi');el.scrollIntoView({block:'center',behavior:'smooth'});play(v.audio,()=>f(i+1))};f(a-1)}
+function mark(a){lr={s:cur.n,a};ls.set('dg_lr',lr);document.querySelectorAll('.v.mk').forEach(e=>e.classList.remove('mk'));document.querySelectorAll('.sm.on').forEach(e=>e.classList.remove('on'));const c=document.getElementById('v'+a);c.classList.add('mk');c.querySelectorAll('.sm')[1].classList.add('on');toast('Bookmarked '+cur.n+':'+a)}
+$('#cont').onclick=()=>lr?load(lr.s,lr.a):toast('No bookmark yet. Tap ★ on a verse.');
+// stories
+let SG='all',SL=null;
+const GROUPS=[['all','All'],['Prophets','Prophets'],['Quranic narratives','Quranic narratives'],['Hadith stories','Hadith stories']];
+async function storiesInit(){const el=$('#stories');el.innerHTML='<h2 class="st">Stories</h2><div class="row" id="sgs"></div><div id="sl"><p class="mu">Loading…</p></div>';
+ $('#sgs').innerHTML=GROUPS.map(g=>`<button class="chip${g[0]==SG?' on':''}" data-g="${E(g[0])}">${E(g[1])}</button>`).join('');
+ $('#sgs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;SG=b.dataset.g;document.querySelectorAll('#sgs .chip').forEach(x=>x.classList.toggle('on',x==b));slist()};
+ try{SL=SL||await api('/api/stories');slist()}catch(e){fail($('#sl'),e,()=>{inited.stories=0;show('stories')})}}
+const slist=()=>{$('#sl').innerHTML=SL.filter(s=>SG=='all'||s.group==SG).map(s=>`<button class="card sc" data-st="${E(s.id)}"><b>${E(s.title)}</b><div class="mu">${E(s.themes.join(' · '))}</div><div>${E(s.summary.slice(0,130))}…</div></button>`).join('')};
+async function story(id){const el=$('#stories');el.innerHTML='<p class="mu">Loading…</p>';
+ try{const s=await api('/api/story/'+encodeURIComponent(id)+'?reciter='+rc);
+ el.innerHTML=`<button class="btn" id="sb">‹ All stories</button><h2 class="st" style="margin-top:12px">${E(s.title)}</h2><div class="mu">${E(s.group)} · ${E(s.themes.join(' · '))}</div><div class="quote"><b>Summary</b> (written for DeenGuide; the sources below are what counts)<br>${E(s.summary)}</div>`
+ +s.passages.map(p=>`<h3 class="ph">${E(p.title)} <span class="mu">(Quran ${E(p.quran)})</span></h3>`+p.verses.map(v=>`<div class="card"><div class="vh"><span class="no">${v.a}</span><span class="sp"></span><button class="sm" aria-label="Play verse ${v.a}" data-play="${E(v.audio)}">▶</button></div><div class="ar" dir="rtl">${E(v.ar)}</div><div>${E(v.en)}</div></div>`).join('')).join('')
+ +(s.hadith.length?'<h3 class="ph">Hadith</h3>'+s.hadith.map(x=>`<div class="card"><b>${E(x.title)}</b>${x.extra?` <span class="mu">${E(x.extra)}</span>`:''}${x.arabic?`<div class="ar" dir="rtl" style="font-size:1.4rem">${E(x.arabic)}</div>`:''}<div>${E(x.en)}</div></div>`).join(''):'');
+ $('#sb').onclick=storiesInit;$('#main').scrollTop=0}catch(e){fail(el,e,()=>story(id))}}
+// quiz
+let Q=[],qi=0,sc=0,qc='mixed';
+function qsetup(){const h=ls.get('dg_quiz',[]),best=h.reduce((m,x)=>Math.max(m,x.s/x.t),0);
+ $('#quiz').innerHTML=`<div class="card"><h3 style="font:700 1.3rem Amiri,serif;margin:0 0 6px">Test what you know</h3><p class="mu">Ten questions from DeenGuide's verified collection.${h.length?` Quizzes taken: ${h.length}. Best: ${Math.round(best*100)}%.`:''}</p><div class="row" id="qcs">${[['mixed','Mixed'],['quran','Quran'],['hadith','Hadith'],['basics','Islamic basics']].map(c=>`<button class="chip${c[0]==qc?' on':''}" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><p><button class="btn p" id="qgo" style="width:100%">Start quiz</button></p></div>`;
+ $('#qcs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;qc=b.dataset.c;document.querySelectorAll('#qcs .chip').forEach(x=>x.classList.toggle('on',x==b))};$('#qgo').onclick=qstart}
+async function qstart(){try{Q=await api('/api/quiz?n=10&category='+qc);qi=0;sc=0;qshow()}catch(e){fail($('#quiz'),e,qstart)}}
+function qshow(){const el=$('#quiz');if(qi>=Q.length){const h=ls.get('dg_quiz',[]);h.push({d:new Date().toISOString().slice(0,10),s:sc,t:Q.length});ls.set('dg_quiz',h.slice(-30));
+ el.innerHTML=`<div class="card"><div class="score">${sc}/${Q.length}</div><p class="mu" style="text-align:center">${sc>=Q.length*.8?'Excellent. Keep going.':sc>=Q.length*.5?'Good effort. Try again to beat it.':'A fine start. Read, then try again.'}</p><button class="btn p" style="width:100%" onclick="qsetup()">Play again</button></div>`;return}
+ const q=Q[qi];el.innerHTML=`<div class="mu">Question ${qi+1} of ${Q.length}</div><div class="prog"><i style="width:${qi/Q.length*100}%"></i></div><div class="card"><b>${E(q.prompt)}</b>${q.arabic?`<div class="ar" dir="rtl">${E(q.arabic)}</div>`:''}<p>${E(q.body)}</p>${q.choices.map((c,i)=>`<button class="opt" onclick="qans(${i})">${E(c)}</button>`).join('')}<div id="qf"></div></div>`}
 function qans(i){const q=Q[qi];document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k==q.answer)b.classList.add('ok');else if(k==i)b.classList.add('no')});if(i==q.answer)sc++;
- $('#qf').innerHTML=`<p>${i==q.answer?'✅ Correct!':'❌ Not quite.'} ${E(q.explanation)}</p><button class="p" onclick="qi++;qshow()">Next ▶</button>`}
-// ---- journal (stored only on this device)
-let jref=null;
-function jot(k){jref=D[k];show('journal');$('#jr').textContent='📎 Attached: '+jref.title;$('#jt').focus()}
-$('#js').onclick=()=>{const t=$('#jt').value.trim();if(!t)return;const j=ls.get('dg_journal',[]);
- j.unshift({id:Date.now(),t,m:$('#jm').value,at:new Date().toISOString().slice(0,10),r:jref&&{title:jref.title,en:jref.en}});ls.set('dg_journal',j.slice(0,1000));
- $('#jt').value='';jref=null;$('#jr').textContent='';jrender()};
-function jrender(){$('#jl').innerHTML=ls.get('dg_journal',[]).map(e=>`<div class="card"><span class="mu">${E(e.at)} · ${E(e.m)}</span>${e.r?`<blockquote><b>${E(e.r.title)}</b><br>${E(e.r.en.slice(0,200))}</blockquote>`:''}<div>${E(e.t).replace(/\n/g,'<br>')}</div><button onclick="jdel(${e.id})">Delete</button></div>`).join('')||'<p class="mu">No entries yet.</p>'}
-function jdel(id){if(confirm('Delete this entry?')){ls.set('dg_journal',ls.get('dg_journal',[]).filter(e=>e.id!=id));jrender()}}
-show('chat');
+ $('#qf').innerHTML=`<p><b>${i==q.answer?'Correct.':'Not quite.'}</b> ${E(q.explanation)}</p><button class="btn p" onclick="qi++;qshow()">${qi+1>=Q.length?'See result':'Next question'}</button>`;$('#qf').scrollIntoView({block:'nearest'})}
+// journal (this device only)
+const MOODS=['😊 Grateful','😌 Peaceful','🌱 Hopeful','🤔 Reflective','😟 Anxious','😢 Sad'];let jref=null,jm=MOODS[3],jd=0;
+$('#jm').innerHTML=MOODS.map(m=>`<button class="chip${m==jm?' on':''}" data-m="${m}">${m}</button>`).join('');
+$('#jm').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;jm=b.dataset.m;document.querySelectorAll('#jm .chip').forEach(x=>x.classList.toggle('on',x==b))};
+function jot(k){jref=D[k];show('journal');$('#jr').textContent='Attached: '+jref.title;$('#jt').focus()}
+$('#js').onclick=()=>{const t=$('#jt').value.trim();if(!t)return toast('Write something first.');const j=ls.get('dg_journal',[]);
+ j.unshift({id:Date.now(),t,m:jm,at:new Date().toISOString().slice(0,10),r:jref&&{title:jref.title,en:jref.en}});ls.set('dg_journal',j.slice(0,1000));$('#jt').value='';jref=null;$('#jr').textContent='';jrender();toast('Entry saved')};
+function jrender(){$('#jl').innerHTML=ls.get('dg_journal',[]).map(e=>`<div class="card"><div class="mu">${E(e.at)} · ${E(e.m)}</div>${e.r?`<blockquote><b>${E(e.r.title)}</b><br>${E(e.r.en.slice(0,200))}</blockquote>`:''}<div>${E(e.t).replace(/\n/g,'<br>')}</div><p style="margin:8px 0 0"><button class="btn" data-d="${e.id}">Delete</button></p></div>`).join('')||'<p class="mu" style="text-align:center">No entries yet. Write the first one above.</p>'}
+$('#jl').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.dataset.c!=1){b.dataset.c=1;b.textContent='Tap again to delete';return}ls.set('dg_journal',ls.get('dg_journal',[]).filter(x=>x.id!=b.dataset.d));jrender()};
+const about=()=>{$('#ov').hidden=false;$('#ok').focus()};
+$('#ab').onclick=about;$('#ok').onclick=()=>{$('#ov').hidden=true;ls.set('dg_welcome',1)};
+if(!ls.get('dg_welcome',0))about();
+show('today');
 </script></body></html>
