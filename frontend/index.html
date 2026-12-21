@@ -77,7 +77,7 @@ textarea{width:100%;border:1px solid var(--bd);background:var(--card);border-rad
 .err{text-align:center;padding:24px 8px;color:var(--mu)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body><div class="app">
-<header><h1>DeenGuide<small id="hs">Quran &amp; Hadith companion</small></h1><div class="row" style="flex-wrap:nowrap"><button class="ib" id="ab" aria-label="About DeenGuide">i</button><button class="ib" id="th" aria-label="Switch light or dark theme">◐</button></div></header>
+<header><h1>DeenGuide<small id="hs">Quran &amp; Hadith companion</small></h1><div class="row" style="flex-wrap:nowrap"><button class="ib" id="gb" aria-label="Settings">⚙</button><button class="ib" id="ab" aria-label="About DeenGuide">i</button><button class="ib" id="th" aria-label="Switch light or dark theme">◐</button></div></header>
 <main id="main">
 <section id="today"></section>
 <section id="chat"><div id="msgs"></div><div class="comp"><label class="tr"><input type="checkbox" id="tr"> Show how answers were found</label>
@@ -94,6 +94,17 @@ textarea{width:100%;border:1px solid var(--bd);background:var(--card);border-rad
 <p>For any religious ruling, please ask a qualified scholar.</p>
 <p>Contact: <a href="mailto:samiulhasan226@gmail.com">samiulhasan226@gmail.com</a></p>
 <button class="btn p" id="ok" style="width:100%">I understand</button></div></div>
+<div class="ov" id="so" role="dialog" aria-modal="true" aria-labelledby="sot" hidden><div class="dlg">
+<h2 id="sot">Settings</h2>
+<h3 class="ph" style="margin-top:6px">Language of explanations</h3>
+<div class="row" id="lg"><button class="chip" data-l="en">English</button><button class="chip" data-l="bn">বাংলা</button></div>
+<p class="mu">Chat explanations are written in this language. The Arabic and the English source text always stay visible. Sources are not translated into Bangla, because the verified data has no Bangla translation yet.</p>
+<h3 class="ph">Private mode</h3>
+<label class="row"><input type="checkbox" id="pm"> Don’t remember my chats</label>
+<p class="mu">Nothing you ask is kept in the app, and the assistant does not remember earlier messages. Your question is still sent to Google’s Gemini service to get an answer, and Google’s terms for the key’s plan apply to it.</p>
+<h3 class="ph">Reminders</h3><div id="rems"></div>
+<p class="mu" id="remnote"></p><p class="mu" id="appnote"></p>
+<button class="btn p" id="sok" style="width:100%">Done</button></div></div>
 <audio id="au"></audio><div class="toast" id="toast"></div>
 <script>
 const BASE=window.DG_BASE||(location.protocol=='file:'?'http://localhost:8000':''),$=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -131,12 +142,12 @@ async function today(){const el=$('#today'),d=new Date(),p=n=>String(n).padStart
 // chat
 let tid=localStorage.dg_thread||(localStorage.dg_thread=Date.now().toString(36)+Math.random().toString(36).slice(2)),busy=false;
 const START=['How can I find patience?','I feel anxious today','Tell me the story of Prophet Yusuf'];
-function chatInit(){$('#msgs').innerHTML=`<div class="empty"><h2>Ask anything</h2><div class="mu">Answers come from the Quran and verified hadith, with sources.<br>You can also just tell me how you feel.</div><div class="sug">${START.map(s=>`<button class="chip" data-s="${E(s)}">${E(s)}</button>`).join('')}</div><p><button class="btn" id="new">Start a new conversation</button></p></div>`;$('#new').onclick=()=>{tid=localStorage.dg_thread=Date.now().toString(36)+Math.random().toString(36).slice(2);chatInit()}}
+function chatInit(){$('#msgs').innerHTML=`<div class="empty"><h2>Ask anything</h2>${priv?'<div><span class="pill">Private mode is on</span></div>':''}<div class="mu">Answers come from the Quran and verified hadith, with sources.<br>You can also just tell me how you feel.</div><div class="sug">${START.map(s=>`<button class="chip" data-s="${E(s)}">${E(s)}</button>`).join('')}</div><p><button class="btn" id="new">Start a new conversation</button></p></div>`;$('#new').onclick=()=>{tid=localStorage.dg_thread=Date.now().toString(36)+Math.random().toString(36).slice(2);chatInit()}}
 const add=(c,h)=>{const d=document.createElement('div');d.className='m '+c;d.innerHTML=h;$('#msgs').append(d);d.scrollIntoView({block:'end'});return d};
 const conf=c=>{if(!c)return'';const l=String(c.level||c.label||'');return l?`<div><span class="pill" title="${E((c.reasons||[]).join(' · '))}">${E(/confid/i.test(l)?l:l+' confidence')}</span></div>`:''};
 async function send(text){const q=(text??$('#q').value).trim();if(!q||busy)return;busy=true;$('#send').disabled=true;$('#q').value='';document.querySelector('#msgs .empty')?.remove();document.querySelectorAll('.sug').forEach(s=>s.remove());
  add('u',E(q));const w=add('b','<span class="dots"><span></span><span></span><span></span></span>');
- try{const r=await api('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,thread_id:tid,transparency:$('#tr').checked})});
+ try{const r=await api('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,thread_id:tid,transparency:$('#tr').checked,lang,private:priv})});
  const sg=(r.suggestions||[]).map(s=>typeof s=='string'?s:s.text||s.question||'').filter(Boolean);
  w.innerHTML=md(r.text)+conf(r.confidence)+(sg.length?`<div class="sug">${sg.map(s=>`<button class="chip" data-s="${E(s)}">${E(s)}</button>`).join('')}</div>`:'')}
  catch(e){w.textContent=e.message=='Failed to fetch'?"Can't reach the server. Check your connection and try again.":e.message}
@@ -194,6 +205,23 @@ function jrender(){$('#jl').innerHTML=ls.get('dg_journal',[]).map(e=>`<div class
 $('#jl').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.dataset.c!=1){b.dataset.c=1;b.textContent='Tap again to delete';return}ls.set('dg_journal',ls.get('dg_journal',[]).filter(x=>x.id!=b.dataset.d));jrender()};
 const about=()=>{$('#ov').hidden=false;$('#ok').focus()};
 $('#ab').onclick=about;$('#ok').onclick=()=>{$('#ov').hidden=true;ls.set('dg_welcome',1)};
+// settings: language, private mode, reminders
+const APP=window.DeenGuideApp,DEF={quran:'06:00',hifz:'20:00',ayah:'08:00',hadith:'13:00'};
+const REMS=[['quran','Quran reading','read','Time for your Quran reading','কুরআন পড়ার সময় হয়েছে'],['hifz','Memorisation','read','Time to review your memorisation','হিফজ পুনরাবৃত্তির সময় হয়েছে'],['ayah','Ayah of the day','today','Your ayah of the day is ready','আজকের আয়াত প্রস্তুত'],['hadith','Hadith of the day','today','Your hadith of the day is ready','আজকের হাদীস প্রস্তুত']];
+let lang=ls.get('dg_lang','en'),priv=ls.get('dg_private',false),rem=ls.get('dg_rem',{});
+const remSet=id=>{const r=REMS.find(x=>x[0]==id),c=rem[id]||{on:false,t:DEF[id]},t=c.t.split(':');APP&&APP.setReminder(id,+t[0],+t[1],!!c.on,'DeenGuide',lang=='bn'?r[4]:r[3],r[2])};
+function srender(){$('#rems').innerHTML=REMS.map(r=>{const c=rem[r[0]]||{on:false,t:DEF[r[0]]};return `<div class="row" style="justify-content:space-between;margin:8px 0"><label><input type="checkbox" data-ri="${r[0]}"${c.on?' checked':''}> ${r[1]}</label><input type="time" class="sin" style="width:auto;margin:0" data-rt="${r[0]}" value="${c.t}" aria-label="${r[1]} time"></div>`}).join('');
+ document.querySelectorAll('#lg .chip').forEach(b=>b.classList.toggle('on',b.dataset.l==lang));$('#pm').checked=priv;
+ $('#remnote').textContent=APP?'Reminders repeat every day. Android may deliver them a few minutes late to save battery.':'Reminders work in the Android app.';
+ $('#appnote').textContent=window.DG_LOCAL?'':'Language and private mode apply to the Android app version.'}
+$('#rems').onchange=e=>{const i=e.target.dataset.ri||e.target.dataset.rt;if(!i)return;const c=rem[i]=rem[i]||{on:false,t:DEF[i]};
+ if(e.target.dataset.ri){c.on=e.target.checked;if(c.on&&APP&&!APP.canNotify()){APP.requestNotify();toast('Please allow notifications to get reminders')}}else c.t=e.target.value||c.t;
+ ls.set('dg_rem',rem);remSet(i)};
+$('#lg').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;ls.set('dg_lang',lang);srender();REMS.forEach(r=>rem[r[0]]?.on&&remSet(r[0]))};
+function forget(){tid=localStorage.dg_thread=Date.now().toString(36)+Math.random().toString(36).slice(2);api('/api/forget',{method:'POST',body:'{}'}).catch(()=>{});if(inited.chat)chatInit()}
+$('#pm').onchange=e=>{priv=e.target.checked;ls.set('dg_private',priv);forget();toast(priv?'Private mode is on':'Private mode is off')};
+$('#gb').onclick=()=>{srender();$('#so').hidden=false;$('#sok').focus()};$('#sok').onclick=()=>{$('#so').hidden=true};
+REMS.forEach(r=>rem[r[0]]?.on&&remSet(r[0]));   // keep the phone's alarms in step with these settings
 if(!ls.get('dg_welcome',0))about();
 show('today');
 </script></body></html>

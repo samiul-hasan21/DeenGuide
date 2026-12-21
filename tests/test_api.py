@@ -178,7 +178,8 @@ def test_reciter_choice(client):
     assert "Husary" in client.get("/api/story/adam?reciter=husary").json()["passages"][0]["verses"][0]["audio"]
 
 
-def test_stories(client):
+def test_stories(client, monkeypatch):
+    monkeypatch.setattr(api, "API_PER_MINUTE", 100000)      # this test fetches every story in a row
     lst = client.get("/api/stories").json()
     assert len(lst) >= 20 and {"id", "title", "group", "summary", "themes"} <= set(lst[0])
     for item in lst:                                    # every story must resolve, with real verse text

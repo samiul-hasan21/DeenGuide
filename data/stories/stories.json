@@ -2298,5 +2298,939 @@
       "the oppressed and the earth of allah",
       "migration hope"
     ]
+  },
+  {
+    "id": "life_adam",
+    "group": "Prophets",
+    "title": "The life of Adam in the Quran",
+    "summary": "The Quran begins Adam’s story with Allah telling the angels He will place a successor on earth. Adam was taught the names of all things, the angels prostrated to him, and Iblis refused out of pride. Adam and his wife were told to live in the Garden and avoid one tree; Satan whispered to them and they ate. Adam received words from his Lord, repented and was forgiven, and they were sent down to earth with the promise of guidance. The Quran does not describe the rest of his life.",
+    "themes": [
+      "creation",
+      "repentance",
+      "guidance"
+    ],
+    "passages": [
+      {
+        "title": "A successor on the earth",
+        "quran": "2:30-39"
+      },
+      {
+        "title": "The tree and the return to Allah",
+        "quran": "20:115-123"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of adam in the quran",
+      "life of adam",
+      "adam",
+      "adam"
+    ]
+  },
+  {
+    "id": "life_idris",
+    "group": "Prophets",
+    "title": "The life of Idris in the Quran",
+    "summary": "The Quran says little about Idris: he was truthful and a prophet, and Allah raised him to a high station. He is also counted with Ismail and Dhul-Kifl among the steadfast, admitted into Allah’s mercy. The text gives no details of his life, so none are added here.",
+    "themes": [
+      "truthfulness",
+      "honour"
+    ],
+    "passages": [
+      {
+        "title": "Idris in the Quran",
+        "quran": "19:56-57"
+      },
+      {
+        "title": "Among the steadfast",
+        "quran": "21:85-86"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of idris in the quran",
+      "life of idris",
+      "idris",
+      "idris"
+    ]
+  },
+  {
+    "id": "life_nuh",
+    "group": "Prophets",
+    "title": "The life of Nuh in the Quran",
+    "summary": "Nuh was sent to his people with a clear warning to worship Allah alone. He called them night and day, openly and privately, urging them to seek forgiveness, and stayed among them for a thousand years less fifty. Only a few believed; the rest mocked him. He was told to build the ship, the flood came, and his son, who sought safety on a mountain instead of boarding, was drowned. The ship came to rest on al-Judi, and Nuh and the believers were saved.",
+    "themes": [
+      "perseverance",
+      "warning",
+      "salvation"
+    ],
+    "passages": [
+      {
+        "title": "Nuh calls his people",
+        "quran": "71:1-28"
+      },
+      {
+        "title": "The ship and the flood",
+        "quran": "11:25-48"
+      },
+      {
+        "title": "How long he stayed",
+        "quran": "29:14-15"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of nuh in the quran",
+      "life of nuh",
+      "nuh",
+      "nuh"
+    ]
+  },
+  {
+    "id": "life_hud",
+    "group": "Prophets",
+    "title": "The life of Hud in the Quran",
+    "summary": "Hud was sent to ʿAd, a powerful people made successors after the people of Nuh. He called them to worship Allah alone and reminded them of their strength and blessings. They called him foolish, accused him of lying and challenged him to bring what he threatened. A cloud they took for rain was a wind carrying painful punishment, destroying everything by their Lord’s command, while Hud and the believers were saved.",
+    "themes": [
+      "pride",
+      "gratitude",
+      "warning"
+    ],
+    "passages": [
+      {
+        "title": "Hud calls ʿAd",
+        "quran": "7:65-72"
+      },
+      {
+        "title": "Hud’s message and their answer",
+        "quran": "11:50-60"
+      },
+      {
+        "title": "The warning at al-Ahqaf",
+        "quran": "46:21-26"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of hud in the quran",
+      "life of hud",
+      "hud",
+      "hud"
+    ]
+  },
+  {
+    "id": "life_salih",
+    "group": "Prophets",
+    "title": "The life of Salih in the Quran",
+    "summary": "Salih was sent to Thamud, who carved homes in the mountains. He called them to worship Allah alone and gave them a sign: a she-camel, with her own day to drink. Only the weak among them believed, while the arrogant chiefs rejected him. They hamstrung the camel and challenged Salih to bring the punishment. He gave them three days, then the punishment seized them, and Salih and the believers were saved.",
+    "themes": [
+      "signs",
+      "arrogance",
+      "warning"
+    ],
+    "passages": [
+      {
+        "title": "Salih and Thamud",
+        "quran": "7:73-79"
+      },
+      {
+        "title": "Three days to repent",
+        "quran": "11:61-68"
+      },
+      {
+        "title": "The sign of the she-camel",
+        "quran": "26:141-159"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of salih in the quran",
+      "life of salih",
+      "salih",
+      "salih"
+    ]
+  },
+  {
+    "id": "life_ibrahim",
+    "group": "Prophets",
+    "title": "The life of Ibrahim in the Quran",
+    "summary": "Ibrahim reasoned from the star, moon and sun to the Creator, and called his father and his people away from idols. He broke their idols and was thrown into the fire, which Allah made cool and safe for him. He argued with the king who claimed power over life and death. Allah gave him Ismail and Ishaq, and tested him with the command to sacrifice his son, until Allah ransomed the boy with a great sacrifice. Ibrahim and Ismail raised the foundations of the House, and he prayed for Makkah. Angels visited him with glad tidings, and he asked to see how Allah gives life to the dead.",
+    "themes": [
+      "tawhid",
+      "trust in Allah",
+      "sacrifice"
+    ],
+    "passages": [
+      {
+        "title": "Searching for the truth",
+        "quran": "6:74-83"
+      },
+      {
+        "title": "Ibrahim and his father",
+        "quran": "19:41-50"
+      },
+      {
+        "title": "The idols and the fire",
+        "quran": "21:51-70"
+      },
+      {
+        "title": "The argument with the king",
+        "quran": "2:258"
+      },
+      {
+        "title": "The great test",
+        "quran": "37:99-113"
+      },
+      {
+        "title": "Raising the House",
+        "quran": "2:124-129"
+      },
+      {
+        "title": "A prayer for Makkah",
+        "quran": "14:35-41"
+      },
+      {
+        "title": "The call to Hajj",
+        "quran": "22:26-29"
+      },
+      {
+        "title": "The honoured guests",
+        "quran": "11:69-76"
+      },
+      {
+        "title": "The four birds",
+        "quran": "2:260"
+      }
+    ],
+    "hadith": [
+      "hadith:sahih-al-bukhari:4563"
+    ],
+    "aliases": [
+      "the life of ibrahim in the quran",
+      "life of ibrahim",
+      "ibrahim",
+      "ibrahim"
+    ]
+  },
+  {
+    "id": "life_lut",
+    "group": "Prophets",
+    "title": "The life of Lut in the Quran",
+    "summary": "Lut was sent to a people who practised an indecency no one before them had done, and he warned them. They threatened to expel him and his family for wanting to be pure. Angels came to him as guests, his people rushed at them, and he was distressed. The angels told him to leave with his family at night, except his wife, who stayed behind. The town was destroyed, leaving a clear sign for people who reason.",
+    "themes": [
+      "steadfastness",
+      "warning",
+      "salvation"
+    ],
+    "passages": [
+      {
+        "title": "Lut warns his people",
+        "quran": "7:80-84"
+      },
+      {
+        "title": "The angels visit Lut",
+        "quran": "11:77-83"
+      },
+      {
+        "title": "The end of the town",
+        "quran": "29:28-35"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of lut in the quran",
+      "life of lut",
+      "lut",
+      "lut"
+    ]
+  },
+  {
+    "id": "life_ismail",
+    "group": "Prophets",
+    "title": "The life of Ismail in the Quran",
+    "summary": "Ibrahim settled some of his family in a barren valley by the Sacred House, thanking Allah for granting him Ismail and Ishaq in old age. When Ismail was old enough to work with him, Ibrahim told him of the dream of sacrificing him, and Ismail answered that he should do as he was commanded and that he would find him patient. Allah ransomed him with a great sacrifice. Father and son raised the foundations of the House, and the Quran remembers Ismail as true to his promise, a messenger and prophet.",
+    "themes": [
+      "obedience",
+      "patience",
+      "family"
+    ],
+    "passages": [
+      {
+        "title": "Ibrahim’s prayer for his family",
+        "quran": "14:37-39"
+      },
+      {
+        "title": "The test of the sacrifice",
+        "quran": "37:99-113"
+      },
+      {
+        "title": "Raising the House",
+        "quran": "2:125-129"
+      },
+      {
+        "title": "Ismail in the Quran",
+        "quran": "19:54-55"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of ismail in the quran",
+      "life of ismail",
+      "ismail",
+      "ismail"
+    ]
+  },
+  {
+    "id": "life_ishaq",
+    "group": "Prophets",
+    "title": "The life of Ishaq in the Quran",
+    "summary": "Angels brought Ibrahim and his wife the glad tidings of Ishaq, and after him Yaqub. His wife was astonished, being old, and her husband an old man, and the angels answered that this is Allah’s command and mercy. Allah granted Ishaq as a gift and made him and Yaqub righteous leaders who guided by His command. The Quran also mentions blessings upon Ibrahim and Ishaq. Nothing more of his life is told in the text.",
+    "themes": [
+      "glad tidings",
+      "mercy",
+      "family"
+    ],
+    "passages": [
+      {
+        "title": "Glad tidings of Ishaq",
+        "quran": "11:69-73"
+      },
+      {
+        "title": "Blessings upon Ishaq",
+        "quran": "37:112-113"
+      },
+      {
+        "title": "A gift to Ibrahim",
+        "quran": "21:72-73"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of ishaq in the quran",
+      "life of ishaq",
+      "ishaq",
+      "ishaq"
+    ]
+  },
+  {
+    "id": "life_yaqub",
+    "group": "Prophets",
+    "title": "The life of Yaqub in the Quran",
+    "summary": "Yaqub was given to Ibrahim together with Ishaq and made a righteous leader. When Yusuf told him of his dream, he warned him not to tell his brothers and said Allah would complete His favour upon him as upon his fathers. Years later, having lost Yusuf and then another son, he said that beautiful patience was needed, complained of his sorrow only to Allah, and told his sons not to despair of Allah’s mercy. His sight returned when Yusuf’s shirt was cast over his face, and the family was reunited. At his death he asked his sons what they would worship.",
+    "themes": [
+      "patience",
+      "hope",
+      "family"
+    ],
+    "passages": [
+      {
+        "title": "A gift and a leader",
+        "quran": "21:72-73"
+      },
+      {
+        "title": "Yusuf’s dream",
+        "quran": "12:4-6"
+      },
+      {
+        "title": "Patience and grief",
+        "quran": "12:83-87"
+      },
+      {
+        "title": "The reunion",
+        "quran": "12:93-100"
+      },
+      {
+        "title": "His last advice",
+        "quran": "2:132-133"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of yaqub in the quran",
+      "life of yaqub",
+      "yaqub",
+      "yaqub"
+    ]
+  },
+  {
+    "id": "life_yusuf",
+    "group": "Prophets",
+    "title": "The life of Yusuf in the Quran",
+    "summary": "As a boy Yusuf dreamed of eleven stars, the sun and the moon bowing to him. His jealous brothers threw him into a well, and travellers found him and sold him in Egypt. In the house of the Aziz he resisted temptation, was falsely accused and was imprisoned. In prison he interpreted dreams, and when the king had a dream no one could explain, his interpretation led to his innocence being declared and his appointment over the storehouses. His brothers came for grain; he told them ‘I am Yusuf’, forgave them, and sent his shirt to his father. Reunited with his family, he prayed to die as a Muslim and to join the righteous.",
+    "themes": [
+      "patience",
+      "chastity",
+      "forgiveness"
+    ],
+    "passages": [
+      {
+        "title": "The dream and the brothers’ plot",
+        "quran": "12:4-20"
+      },
+      {
+        "title": "The house of the Aziz and the prison",
+        "quran": "12:21-35"
+      },
+      {
+        "title": "The king’s dream and Yusuf’s rise",
+        "quran": "12:36-57"
+      },
+      {
+        "title": "His brothers come to Egypt",
+        "quran": "12:58-93"
+      },
+      {
+        "title": "Reunion and his prayer",
+        "quran": "12:94-101"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of yusuf in the quran",
+      "life of yusuf",
+      "yusuf",
+      "yusuf"
+    ]
+  },
+  {
+    "id": "life_ayyub",
+    "group": "Prophets",
+    "title": "The life of Ayyub in the Quran",
+    "summary": "Ayyub called on his Lord, saying that harm had touched him and that Allah is the most merciful of the merciful. Allah answered, removed the harm, and gave him his family and the like of them with them, as a mercy and a reminder. He was told to strike the ground with his foot, and a cool spring came for washing and drinking, and to take a bundle in his hand and strike with it, so as not to break his oath. Allah found him patient, an excellent servant who always turned back to Him.",
+    "themes": [
+      "patience",
+      "dua",
+      "mercy"
+    ],
+    "passages": [
+      {
+        "title": "Ayyub’s prayer",
+        "quran": "21:83-84"
+      },
+      {
+        "title": "Patience rewarded",
+        "quran": "38:41-44"
+      }
+    ],
+    "hadith": [
+      "hadith:sahih-al-bukhari:3391"
+    ],
+    "aliases": [
+      "the life of ayyub in the quran",
+      "life of ayyub",
+      "ayyub",
+      "ayyub"
+    ]
+  },
+  {
+    "id": "life_shuayb",
+    "group": "Prophets",
+    "title": "The life of Shuayb in the Quran",
+    "summary": "Shuayb was sent to Madyan, and also to the people of the thicket. He told them to worship Allah, to give full measure and weight, not to withhold people’s due, and not to sit on every path threatening the believers. The arrogant chiefs threatened to expel him and the believers, and mocked his prayers. Shuayb said he relied on Allah. The punishment then seized them, and they lay lifeless in their homes, and Shuayb turned away from them.",
+    "themes": [
+      "honesty",
+      "justice",
+      "warning"
+    ],
+    "passages": [
+      {
+        "title": "Shuayb in Madyan",
+        "quran": "7:85-93"
+      },
+      {
+        "title": "Full measure and weight",
+        "quran": "11:84-95"
+      },
+      {
+        "title": "The people of the thicket",
+        "quran": "26:176-191"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of shuayb in the quran",
+      "life of shuayb",
+      "shuayb",
+      "shuayb"
+    ]
+  },
+  {
+    "id": "life_musa",
+    "group": "Prophets",
+    "title": "The life of Musa in the Quran",
+    "summary": "Musa was born while Pharaoh was killing the sons of Bani Israel; his mother was inspired to put him in the river, and Pharaoh’s household took him in, and he was returned to his mother. As a young man he struck a man who died, fled to Madyan, helped two women at the well and worked for their father for years. Returning, he saw a fire, and Allah spoke to him, gave him the staff and the white hand, and sent him with Harun to Pharaoh. The magicians were defeated, Musa led Bani Israel out, the sea parted and Pharaoh drowned. Later came the forty nights, the golden calf, the cow, and the refusal to enter the holy land. The Quran also tells of his journey to learn from one of Allah’s servants.",
+    "themes": [
+      "courage",
+      "trust in Allah",
+      "leadership"
+    ],
+    "passages": [
+      {
+        "title": "Birth and the mother’s trust",
+        "quran": "28:3-13"
+      },
+      {
+        "title": "The man he struck, and his flight",
+        "quran": "28:14-21"
+      },
+      {
+        "title": "At the well of Madyan",
+        "quran": "28:22-28"
+      },
+      {
+        "title": "The call at the fire",
+        "quran": "20:9-24"
+      },
+      {
+        "title": "Go to Pharaoh",
+        "quran": "20:42-48"
+      },
+      {
+        "title": "The magicians",
+        "quran": "7:103-126"
+      },
+      {
+        "title": "The exodus and the sea",
+        "quran": "26:52-68"
+      },
+      {
+        "title": "The end of Pharaoh",
+        "quran": "10:90-92"
+      },
+      {
+        "title": "The forty nights",
+        "quran": "7:142-145"
+      },
+      {
+        "title": "The golden calf",
+        "quran": "20:83-98"
+      },
+      {
+        "title": "The cow",
+        "quran": "2:67-73"
+      },
+      {
+        "title": "The refusal to enter the holy land",
+        "quran": "5:20-26"
+      },
+      {
+        "title": "Musa and the servant of Allah",
+        "quran": "18:60-82"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of musa in the quran",
+      "life of musa",
+      "musa",
+      "musa"
+    ]
+  },
+  {
+    "id": "life_harun",
+    "group": "Prophets",
+    "title": "The life of Harun in the Quran",
+    "summary": "Musa asked Allah to appoint his brother Harun as a helper and sharer in his task, and Allah granted it, giving Harun prophethood out of His mercy. Together they went to Pharaoh with signs and gentle words. While Musa was away, Harun told the people tempted by the calf that they were only being tested. When Musa returned angry, Harun said the people had overpowered him and nearly killed him. Musa prayed for forgiveness for himself and his brother.",
+    "themes": [
+      "brotherhood",
+      "support",
+      "forgiveness"
+    ],
+    "passages": [
+      {
+        "title": "Harun as a helper",
+        "quran": "20:29-36"
+      },
+      {
+        "title": "Sent to Pharaoh",
+        "quran": "20:42-48"
+      },
+      {
+        "title": "Harun and the calf",
+        "quran": "20:90-94"
+      },
+      {
+        "title": "Musa and Harun",
+        "quran": "7:150-151"
+      },
+      {
+        "title": "Harun in the Quran",
+        "quran": "19:53"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of harun in the quran",
+      "life of harun",
+      "harun",
+      "harun"
+    ]
+  },
+  {
+    "id": "life_dhulkifl",
+    "group": "Prophets",
+    "title": "The life of Dhul-Kifl in the Quran",
+    "summary": "Dhul-Kifl is mentioned only briefly in the Quran. He is named with Ismail and Idris among the steadfast, whom Allah admitted into His mercy as righteous. In another place he is named with Ismail and al-Yasa as among the best. The Quran gives no further details of his life, so none are added here.",
+    "themes": [
+      "patience",
+      "righteousness"
+    ],
+    "passages": [
+      {
+        "title": "Among the steadfast",
+        "quran": "21:85-86"
+      },
+      {
+        "title": "Among the best",
+        "quran": "38:48"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of dhul-kifl in the quran",
+      "life of dhul-kifl",
+      "dhul-kifl",
+      "dhulkifl"
+    ]
+  },
+  {
+    "id": "life_dawud",
+    "group": "Prophets",
+    "title": "The life of Dawud in the Quran",
+    "summary": "In battle Dawud killed Jalut, and Allah gave him kingship and wisdom. He is remembered as a man of strength who always turned to Allah, with the mountains and birds glorifying with him, and Allah made iron soft for him to make armour. Two disputants once climbed into his chamber, and Dawud judged, then realised it was a test, asked forgiveness and fell down repenting. Allah made him a successor on earth and told him to judge among people with truth. With Sulaiman he gave judgement on a case of crops, and Allah gave Dawud the Zabur.",
+    "themes": [
+      "strength",
+      "justice",
+      "repentance"
+    ],
+    "passages": [
+      {
+        "title": "Talut and Jalut",
+        "quran": "2:246-251"
+      },
+      {
+        "title": "Strength and wisdom",
+        "quran": "38:17-20"
+      },
+      {
+        "title": "The two disputants",
+        "quran": "38:21-26"
+      },
+      {
+        "title": "The mountains, the birds and the iron",
+        "quran": "34:10-11"
+      },
+      {
+        "title": "A judgement with Sulaiman",
+        "quran": "21:78-79"
+      },
+      {
+        "title": "The Zabur",
+        "quran": "17:55"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of dawud in the quran",
+      "life of dawud",
+      "dawud",
+      "dawud"
+    ]
+  },
+  {
+    "id": "life_sulaiman",
+    "group": "Prophets",
+    "title": "The life of Sulaiman in the Quran",
+    "summary": "Sulaiman inherited from Dawud and said they had been taught the speech of birds and given everything. Armies of jinn, men and birds were gathered for him; he smiled at the words of an ant and prayed to be grateful. When the hoopoe was absent, it came with news of the people of Saba, ruled by a queen who worshipped the sun. Sulaiman wrote to her, and she came and submitted with him to the Lord of the worlds. Allah subjected the wind and set jinn to work for him, and he was also tested and turned back to Allah. When he died, only a creature gnawing his staff showed it.",
+    "themes": [
+      "gratitude",
+      "power",
+      "humility"
+    ],
+    "passages": [
+      {
+        "title": "Inheriting Dawud’s knowledge",
+        "quran": "27:15-19"
+      },
+      {
+        "title": "The hoopoe and the Queen of Saba",
+        "quran": "27:20-44"
+      },
+      {
+        "title": "The wind, the jinn and his death",
+        "quran": "34:12-14"
+      },
+      {
+        "title": "A test and repentance",
+        "quran": "38:30-40"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of sulaiman in the quran",
+      "life of sulaiman",
+      "sulaiman",
+      "sulaiman"
+    ]
+  },
+  {
+    "id": "life_ilyas",
+    "group": "Prophets",
+    "title": "The life of Ilyas in the Quran",
+    "summary": "The Quran counts Ilyas among the righteous and among the messengers. He asked his people why they did not fear Allah, when they called upon Baal and left the best of creators, their Lord and the Lord of their forefathers. They denied him and will be brought to punishment, except Allah’s sincere servants. Allah left praise for him among later generations, with peace upon him.",
+    "themes": [
+      "tawhid",
+      "reminder"
+    ],
+    "passages": [
+      {
+        "title": "Ilyas among the righteous",
+        "quran": "6:85"
+      },
+      {
+        "title": "Ilyas and his people",
+        "quran": "37:123-132"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of ilyas in the quran",
+      "life of ilyas",
+      "ilyas",
+      "ilyas"
+    ]
+  },
+  {
+    "id": "life_alyasa",
+    "group": "Prophets",
+    "title": "The life of Al-Yasa in the Quran",
+    "summary": "Al-Yasa is mentioned twice in the Quran. Once he is named with Ismail, Yunus and Lut among those whom Allah preferred over the worlds; once with Ismail and Dhul-Kifl among the best. The text gives no more about his life, so no further details are added here.",
+    "themes": [
+      "honour",
+      "righteousness"
+    ],
+    "passages": [
+      {
+        "title": "Preferred over the worlds",
+        "quran": "6:86-88"
+      },
+      {
+        "title": "Among the best",
+        "quran": "38:48"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of al-yasa in the quran",
+      "life of al-yasa",
+      "al-yasa",
+      "alyasa"
+    ]
+  },
+  {
+    "id": "life_yunus",
+    "group": "Prophets",
+    "title": "The life of Yunus in the Quran",
+    "summary": "Yunus was sent to a town whose people, unlike other towns, believed, so Allah lifted the punishment and let them enjoy life for a time. Yunus left in anger, thinking Allah would not restrict him, and was swallowed by a fish. In the darknesses he called: there is no god but You, glory to You, I was among the wrongdoers, and Allah saved him. He was cast ill on a barren shore, a gourd plant grew over him, and he was sent to a hundred thousand or more, who believed. The Prophet is told to be patient and not like the companion of the fish.",
+    "themes": [
+      "repentance",
+      "patience",
+      "mercy"
+    ],
+    "passages": [
+      {
+        "title": "The town that believed",
+        "quran": "10:98"
+      },
+      {
+        "title": "He left in anger",
+        "quran": "21:87-88"
+      },
+      {
+        "title": "In the belly of the fish",
+        "quran": "37:139-148"
+      },
+      {
+        "title": "Be patient",
+        "quran": "68:48-50"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of yunus in the quran",
+      "life of yunus",
+      "yunus",
+      "yunus"
+    ]
+  },
+  {
+    "id": "life_zakariya",
+    "group": "Prophets",
+    "title": "The life of Zakariya in the Quran",
+    "summary": "Zakariya cared for Maryam and found provision with her each time he entered her chamber, which led him to pray to his Lord for pure offspring, though he was old and his wife barren. Angels called him with the glad tidings of Yahya, and he asked how this could be. He was told it is easy for Allah, and his sign would be not speaking to people for three days except by gesture, and remembering Allah morning and evening. Allah answered, healed his wife for him, and gave him Yahya.",
+    "themes": [
+      "dua",
+      "hope",
+      "trust"
+    ],
+    "passages": [
+      {
+        "title": "Maryam’s guardian",
+        "quran": "3:35-37"
+      },
+      {
+        "title": "His prayer for a child",
+        "quran": "3:38-41"
+      },
+      {
+        "title": "The sign of three nights",
+        "quran": "19:2-11"
+      },
+      {
+        "title": "Answered",
+        "quran": "21:89-90"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of zakariya in the quran",
+      "life of zakariya",
+      "zakariya",
+      "zakariya"
+    ]
+  },
+  {
+    "id": "life_yahya",
+    "group": "Prophets",
+    "title": "The life of Yahya in the Quran",
+    "summary": "Yahya’s name was chosen by Allah; no one had been given it before. As a boy he was told to take the Scripture with strength, and was given wisdom as a child, tenderness from Allah and purity. He was dutiful to his parents and neither arrogant nor disobedient. Peace was upon him the day he was born, the day he dies and the day he is raised alive. He is described as noble, chaste and a prophet among the righteous.",
+    "themes": [
+      "wisdom",
+      "piety",
+      "kindness to parents"
+    ],
+    "passages": [
+      {
+        "title": "The glad tidings",
+        "quran": "3:38-41"
+      },
+      {
+        "title": "Yahya as a child",
+        "quran": "19:7-15"
+      },
+      {
+        "title": "A gift to Zakariya",
+        "quran": "21:89-90"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of yahya in the quran",
+      "life of yahya",
+      "yahya",
+      "yahya"
+    ]
+  },
+  {
+    "id": "life_isa",
+    "group": "Prophets",
+    "title": "The life of Isa in the Quran",
+    "summary": "Angels told Maryam that Allah gave her glad tidings of a word from Him, the Messiah Isa son of Maryam, honoured in this world and the next. He spoke from the cradle, was taught the Book, the wisdom, the Torah and the Gospel, and was sent to Bani Israel with signs by Allah’s permission: shaping a bird from clay, healing the blind and the leper, giving life to the dead. The disciples declared themselves Allah’s helpers, and some asked for a table from heaven. The Quran says they did not kill or crucify him, but it was made to appear so to them, and that Allah raised him to Himself.",
+    "themes": [
+      "miracles",
+      "faith",
+      "truth"
+    ],
+    "passages": [
+      {
+        "title": "Glad tidings to Maryam",
+        "quran": "3:42-51"
+      },
+      {
+        "title": "The birth and the baby’s words",
+        "quran": "19:16-33"
+      },
+      {
+        "title": "The helpers",
+        "quran": "3:52-55"
+      },
+      {
+        "title": "The miracles and the table",
+        "quran": "5:110-115"
+      },
+      {
+        "title": "Raised to Allah",
+        "quran": "4:157-159"
+      }
+    ],
+    "hadith": [],
+    "aliases": [
+      "the life of isa in the quran",
+      "life of isa",
+      "isa",
+      "isa"
+    ]
+  },
+  {
+    "id": "life_muhammad",
+    "group": "Prophets",
+    "title": "The life of Muhammad ﷺ in the Quran",
+    "summary": "The Quran describes Muhammad ﷺ as an orphan whom Allah sheltered, found lost and guided, and made rich. Revelation began with the command to read in the name of his Lord, and he was then told to rise and warn. He was taken by night to al-Aqsa. When the disbelievers drove him out, he was in the cave with his companion, saying do not grieve, Allah is with us. Allah helped the believers at Badr, was pleased with those who pledged under the tree, and brought the victory, after which he was told to glorify and seek forgiveness. The Quran calls him an excellent example and a mercy to the worlds.",
+    "themes": [
+      "mercy",
+      "patience",
+      "example"
+    ],
+    "passages": [
+      {
+        "title": "The orphan who was sheltered",
+        "quran": "93:1-11"
+      },
+      {
+        "title": "The first revelation",
+        "quran": "96:1-5"
+      },
+      {
+        "title": "Rise and warn",
+        "quran": "74:1-7"
+      },
+      {
+        "title": "The Night Journey",
+        "quran": "17:1"
+      },
+      {
+        "title": "The cave",
+        "quran": "9:40"
+      },
+      {
+        "title": "Badr",
+        "quran": "8:5-14"
+      },
+      {
+        "title": "The pledge under the tree",
+        "quran": "48:18-19"
+      },
+      {
+        "title": "The victory",
+        "quran": "110:1-3"
+      },
+      {
+        "title": "An excellent example",
+        "quran": "33:21"
+      },
+      {
+        "title": "A mercy to the worlds",
+        "quran": "21:107"
+      }
+    ],
+    "hadith": [
+      "hadith:sahih-al-bukhari:3"
+    ],
+    "aliases": [
+      "the life of muhammad ﷺ in the quran",
+      "life of muhammad ﷺ",
+      "muhammad ﷺ",
+      "muhammad"
+    ]
   }
 ]

@@ -52,9 +52,15 @@ async function quiz(category,n){const S=(await quran()).surahs,Q=await load('qur
 const CRISIS="I'm really sorry you're in this much pain. You deserve immediate, real-person support: please contact your local emergency number or a crisis line right now, or reach out to someone you trust and ask them to stay with you. If you'd like, I can also share verses and hadith about hope and mercy once you're safe, but your safety comes first.";
 const NOEV="I couldn't find reliable supporting evidence for this in my verified collection, so I won't guess or invent a reference. You could rephrase the question, or ask a qualified scholar.";
 const ABOUT="I'm DeenGuide, a study assistant for the Quran and Sunnah. I can find verses and hadith from my verified collection on a topic, help when you describe how you're feeling, and explain them with the sources shown. Try: “What does the Quran say about patience?” I don't give fatwas, so for rulings please ask a qualified scholar.";
+const CRISIS_BN="আপনি এত কষ্টে আছেন জেনে আমি সত্যিই দুঃখিত। এখনই সরাসরি কারও সাহায্য পাওয়া আপনার প্রয়োজন: অনুগ্রহ করে আপনার দেশের জরুরি নম্বরে বা কোনো হেল্পলাইনে এখনই যোগাযোগ করুন, অথবা বিশ্বস্ত কাউকে বলুন যেন তিনি আপনার পাশে থাকেন। আপনার নিরাপত্তাই সবার আগে।";
+const NOEV_BN="আমার যাচাইকৃত সংগ্রহে এ বিষয়ে নির্ভরযোগ্য প্রমাণ খুঁজে পাইনি, তাই আন্দাজে কিছু বলব না বা কোনো সূত্র বানাব না। প্রশ্নটি অন্যভাবে করে দেখতে পারেন, অথবা একজন যোগ্য আলেমকে জিজ্ঞাসা করতে পারেন।";
+const ABOUT_BN="আমি DeenGuide, কুরআন ও সুন্নাহ অধ্যয়নের একটি সহায়ক। আমি আমার যাচাইকৃত সংগ্রহ থেকে বিষয়ভিত্তিক আয়াত ও হাদীস খুঁজে দিই এবং সূত্রসহ ব্যাখ্যা করি। আমি ফতোয়া দিই না; মাসআলার জন্য যোগ্য আলেমকে জিজ্ঞাসা করুন।";
+const SCHOLAR_BN='এটি কোনো ফতোয়া বা শরয়ী রায় নয়। আপনার নির্দিষ্ট পরিস্থিতির সিদ্ধান্তের জন্য অনুগ্রহ করে একজন যোগ্য আলেমের পরামর্শ নিন।';
+const BAD_BN='ব্যাখ্যায় এমন একটি সূত্রের উল্লেখ আছে যা উপরের সূত্রগুলোর মধ্যে নেই। অনুগ্রহ করে উপরে দেওয়া সূত্রগুলোর উপর নির্ভর করুন।';
+const GEN_BN="\n6. Write the explanation in Bangla (বাংলা), in simple and respectful language. Do not translate, rewrite or quote the Arabic or the evidence text; the app shows those separately.";
 const SCHOLAR='This is not a fatwa or religious ruling. For a ruling on your specific situation, please consult a qualified scholar.';
-const SMALL=[[/^(assalam|as-salam|salam)/i,"Wa alaikum assalam wa rahmatullah! 😊 How can I help you today? You can ask about a topic in the Quran or Sunnah, or tell me how you're feeling."],[/^(hi|hello|hey)\b/i,"Hello! 😊 I'm DeenGuide. Ask me about a topic in the Quran or Sunnah, or tell me what's on your mind, and I'll look for relevant verses and hadith."],[/^(thanks|thank you|jazak)/i,"You're most welcome! 😊 Feel free to ask another question anytime."]];
-const RULING=[/\bfatwa\b/,/\bhalal\b/,/\bharam\b/,/\bpermissible\b/,/\bis it (allowed|a sin)\b/,/\bruling\b/,/\bjaiz\b/],CRISIS_RE=[/\bsuicid/,/\bkill myself\b/,/\bend my life\b/,/\bwant to die\b/,/\bself[- ]harm\b/];
+const SMALL=[[/^(আস\u09CD?সালামু|সালাম)/,"ওয়ালাইকুমুস সালাম ওয়া রাহমাতুল্লাহ! 😊 আমি আপনাকে কীভাবে সাহায্য করতে পারি? কুরআন বা সুন্নাহর কোনো বিষয়ে জিজ্ঞাসা করুন, অথবা আপনার মনের কথা বলুন।"],[/^(assalam|as-salam|salam)/i,"Wa alaikum assalam wa rahmatullah! 😊 How can I help you today? You can ask about a topic in the Quran or Sunnah, or tell me how you're feeling."],[/^(hi|hello|hey)\b/i,"Hello! 😊 I'm DeenGuide. Ask me about a topic in the Quran or Sunnah, or tell me what's on your mind, and I'll look for relevant verses and hadith."],[/^(thanks|thank you|jazak)/i,"You're most welcome! 😊 Feel free to ask another question anytime."]];
+const RULING=[/হালাল/,/হারাম/,/ফতোয়া|ফতওয়া/,/জায়েজ|জায়েয/,/\bfatwa\b/,/\bhalal\b/,/\bharam\b/,/\bpermissible\b/,/\bis it (allowed|a sin)\b/,/\bruling\b/,/\bjaiz\b/],CRISIS_RE=[/আত্মহত্যা/,/মরে যেতে চাই/,/বাঁচতে চাই না/,/নিজেকে শেষ করে/,/\bsuicid/,/\bkill myself\b/,/\bend my life\b/,/\bwant to die\b/,/\bself[- ]harm\b/];
 const PLAN="You prepare a search for an Islamic knowledge assistant. Return JSON: {\"category\":..., \"standalone\":..., \"queries\":[...]}. category is one of quran, hadith, emotional_support (user describes feelings or a situation), general_knowledge, religious_ruling (asks if something is halal/haram/permissible or wants a fatwa), chitchat (ONLY greetings, thanks, small talk or questions about the assistant; any factual question, even off-topic, is NOT chitchat). standalone: the latest message rewritten as a standalone English question using the conversation. queries: 4 short, diverse English search queries (different wording AND related concepts, e.g. for anxiety: worry, fear, trust in Allah, relief) to find Quran verses and hadith.";
 const GEN="You are DeenGuide, a careful assistant for Quran and Sunnah knowledge. Return JSON: {\"explanation\":..., \"used_evidence_ids\":[...]}.\nRULES:\n1. Use ONLY the evidence provided. Never add verses, hadith, numbers, or scholarly opinions that are not in the evidence.\n2. List the IDs of evidence you rely on in used_evidence_ids. Do not copy verse or hadith text into the explanation; the app displays it separately.\n3. Question category is: {category}.\n   - emotional_support: be warm and supportive, do not claim religious authority.\n   - religious_ruling: do NOT issue a ruling. Explain what the evidence says and state that a qualified scholar should be consulted.\n4. Keep the explanation under 180 words. Express uncertainty honestly.\n5. Do NOT write verse numbers, hadith numbers, surah names or collection names in the explanation; the app shows every reference separately. Say 'the verse above' or 'the hadith above' instead. Only restate or gently reflect on what the evidence says.";
 const GB='https://generativelanguage.googleapis.com/v1beta/',MK='dg_model:'+(CFG.model||'');
@@ -78,18 +84,18 @@ let IDX;async function index(){if(IDX)return IDX;const Q=await load('quran'),H=a
 async function search(qs,k=6){const{docs,df,N,avg}=await index(),qt=[...new Set(qs.flatMap(tok))];
  return docs.map(d=>{const tf={};d.t.forEach(w=>tf[w]=(tf[w]||0)+1);let s=0;for(const w of qt)if(tf[w])s+=Math.log(1+(N-df[w]+.5)/(df[w]+.5))*tf[w]*2.5/(tf[w]+1.5*(.25+.75*d.t.length/avg));return[s,d]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,k).map(x=>x[1])}
 const TH={};
-async function chat(b){const q=String(b.question||'').trim(),hist=TH[b.thread_id]=TH[b.thread_id]||[],low=q.toLowerCase(),done=t=>{hist.push({q,a:t});return{text:t,suggestions:[],confidence:null}};
- if(CRISIS_RE.some(r=>r.test(low)))return done(CRISIS);
+async function chat(b){const q=String(b.question||'').trim(),pv=!!b.private,hist=pv?[]:(TH[b.thread_id]=TH[b.thread_id]||[]),low=q.toLowerCase(),bn=b.lang=='bn'||/[\u0980-\u09FF]/.test(q),done=t=>{if(!pv)hist.push({q,a:t});return{text:t,suggestions:[],confidence:null}};
+ if(CRISIS_RE.some(r=>r.test(low)))return done(bn?CRISIS_BN+'\n\n'+CRISIS:CRISIS);
  if(q.length<40){const s=SMALL.find(x=>x[0].test(q));if(s)return done(s[1])}
  const plan=await gem(PLAN,`Conversation:\n${hist.slice(-3).map(x=>`User: ${x.q}\nAssistant: ${x.a.slice(0,300)}`).join('\n')||'(none)'}\n\nLatest message: ${q}`);
- if(plan.category=='chitchat')return done(ABOUT);
- const sq=plan.standalone||q,qs=[sq,...(plan.queries||[])],ev=await search(qs);if(!ev.length)return done(NOEV);
+ if(plan.category=='chitchat')return done(bn?ABOUT_BN:ABOUT);
+ const sq=plan.standalone||q,qs=[sq,...(plan.queries||[])],ev=await search(qs);if(!ev.length)return done(bn?NOEV_BN:NOEV);
  const cat=RULING.some(r=>r.test(low))?'religious_ruling':plan.category;
- const g=await gem(GEN.replace('{category}',cat),`Question: ${sq}\n\nEvidence:\n${ev.map(e=>`[${e.id}] ${e.citation}: ${e.text.slice(0,900)}`).join('\n\n')}`);
+ const g=await gem(GEN.replace('{category}',cat)+(bn?GEN_BN:''),`Question: ${sq}\n\nEvidence:\n${ev.map(e=>`[${e.id}] ${e.citation}: ${e.text.slice(0,900)}`).join('\n\n')}`);
  const ids=(g.used_evidence_ids||[]).map(x=>String(x).toLowerCase()),used=ev.filter(e=>ids.some(r=>r==e.id.toLowerCase()||e.id.toLowerCase().endsWith(':'+r))),shown=used.length?used:ev.slice(0,3);
  const bad=(String(g.explanation).match(/\b\d{1,3}:\d{1,3}\b/g)||[]).filter(r=>!shown.some(e=>e.id=='quran:'+r));
- let t=String(g.explanation).trim()+'\n\n### Evidence\n'+shown.map(e=>[`**${e.citation}**`,e.arabic&&'> '+e.arabic,'> '+e.text,e.extra&&'*'+e.extra+'*'].filter(Boolean).join('\n')).join('\n\n')+'\n\n### Sources\n'+shown.map(e=>'- '+e.citation).join('\n');
- if(cat=='religious_ruling')t+='\n\n⚠️ '+SCHOLAR;if(bad.length)t+='\n\n⚠️ The explanation mentions a reference that is not among the sources above. Please rely on the sources shown.';
+ let t=String(g.explanation).trim()+'\n\n### '+(bn?'প্রমাণ':'Evidence')+'\n'+shown.map(e=>[`**${e.citation}**`,e.arabic&&'> '+e.arabic,'> '+e.text,e.extra&&'*'+e.extra+'*'].filter(Boolean).join('\n')).join('\n\n')+'\n\n### '+(bn?'সূত্র':'Sources')+'\n'+shown.map(e=>'- '+e.citation).join('\n');
+ if(cat=='religious_ruling')t+='\n\n⚠️ '+(bn?SCHOLAR_BN:SCHOLAR);if(bad.length)t+='\n\n⚠️ '+(bn?BAD_BN:'The explanation mentions a reference that is not among the sources above. Please rely on the sources shown.');
  if(b.transparency)t+=`\n\n### How this answer was found\n**Searches run:** ${qs.map(x=>'“'+x+'”').join(' · ')}\n**Candidates examined:** ${ev.length} (keyword search over the verified collection)`;
  return done(t)}
 // ---------------------------------------------------------------- router (same URLs as api.py)
@@ -101,5 +107,6 @@ window.DG_LOCAL=async(url,o)=>{const u=new URL(url,'http://x'),p=u.pathname,q=u.
  if(m=p.match(/^\/api\/story\/(.+)$/))return story(decodeURIComponent(m[1]),rc);
  if(p=='/api/quiz')return quiz(q.get('category')||'mixed',Math.min(Math.max(+q.get('n')||10,1),15));
  if(p=='/api/chat')return chat(JSON.parse(o.body));
+ if(p=='/api/forget'){for(const k in TH)delete TH[k];return{ok:true}}
  throw new Error('Not found')};
 })();
