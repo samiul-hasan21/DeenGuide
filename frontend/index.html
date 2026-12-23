@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1c2f8f"><title>DeenGuide</title>
+<meta name="theme-color" content="#12584f"><title>DeenGuide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f5fb;--card:#fff;--ink:#12183a;--mu:#5d6585;--ac:#2a45c8;--on:#fff;--gold:#b97a0a;--bd:#dfe3f1;--hero1:#1c2f8f;--hero2:#2a45c8;--ok:#15803d;--no:#b91c1c;--r:16px}
+:root{--bg:#f6f8f5;--card:#fff;--ink:#162f2d;--mu:#536762;--ac:#0c7265;--on:#fff;--gold:#b97a0a;--bd:#dce6e1;--hero1:#12584f;--hero2:#0c7265;--ok:#15803d;--no:#b91c1c;--r:16px}
 :root[data-t=dark]{--bg:#0a1022;--card:#121a35;--ink:#e9ecfa;--mu:#97a0c4;--ac:#8aa2ff;--on:#0a1022;--gold:#f0b44c;--bd:#232c52;--hero1:#16215c;--hero2:#24398f;--ok:#4ade80;--no:#f87171}
 @media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#0a1022;--card:#121a35;--ink:#e9ecfa;--mu:#97a0c4;--ac:#8aa2ff;--on:#0a1022;--gold:#f0b44c;--bd:#232c52;--hero1:#16215c;--hero2:#24398f;--ok:#4ade80;--no:#f87171}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -76,10 +76,73 @@ textarea{width:100%;border:1px solid var(--bd);background:var(--card);border-rad
 .dlg h2{font:700 1.5rem Amiri,serif;margin:0 0 10px}.dlg p{margin:10px 0}.dlg a{color:var(--ac);font-weight:500}
 .err{text-align:center;padding:24px 8px;color:var(--mu)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Section colors are shared by the launcher and the destination. */
+:root{--accent:#126458;--pastel:#deefe8;--bright:#80dcc5;--paper:#f6f8f5}
+[data-page=chat]{--accent:#25649a;--pastel:#dfedfb;--bright:#97ceff;--paper:#f3f8fd}
+[data-page=stories]{--accent:#94521b;--pastel:#ffedd6;--bright:#ffc888;--paper:#fcf7ef}
+[data-page=quiz]{--accent:#7346a1;--pastel:#f0e6fb;--bright:#d3afff;--paper:#f8f5fd}
+[data-page=journal]{--accent:#a13e5d;--pastel:#fbe3ea;--bright:#ffaaca;--paper:#fdf5f7}
+[data-page=read]{--paper:#eff8f4;--accent:#006859}
+:root[data-page]{--ac:var(--accent);--bg:var(--paper);--tile:var(--pastel)}
+:root[data-t=dark][data-page]{--ac:var(--bright);--bg:#101c21;--card:#192a31;--bd:#304249;--tile:#21343b}
+@media(prefers-color-scheme:dark){
+ :root:not([data-t=light])[data-page]{--ac:var(--bright);--bg:#101c21;--card:#192a31;--bd:#304249;--tile:#21343b}
+}
+header h1,.st,.ph{color:var(--ac)}
+header h1 small{font-family:Figtree,system-ui,sans-serif}
+.ib{width:40px;height:40px;background:var(--card);color:var(--ac);display:grid;place-items:center}
+.ib svg.i{width:20px;height:20px}
+:root[data-page=today] nav{display:none}
+nav button.on{background:var(--tile);border-radius:12px}
+nav button.on::before{display:none}
+.welcome{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:linear-gradient(125deg,#103f40,#267970);color:white;padding:26px 18px 38px}
+.welcome svg{position:absolute;right:0;bottom:0;height:100%;width:100%;z-index:-1}
+.welcome h2{font:normal clamp(1.3rem,6vw,1.85rem)/1.3 Georgia,serif;margin:0 0 6px}
+.welcome p{font-size:.88rem;margin:0;color:#defff2}
+#launch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 22px}
+#launch button{display:flex;align-items:center;gap:10px;padding:14px 12px;min-height:74px;background:var(--card);border:1px solid var(--bd);border-radius:16px;text-align:left;font-weight:700;font-size:.93rem;line-height:1.25;box-shadow:0 3px 7px #14392f06}
+#launch button:first-child{grid-column:1/-1}
+#launch button:active{transform:scale(.98)}
+#launch span{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:13px;background:var(--pastel);color:var(--accent)}
+#launch small{display:block;font-weight:400;font-size:.79rem;color:var(--mu);margin-top:4px}
+#launch .arrow{margin-left:auto;color:var(--mu);width:18px}
+.daily-title{display:flex;align-items:center;gap:12px;font:normal 1.3rem Georgia,serif;margin:0}
+.daily-title:after{content:'';flex:1;border-top:1px solid var(--bd)}
+#daily .hero{background:linear-gradient(135deg,#104845,#11685c);border-radius:20px}
+#daily .hero .mu{color:#ffe3a9;font-weight:700}
+#daily .ar{line-height:2;margin:10px 0}
+@media(max-width:365px){
+ #launch button{padding:10px 8px;gap:7px;font-size:.85rem}
+ #launch span{width:34px;height:36px}
+ header{padding-inline:12px}
+ .welcome{padding-left:12px}
+ .welcome svg{right:-18px}
+}
 </style></head><body><div class="app">
 <header><h1>DeenGuide<small id="hs">Quran &amp; Hadith companion</small></h1><div class="row" style="flex-wrap:nowrap"><button class="ib" id="gb" aria-label="Settings">⚙</button><button class="ib" id="ab" aria-label="About DeenGuide">i</button><button class="ib" id="th" aria-label="Switch light or dark theme">◐</button></div></header>
 <main id="main">
-<section id="today"></section>
+<section id="today">
+  <div class="welcome">
+    <svg viewBox="0 0 360 146" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+      <defs>
+        <path id="tower" d="M-4 0v-58l-2-4h3v-19l3-12 3 12v19h3l-2 4V0Z"/>
+        <path id="dome" d="M-28 0v-28h3C-31-51-7-52 0-66 7-52 31-51 25-28h3V0Z"/>
+      </defs>
+      <circle cx="296" cy="82" r="56" fill="#ffe1a0" opacity=".1"/>
+      <circle cx="296" cy="82" r="43" fill="#ffda94"/>
+      <path fill="#8ab7a3" d="M0 146Q93 115 160 121T360 76V146"/>
+      <g fill="#30766b"><use href="#tower" transform="translate(238 135) scale(.75)"/><use href="#dome" transform="translate(260 131) scale(.7)"/><use href="#tower" transform="translate(351 120)"/></g>
+      <g fill="#103f40"><use href="#tower" transform="translate(265 135) scale(1.2)"/><use href="#dome" transform="translate(301 132)"/><use href="#tower" transform="translate(336 135) scale(1.2)"/>
+      <path d="M0 146Q56 110 148 133T360 106V146Z"/><path d="M300 68v-9h2v9m3-17a5 5 0 1 1-7 0 4 4 0 0 0 7 0"/></g>
+      <path fill="#ffdc98" d="M297 129v-12q4-10 8 0v12m-23-6v-8q3-7 6 0v8m26 0v-8q3-7 6 0v8M220 20l1 5 5 1-5 1-1 5-1-5-5-1 5-1zm97-11 1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+    </svg>
+    <h2>Assalamu Alaikum</h2>
+    <p>Welcome to DeenGuide</p>
+  </div>
+  <div id="launch" role="group" aria-label="Explore DeenGuide"></div>
+  <h2 class="daily-title">Today’s reflections</h2>
+  <div id="daily" aria-live="polite"></div>
+</section>
 <section id="chat"><div id="msgs"></div><div class="comp"><label class="tr"><input type="checkbox" id="tr"> Show how answers were found</label>
 <div class="row"><input id="q" placeholder="Ask, or tell me how you feel…" enterkeyhint="send" autocomplete="off"><button class="btn p" id="send">Send</button></div></div></section>
 <section id="read"><h2 class="st">Read &amp; Listen</h2><div class="bar"><select id="sur" aria-label="Surah"></select><select id="rec" aria-label="Reciter" style="margin-top:8px"></select><div class="row" style="margin-top:8px"><button class="btn" id="cont">Continue where I stopped</button><label class="chip" style="margin-left:auto"><input type="checkbox" id="en" checked> Translation</label></div></div><div id="verses"></div></section>
@@ -121,9 +184,26 @@ const T=document.documentElement,setT=t=>{t?T.dataset.t=t:delete T.dataset.t};se
 $('#th').onclick=()=>{const d=T.dataset.t?T.dataset.t=='dark':matchMedia('(prefers-color-scheme:dark)').matches,n=d?'light':'dark';setT(n);ls.set('dg_theme',n)};
 // nav
 const P={today:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',read:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>',stories:'<path d="M6 4h9a3 3 0 0 1 3 3v13H9a3 3 0 0 1-3-3z"/><path d="M9 8h6M9 12h6"/>',quiz:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.300l6-.7z"/>',journal:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13 7l4 4"/>'};
-const TABS=[['today','Today'],['chat','Chat'],['read','Read'],['stories','Stories'],['quiz','Quiz'],['journal','Journal']],inited={};
+const TABS=[['today','Home'],['chat','Chat'],['read','Read'],['stories','Stories'],['quiz','Quiz'],['journal','Journal']],inited={};
 $('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}"><svg class="i" viewBox="0 0 24 24">${P[t[0]]}</svg>${t[1]}</button>`).join('');
-function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==id));$('#main').scrollTop=0;
+const shortcuts=[
+ ['chat','Ask DeenGuide','Explore the Quran and Sunnah'],
+ ['read','Read & Listen'],['stories','Prophet Stories'],['quiz','Quiz'],['journal','Journal']
+];
+const icon=path=>`<svg class="i" aria-hidden="true" viewBox="0 0 24 24">${path}</svg>`;
+$('#gb').innerHTML=icon('<path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h10m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>');
+$('#th').innerHTML=icon(P.today);
+$('#ab').innerHTML=icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/>');
+$('#launch').innerHTML=shortcuts.map(([id,title,hint])=>
+ `<button data-page="${id}"><span>${icon(P[id])}</span><b>${title}${hint?`<small>${hint}</small>`:''}</b>
+ ${hint?'<svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>':''}</button>`).join('');
+$('#launch').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.page)};
+function show(id){
+ if(!TABS.some(([key])=>key===id))return;
+ T.dataset.page=id;
+ if(id==='chat'&&!ls.get('dg_welcome',0))about();
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==id));$('#main').scrollTo({top:0,behavior:'instant'});
+ if(id==='today' && dailyDate!==new Date().toDateString())inited.today=0;
  if(!inited[id]){inited[id]=1;({today,chat:chatInit,read:initRead,stories:storiesInit,quiz:qsetup,journal:jrender}[id])()}}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
 // audio
@@ -132,8 +212,12 @@ function stopAudio(){const a=$('#au');a.onended=a.onerror=null;a.pause();a.remov
 $('#ps').onclick=stopAudio;$('#pp').onclick=()=>{const a=$('#au');if(a.paused){a.play();$('#pp').textContent='Pause'}else{a.pause();$('#pp').textContent='Resume'}};
 document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p)play(p.dataset.play);const j=e.target.closest('[data-jot]');if(j)jot(j.dataset.jot);const s=e.target.closest('[data-s]');if(s)send(s.dataset.s);const st=e.target.closest('[data-st]');if(st)story(st.dataset.st)});
 // today
-let D={};
-async function today(){const el=$('#today'),d=new Date(),p=n=>String(n).padStart(2,'0'),day=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+let D={},dailyDate;
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden && T.dataset.page==='today' && dailyDate!==new Date().toDateString())today();
+});
+async function today(){const el=$('#daily'),d=new Date(),p=n=>String(n).padStart(2,'0'),day=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+ dailyDate=d.toDateString();
  el.innerHTML='<p class="mu">Loading…</p>';
  try{const r=await api('/api/daily?day='+day);D={ayah:r.ayah,hadith:r.hadith};$('#hs').textContent=r.label;
  el.innerHTML=`<div class="card hero"><div class="mu">Ayah of the day · ${E(r.ayah.title)}</div>${r.ayah.arabic?`<div class="ar" dir="rtl">${E(r.ayah.arabic)}</div>`:''}<div>${E(r.ayah.en)}</div><div class="row" style="margin-top:12px">${r.ayah.audio?`<button class="btn g" data-play="${E(r.ayah.audio)}">Listen</button>`:''}<button class="btn g" data-jot="ayah">Reflect on this</button></div></div>
@@ -222,6 +306,5 @@ function forget(){tid=localStorage.dg_thread=Date.now().toString(36)+Math.random
 $('#pm').onchange=e=>{priv=e.target.checked;ls.set('dg_private',priv);forget();toast(priv?'Private mode is on':'Private mode is off')};
 $('#gb').onclick=()=>{srender();$('#so').hidden=false;$('#sok').focus()};$('#sok').onclick=()=>{$('#so').hidden=true};
 REMS.forEach(r=>rem[r[0]]?.on&&remSet(r[0]));   // keep the phone's alarms in step with these settings
-if(!ls.get('dg_welcome',0))about();
 show('today');
 </script></body></html>
