@@ -1,10 +1,10 @@
 # DeenGuide
 
-**A Quran and Sunnah study assistant that answers only from a verified collection, shows its sources, and shows its work.**
+DeenGuide is a Quran and Sunnah study assistant. Search for a topic, look up a verse such as `13:28`, or describe how you feel. Read the Arabic text alongside translations, listen to recitations and save reflections in your journal.
 
-DeenGuide helps people explore verses, hadith, and the stories of the prophets. You can ask a question, describe how you feel, read and listen to the Quran, take a quiz, keep a private journal, and save what matters to you. It is a *study aid*: it never issues fatwas, never invents a reference, and says so when it cannot find reliable evidence.
+**[Android setup](android/README.md)** · **[Python quick start](#quick-start)** · **[GPLv3](LICENSE)** · **[Third-party notices](THIRD_PARTY_NOTICES.md)**
 
-> **Not a religious authority.** For rulings and personal religious questions, please ask a qualified scholar. Every verse and hadith shown comes from the verified data in this repository, and the sources are always displayed so you can check them.
+> DeenGuide is a study aid. Check explanations against the cited passages and ask a qualified scholar about personal religious rulings.
 
 ---
 
@@ -29,6 +29,8 @@ DeenGuide helps people explore verses, hadith, and the stories of the prophets. 
 
 ## Design principles
 
+The Python app uses LangGraph for retrieval, review and explanation checks. The Android app has its own [local search and chat engine](android/offline/engine.js). The table below describes the Python implementation.
+
 | Principle | How it is enforced in the code |
 |---|---|
 | **Never fabricate a reference** | The model only returns the *IDs* of the evidence it used. The app writes the Arabic text, translation and reference itself from stored data (`guardrails.hydrate_citations`). Invented IDs are dropped, and any verse number in the explanation that is not in the evidence is rejected. |
@@ -39,11 +41,20 @@ DeenGuide helps people explore verses, hadith, and the stories of the prophets. 
 | **Humans approve new knowledge** | A new Tafsir or reference document cannot influence answers until a reviewer approves it. |
 | **Care in a crisis** | Messages suggesting self-harm skip search and receive a supportive message urging immediate help from real people. |
 | **Personal data stays with the person** | Journal, bookmarks and quiz scores are saved only in the user's own browser, not on the server. |
-| **Content comes from sources, not memory** | Quran and hadith text is copied from open datasets by scripts; the project owner chooses *which* items. |
+| **Source texts** | Build scripts retrieve the selected Quran and hadith editions using the references in `data/curation/`. |
 
 ---
 
 ## Features
+
+### Android
+
+- **Chat** searches 6,236 Quran verses and 88 hadith on the device. Try `13:28` or `১৩:২৮` offline. Online explanations can be in English or Bangla.
+- **Read & Listen** offers English, Bangla, both translations or Arabic alone. Adjust text size and spacing, practise in Memorization mode, or choose one of six reciters.
+- **Prayer times** support all 64 districts of Bangladesh, optional location detection and reminders.
+- **Stories** includes search and a Life stories filter.
+
+The sections below describe the Python app and its shared content. For Android model settings, see [Android chat configuration](#android-chat-configuration).
 
 ### Chat
 - Ask a question ("What does the Quran say about patience?"), describe a feeling ("I feel anxious about my future"), or ask for a story ("Tell me the story of Prophet Yusuf").
@@ -61,12 +72,7 @@ A **verse and a hadith of the day** from the verified collection, with Arabic, t
 All 114 surahs, Arabic with English, verse-by-verse audio from six reciters that continues through the surah, and a **last-read mark** so you can return to where you stopped.
 
 ### Stories
-**21 stories** in three groups, each with a short summary followed by the verses and hadith it is based on:
-- *Prophets*: Adam, Nuh, Ibrahim, Yusuf, Musa, Yunus, Ayyub, Sulaiman, Zakariya and Yahya, Maryam and Isa.
-- *Quranic narratives*: Luqman's advice, the People of the Cave, Dhul-Qarnayn, Musa and the servant of Allah, the People of the Trench.
-- *Hadith stories*: the first revelation, the three men in the cave, the man who repented, the leper, the bald man and the blind man, the woman and the thirsty dog, the Prophet and Abu Bakr in the cave.
-
-You can read them in the Stories tab or ask about them in chat (answered directly from the curated story, without needing an AI model).
+The [collection](data/stories/stories.json) contains **125 entries** across three groups. There are 75 entries about prophets, 44 Quranic narratives and 6 hadith stories. Each entry links its summary to supporting passages. The Python chat can also retrieve a story directly without a model call.
 
 ### Quiz
 5, 10 or 15 questions in Mixed, Quran, Hadith, or Islamic basics. Verse, surah and hadith questions are **generated from the verified data**, so the answers are always checked against the sources. Each answer has an explanation, and a review of mistakes follows. Scores are kept.
@@ -170,7 +176,15 @@ Re-run `python -m scripts.ingest_data` whenever the data changes. It is safe to 
 
 ## Configuration
 
-Copy `.env.example` to `.env`. **Never commit `.env`.**
+### Android chat configuration
+
+The [APK workflow](.github/workflows/android.yml) uses `gemini-3.5-flash` first. With both `GOOGLE_API_KEY` and `OPENROUTER_API_KEY` configured, a temporary service failure can switch the current question to `openrouter/free`, then to `openai/gpt-4o-mini` if the free service is unavailable. The second fallback can incur charges. Disable OpenRouter under **Settings → Chat backup**.
+
+The app shows matching local passages when online explanations are unavailable. Local search works without keys. Read the [APK privacy warning](#privacy-and-safety) before distributing a build.
+
+### Python configuration
+
+For local Python development, copy `.env.example` to `.env` if you have not already configured it. **Never commit `.env`.** The following defaults apply to the Python app.
 
 | Setting | Default | Purpose |
 |---|---|---|
@@ -195,10 +209,11 @@ Copy `.env.example` to `.env`. **Never commit `.env`.**
 
 | What | Size | Where it comes from |
 |---|---|---|
-| Curated verses (Python chat, Today and quiz) | 151 | Open datasets via `scripts/build_dataset.py`; Saheeh International translation; Arabic in the Tanzil simple script |
-| Curated hadith | 88 (54 Bukhari, 34 Muslim) | Open datasets; Muhsin Khan (Bukhari) and Abdul Hamid Siddiqui (Muslim) translations |
+| Curated verses (Python chat, Today and quiz) | 151 | [Dataset builder](scripts/build_dataset.py), Saheeh International translation and Tanzil simple-script Arabic |
+| Curated hadith | 88 (54 Bukhari, 34 Muslim) | Muhsin Khan (Bukhari) and Abdul Hamid Siddiqui (Muslim) translations |
 | Full Quran for reading and Android Chat | 6,236 verses | `scripts/build_reader_data.py` |
-| Stories | 21 | `data/stories/stories.json` (curated; text read from the verified data) |
+| Bangla reader | 6,236 verses | [QuranEnc, Dr. Abu Bakr Muhammad Zakaria](https://quranenc.com/en/browse/bengali_zakaria), version 1.1.1 |
+| Stories | 125 | `data/stories/stories.json` (curated; text read from the verified data) |
 | Quiz basics | 33 questions, 34 terms | `data/quiz/` |
 | Evaluation questions | 46 | `eval/eval_set.json` |
 
@@ -238,6 +253,10 @@ Story summaries are written for DeenGuide, kept short, and limited to what the c
 ## Project structure
 
 ```
+LICENSE                     GNU General Public License version 3
+THIRD_PARTY_NOTICES.md      Sources, attributions and redistribution terms
+android/                    Android project, asset builder and offline chat engine
+frontend/                   Mobile interface, reader, prayer tools and bundled notices
 app.py                      Gradio app: Chat, Today, Read & Listen, Stories, Quiz, Journal, Bookmarks, Reviewer
 deenguide/
   graph.py                  Chat workflow (LangGraph): rewrite, classify, retrieve, grade, generate, validate, respond
@@ -329,7 +348,9 @@ The context window is that of the language model you choose; the app never comes
 
 ## Privacy and safety
 
-- **API keys** live only in `.env` on the server. `.env` is in `.gitignore`. If a key is ever exposed, delete it at the provider and create a new one.
+- **Android APKs can expose API keys.** The [asset builder](android/sync_assets.py) writes configured provider keys into `config.js` inside the APK. Anyone with a copy can recover them. GitHub Actions secrets protect the build inputs only. For a public build, omit shared keys and use local search, or move provider calls to a protected server. Revoke exposed keys with the provider.
+- **Private mode** controls Android chat history. Online explanations still send the question to an AI service. If backup is enabled and used, OpenRouter and its model provider receive the current question and relevant passages without the earlier conversation.
+- **Python credentials** belong in the server environment or an untracked local `.env` file.
 - **Personal data**: see [Where personal data lives](#where-personal-data-lives). Exported files are created in the browser, not on the server.
 - **Reviewer token**: change `REVIEWER_TOKEN` before sharing the app. It is a simple shared secret for a demo; a public deployment needs real login and roles.
 - **Public deployment**: the chat spends your model credits, so add rate limits and spending caps first.
@@ -340,19 +361,20 @@ The context window is that of the language model you choose; the app never comes
 
 ## Credits and licences
 
-- **Arabic text**: [Tanzil Project](https://tanzil.net). **English translation**: Saheeh International (via Tanzil).
-- **Hadith**: Sahih al-Bukhari (Muhsin Khan) and Sahih Muslim (Abdul Hamid Siddiqui), from the open datasets [fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api) and [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api).
-- **Recitation audio**: [EveryAyah.com](https://everyayah.com), streamed from their server, with credit to the reciters.
-- Built with LangChain, LangGraph, ChromaDB, Sentence-Transformers, PyMuPDF, Gradio and LangSmith.
+DeenGuide’s original source code is licensed under the [GNU General Public License, version 3](LICENSE). You may use, modify and redistribute the software under its terms. When sharing a downloadable APK, keep the licence and copyright notices and make the matching source code and build scripts available alongside it.
 
-Please check the terms of these sources before publishing the app publicly, and keep the credits. The code in this repository has no licence file yet; add one before sharing it.
+The Quran text, translations, hadith editions, recitations, location data and third-party software retain their own terms. See [Third-party notices](THIRD_PARTY_NOTICES.md) for the source editions, licence links and distribution checklist.
+
+- **Quran** — Arabic text from the [Tanzil Project](https://tanzil.net/), English translation by Saheeh International and Bangla translation and footnotes by [Dr. Abu Bakr Muhammad Zakaria via QuranEnc](https://quranenc.com/en/browse/bengali_zakaria).
+- **Hadith** — Sahih al-Bukhari and Sahih Muslim, with English translations by Muhsin Khan and Abdul Hamid Siddiqui, respectively.
+- **Recitation and prayer times** — audio streamed from [EveryAyah](https://everyayah.com/), calculations by [Adhan JS](https://github.com/batoulapps/adhan-js) and Bangladesh district data from [Open Admin Data](https://github.com/open-admin-data/bangladesh-administrative-divisions).
 
 ---
 
 ## Known limitations and roadmap
 
 - **Python chat collection**: 151 curated verses and 88 hadith, so many valid questions get an honest refusal. Grow it through the curation lists.
-- **English only**: answers and sources are in English (each verse and hadith also shows its Arabic). Bangla translation is a natural next step.
+- **Language coverage** varies by feature. The Android reader offers Bangla translation and footnotes. Android Chat supports Bangla explanations but displays source passages in Arabic and English.
 - **Story summaries are written for DeenGuide** and need review by someone knowledgeable.
 - **Confidence is a heuristic**, not a probability.
 - **Quality depends on the language model and embeddings** you configure; measure with `run_eval`.
