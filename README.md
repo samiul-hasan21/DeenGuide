@@ -195,9 +195,9 @@ Copy `.env.example` to `.env`. **Never commit `.env`.**
 
 | What | Size | Where it comes from |
 |---|---|---|
-| Curated verses (used by chat, Today, quiz) | 151 | Open datasets via `scripts/build_dataset.py`; Saheeh International translation; Arabic in the Tanzil simple script |
+| Curated verses (Python chat, Today and quiz) | 151 | Open datasets via `scripts/build_dataset.py`; Saheeh International translation; Arabic in the Tanzil simple script |
 | Curated hadith | 88 (54 Bukhari, 34 Muslim) | Open datasets; Muhsin Khan (Bukhari) and Abdul Hamid Siddiqui (Muslim) translations |
-| Full Quran for reading | 6,236 verses | `scripts/build_reader_data.py` |
+| Full Quran for reading and Android Chat | 6,236 verses | `scripts/build_reader_data.py` |
 | Stories | 21 | `data/stories/stories.json` (curated; text read from the verified data) |
 | Quiz basics | 33 questions, 34 terms | `data/quiz/` |
 | Evaluation questions | 46 | `eval/eval_set.json` |
@@ -351,11 +351,11 @@ Please check the terms of these sources before publishing the app publicly, and 
 
 ## Known limitations and roadmap
 
-- **Small collection**: 151 curated verses and 88 hadith, so many valid questions get an honest refusal. Grow it through the curation lists.
+- **Python chat collection**: 151 curated verses and 88 hadith, so many valid questions get an honest refusal. Grow it through the curation lists.
 - **English only**: answers and sources are in English (each verse and hadith also shows its Arabic). Bangla translation is a natural next step.
 - **Story summaries are written for DeenGuide** and need review by someone knowledgeable.
 - **Confidence is a heuristic**, not a probability.
 - **Quality depends on the language model and embeddings** you configure; measure with `run_eval`.
 - **Streaming** shows pipeline progress and then reveals the validated answer; raw tokens are not streamed, because the answer must pass the safety check first.
-- **Mobile app**: the Gradio interface can be wrapped in an Android WebView with the backend hosted separately. A lighter API + mobile frontend was prototyped and parked.
+- **Android app**: see [Android setup and offline Chat](android/README.md) for local search, Gemini availability and reminder settings.
 - Not yet built: multi-agent design (deliberately skipped), cloud deployment, login, a larger evaluation set.

@@ -1,7 +1,16 @@
 # DeenGuide for Android (works fully inside the phone)
 
-Today, Read & Listen, Stories, Quiz and Journal run offline inside the app. Chat calls Gemini directly with the key
-that is baked in at build time. Audio, fonts and chat need internet.
+Today, Read & Listen, Stories, Quiz, Journal and Chat source search work offline. Gemini explanations, streamed recitation and remote fonts need internet access.
+
+## Android Chat
+
+Search all 6,236 Quran verses and 88 hadith using English keywords. For a direct lookup, type a reference like `13:28` or `১৩:২৮`. The app reads citations and text from its local collection. A missing reference returns a no-match message.
+
+The app recognizes common feelings in English and Bangla and shows related passages while an explanation loads. Offline Bangla matching covers selected topics and phrases. It does not translate arbitrary questions. Read & Listen has a separate Bangla translation.
+
+On temporary service errors Chat retries up to three times per message, normally waiting 2, 4 and 8 seconds. It can use another stable Flash model available to the same Gemini key. Network loss, missing credentials, timeouts or unverifiable explanations leave the user with local sources when available. The app does not generate an offline explanation or give a religious ruling.
+
+Run `node --test tests/android_chat.test.cjs` from the repository root with Node 20 or later. The tests use the bundled datasets and simulate Gemini responses.
 
 ## Build on your PC (Android Studio)
 1. `python android/sync_assets.py`   (copies the web app + data + your key from `.env` into the project)

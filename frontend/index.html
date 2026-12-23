@@ -299,10 +299,12 @@ const add=(c,h)=>{const d=document.createElement('div');d.className='m '+c;d.inn
 const conf=c=>{if(!c)return'';const l=String(c.level||c.label||'');return l?`<div><span class="pill" title="${E((c.reasons||[]).join(' · '))}">${E(/confid/i.test(l)?l:l+' confidence')}</span></div>`:''};
 async function send(text){const q=(text??$('#q').value).trim();if(!q||busy)return;busy=true;$('#send').disabled=true;$('#q').value='';document.querySelector('#msgs .empty')?.remove();document.querySelectorAll('.sug').forEach(s=>s.remove());
  add('u',E(q));const w=add('b','<span class="dots"><span></span><span></span><span></span></span>');
- try{const r=await api('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,thread_id:tid,transparency:$('#tr').checked,lang,private:priv})});
+ try{const r=await api('/api/chat',{onProgress:text=>{w.innerHTML=md(text)},method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,thread_id:tid,transparency:$('#tr').checked,lang,private:priv})});
  const sg=(r.suggestions||[]).map(s=>typeof s=='string'?s:s.text||s.question||'').filter(Boolean);
  w.innerHTML=md(r.text)+conf(r.confidence)+(sg.length?`<div class="sug">${sg.map(s=>`<button class="chip" data-s="${E(s)}">${E(s)}</button>`).join('')}</div>`:'')}
- catch(e){w.textContent=e.message=='Failed to fetch'?"Can't reach the server. Check your connection and try again.":e.message}
+ catch(e){w.textContent=window.DG_LOCAL?
+  (lang==='bn'?'এখন উত্তর দেওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।':'I couldn’t finish the reply. Please try again shortly.'):
+  e.message=='Failed to fetch'?"Can't reach the server. Check your connection and try again.":e.message}
  busy=false;$('#send').disabled=false;w.scrollIntoView({block:'end'})}
 $('#send').onclick=()=>send();$('#q').onkeydown=e=>{if(e.key=='Enter')send()};$('#tr').checked=ls.get('dg_trace',false);$('#tr').onchange=e=>ls.set('dg_trace',e.target.checked);
 // read

@@ -56,48 +56,280 @@ const CRISIS_BN="আপনি এত কষ্টে আছেন জেনে �
 const NOEV_BN="আমার যাচাইকৃত সংগ্রহে এ বিষয়ে নির্ভরযোগ্য প্রমাণ খুঁজে পাইনি, তাই আন্দাজে কিছু বলব না বা কোনো সূত্র বানাব না। প্রশ্নটি অন্যভাবে করে দেখতে পারেন, অথবা একজন যোগ্য আলেমকে জিজ্ঞাসা করতে পারেন।";
 const ABOUT_BN="আমি DeenGuide, কুরআন ও সুন্নাহ অধ্যয়নের একটি সহায়ক। আমি আমার যাচাইকৃত সংগ্রহ থেকে বিষয়ভিত্তিক আয়াত ও হাদীস খুঁজে দিই এবং সূত্রসহ ব্যাখ্যা করি। আমি ফতোয়া দিই না; মাসআলার জন্য যোগ্য আলেমকে জিজ্ঞাসা করুন।";
 const SCHOLAR_BN='এটি কোনো ফতোয়া বা শরয়ী রায় নয়। আপনার নির্দিষ্ট পরিস্থিতির সিদ্ধান্তের জন্য অনুগ্রহ করে একজন যোগ্য আলেমের পরামর্শ নিন।';
-const BAD_BN='ব্যাখ্যায় এমন একটি সূত্রের উল্লেখ আছে যা উপরের সূত্রগুলোর মধ্যে নেই। অনুগ্রহ করে উপরে দেওয়া সূত্রগুলোর উপর নির্ভর করুন।';
+const BAD_BN='ব্যাখ্যাটি যাচাই করা যায়নি। মূল সূত্রগুলো নিচে দেওয়া হলো।';
 const GEN_BN="\n6. Write the explanation in Bangla (বাংলা), in simple and respectful language. Do not translate, rewrite or quote the Arabic or the evidence text; the app shows those separately.";
 const SCHOLAR='This is not a fatwa or religious ruling. For a ruling on your specific situation, please consult a qualified scholar.';
 const SMALL=[[/^(আস\u09CD?সালামু|সালাম)/,"ওয়ালাইকুমুস সালাম ওয়া রাহমাতুল্লাহ! 😊 আমি আপনাকে কীভাবে সাহায্য করতে পারি? কুরআন বা সুন্নাহর কোনো বিষয়ে জিজ্ঞাসা করুন, অথবা আপনার মনের কথা বলুন।"],[/^(assalam|as-salam|salam)/i,"Wa alaikum assalam wa rahmatullah! 😊 How can I help you today? You can ask about a topic in the Quran or Sunnah, or tell me how you're feeling."],[/^(hi|hello|hey)\b/i,"Hello! 😊 I'm DeenGuide. Ask me about a topic in the Quran or Sunnah, or tell me what's on your mind, and I'll look for relevant verses and hadith."],[/^(thanks|thank you|jazak)/i,"You're most welcome! 😊 Feel free to ask another question anytime."]];
 const RULING=[/হালাল/,/হারাম/,/ফতোয়া|ফতওয়া/,/জায়েজ|জায়েয/,/\bfatwa\b/,/\bhalal\b/,/\bharam\b/,/\bpermissible\b/,/\bis it (allowed|a sin)\b/,/\bruling\b/,/\bjaiz\b/],CRISIS_RE=[/আত্মহত্যা/,/মরে যেতে চাই/,/বাঁচতে চাই না/,/নিজেকে শেষ করে/,/\bsuicid/,/\bkill myself\b/,/\bend my life\b/,/\bwant to die\b/,/\bself[- ]harm\b/];
 const PLAN="You prepare a search for an Islamic knowledge assistant. Return JSON: {\"category\":..., \"standalone\":..., \"queries\":[...]}. category is one of quran, hadith, emotional_support (user describes feelings or a situation), general_knowledge, religious_ruling (asks if something is halal/haram/permissible or wants a fatwa), chitchat (ONLY greetings, thanks, small talk or questions about the assistant; any factual question, even off-topic, is NOT chitchat). standalone: the latest message rewritten as a standalone English question using the conversation. queries: 4 short, diverse English search queries (different wording AND related concepts, e.g. for anxiety: worry, fear, trust in Allah, relief) to find Quran verses and hadith.";
 const GEN="You are DeenGuide, a careful assistant for Quran and Sunnah knowledge. Return JSON: {\"explanation\":..., \"used_evidence_ids\":[...]}.\nRULES:\n1. Use ONLY the evidence provided. Never add verses, hadith, numbers, or scholarly opinions that are not in the evidence.\n2. List the IDs of evidence you rely on in used_evidence_ids. Do not copy verse or hadith text into the explanation; the app displays it separately.\n3. Question category is: {category}.\n   - emotional_support: be warm and supportive, do not claim religious authority.\n   - religious_ruling: do NOT issue a ruling. Explain what the evidence says and state that a qualified scholar should be consulted.\n4. Keep the explanation under 180 words. Express uncertainty honestly.\n5. Do NOT write verse numbers, hadith numbers, surah names or collection names in the explanation; the app shows every reference separately. Say 'the verse above' or 'the hadith above' instead. Only restate or gently reflect on what the evidence says.";
-const GB='https://generativelanguage.googleapis.com/v1beta/',MK='dg_model:'+(CFG.model||'');
-let MODEL=(()=>{try{return localStorage.getItem(MK)}catch{return null}})()||CFG.model||'gemini-3.5-flash-lite';
-const gcall=(system,user)=>fetch(`${GB}models/${MODEL}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':CFG.gemini},
- body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:user}]}],generationConfig:{responseMimeType:'application/json'}})});
-// If Google says the model does not exist for this key (models get retired), pick the newest stable Flash model the key can use.
-async function findModel(){const r=await fetch(GB+'models?pageSize=200',{headers:{'x-goog-api-key':CFG.gemini}});if(!r.ok)return null;
- const c=((await r.json()).models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>{const x=/^models\/gemini-(\d+(?:\.\d+)?)-flash(-lite)?$/.exec(m.name);return x&&{n:m.name.slice(7),s:parseFloat(x[1])*10+(x[2]?0:1)}}).filter(Boolean).sort((a,b)=>b.s-a.s);return c[0]&&c[0].n}
-async function gem(system,user){if(!CFG.gemini)throw new Error('Chat is not set up in this build of the app.');
- let r=await gcall(system,user);
- if(r.status==404){const m=await findModel();if(m&&m!=MODEL){MODEL=m;try{localStorage.setItem(MK,m)}catch{}r=await gcall(system,user)}}
- if(!r.ok){let msg='';try{msg=(await r.json()).error?.message||''}catch{}throw new Error(r.status==429?'The assistant is busy. Please try again in a minute.':`The assistant is unavailable right now (error ${r.status}${msg?': '+msg.slice(0,140):''}).`)}
- const d=await r.json(),t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');try{return JSON.parse(t.replace(/^```json|```$/g,'').trim())}catch{throw new Error('The assistant sent an unreadable reply. Please try again.')}}
-const STOP=new Set('the and for are was were with that this what does how you your about say tell quran hadith islam allah from have not but can his her him they them their there which when who why would could should into than then also any all'.split(' '));
-const tok=s=>(s.toLowerCase().match(/[a-z]+/g)||[]).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.slice(0,6));
-let IDX;async function index(){if(IDX)return IDX;const Q=await load('quran'),H=await hadith();
- const docs=[...Q.map(v=>({id:`quran:${v.surah}:${v.ayah}`,citation:`Quran ${v.surah}:${v.ayah} (${v.surah_name})`,arabic:v.arabic,text:v.translation,extra:v.translation_source?'Translation: '+v.translation_source:'',kw:v.translation+' '+v.surah_name})),
-  ...H.map(h=>({id:h.id,citation:`${h.collection} ${h.number}`,arabic:h.arabic||'',text:h.text,extra:h.grade?'Grade: '+h.grade:'',kw:h.text+' '+(h.book||'')}))];
- const df={};docs.forEach(d=>{d.t=tok(d.kw);new Set(d.t).forEach(w=>df[w]=(df[w]||0)+1)});return IDX={docs,df,N:docs.length,avg:docs.reduce((a,d)=>a+d.t.length,0)/docs.length}}
-async function search(qs,k=6){const{docs,df,N,avg}=await index(),qt=[...new Set(qs.flatMap(tok))];
- return docs.map(d=>{const tf={};d.t.forEach(w=>tf[w]=(tf[w]||0)+1);let s=0;for(const w of qt)if(tf[w])s+=Math.log(1+(N-df[w]+.5)/(df[w]+.5))*tf[w]*2.5/(tf[w]+1.5*(.25+.75*d.t.length/avg));return[s,d]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,k).map(x=>x[1])}
-const TH={};
-async function chat(b){const q=String(b.question||'').trim(),pv=!!b.private,hist=pv?[]:(TH[b.thread_id]=TH[b.thread_id]||[]),low=q.toLowerCase(),bn=b.lang=='bn'||/[\u0980-\u09FF]/.test(q),done=t=>{if(!pv)hist.push({q,a:t});return{text:t,suggestions:[],confidence:null}};
- if(CRISIS_RE.some(r=>r.test(low)))return done(bn?CRISIS_BN+'\n\n'+CRISIS:CRISIS);
- if(q.length<40){const s=SMALL.find(x=>x[0].test(q));if(s)return done(s[1])}
- const plan=await gem(PLAN,`Conversation:\n${hist.slice(-3).map(x=>`User: ${x.q}\nAssistant: ${x.a.slice(0,300)}`).join('\n')||'(none)'}\n\nLatest message: ${q}`);
- if(plan.category=='chitchat')return done(bn?ABOUT_BN:ABOUT);
- const sq=plan.standalone||q,qs=[sq,...(plan.queries||[])],ev=await search(qs);if(!ev.length)return done(bn?NOEV_BN:NOEV);
- const cat=RULING.some(r=>r.test(low))?'religious_ruling':plan.category;
- const g=await gem(GEN.replace('{category}',cat)+(bn?GEN_BN:''),`Question: ${sq}\n\nEvidence:\n${ev.map(e=>`[${e.id}] ${e.citation}: ${e.text.slice(0,900)}`).join('\n\n')}`);
- const ids=(g.used_evidence_ids||[]).map(x=>String(x).toLowerCase()),used=ev.filter(e=>ids.some(r=>r==e.id.toLowerCase()||e.id.toLowerCase().endsWith(':'+r))),shown=used.length?used:ev.slice(0,3);
- const bad=(String(g.explanation).match(/\b\d{1,3}:\d{1,3}\b/g)||[]).filter(r=>!shown.some(e=>e.id=='quran:'+r));
- let t=String(g.explanation).trim()+'\n\n### '+(bn?'প্রমাণ':'Evidence')+'\n'+shown.map(e=>[`**${e.citation}**`,e.arabic&&'> '+e.arabic,'> '+e.text,e.extra&&'*'+e.extra+'*'].filter(Boolean).join('\n')).join('\n\n')+'\n\n### '+(bn?'সূত্র':'Sources')+'\n'+shown.map(e=>'- '+e.citation).join('\n');
- if(cat=='religious_ruling')t+='\n\n⚠️ '+(bn?SCHOLAR_BN:SCHOLAR);if(bad.length)t+='\n\n⚠️ '+(bn?BAD_BN:'The explanation mentions a reference that is not among the sources above. Please rely on the sources shown.');
- if(b.transparency)t+=`\n\n### How this answer was found\n**Searches run:** ${qs.map(x=>'“'+x+'”').join(' · ')}\n**Candidates examined:** ${ev.length} (keyword search over the verified collection)`;
- return done(t)}
+// One retry budget covers both planning and explanation for a single message.
+const GB='https://generativelanguage.googleapis.com/v1beta/';
+const RETRY_MS=[2000,4000,8000];
+const preferred=CFG.model||'gemini-3.5-flash-lite';
+let recentModel=null;
+const online=()=>!!CFG.gemini && globalThis.navigator?.onLine!==false;
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+async function requestJSON(path,options,timeout){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeout);
+ try{
+  const response=await fetch(GB+path,{...options,signal:controller.signal,
+   headers:{'x-goog-api-key':CFG.gemini,'Content-Type':'application/json'}});
+  if(!response.ok){
+   const retry=response.headers?.get('Retry-After');
+   const after=retry && !Number.isFinite(+retry)?Date.parse(retry)-Date.now():Number(retry)*1000;
+   return {status:response.status,after:Number.isFinite(after)?after:0};
+  }
+  return {status:200,data:await response.json()};
+ }catch(error){
+  // Network failures and timed out requests go straight to local evidence.
+  return {status:0};
+ }finally{clearTimeout(timer)}
+}
+
+// Use only stable Flash models advertised for this key. Skip the failed model.
+async function alternative(model){
+ const {data}=await requestJSON('models?pageSize=200',{},3500);
+ if(!Array.isArray(data?.models))return null;
+ return data.models.filter(m=>m?.supportedGenerationMethods?.includes('generateContent'))
+  .map(m=>/^models\/(gemini-(\d+)(?:\.(\d+))?-flash(-lite)?)$/.exec(m.name))
+  .filter(m=>m&&m[1]!==model)
+  .sort((a,b)=>Number(b[2])-Number(a[2])||Number(b[3]||0)-Number(a[3]||0)||Number(!!a[4])-Number(!!b[4]))[0]?.[1]||null;
+}
+
+async function gem(system,user,turn){
+ const body=JSON.stringify({systemInstruction:{parts:[{text:system}]},
+  contents:[{role:'user',parts:[{text:user}]}],generationConfig:{responseMimeType:'application/json'}});
+ while(online()){
+  const remaining=turn.until-Date.now();
+  if(remaining<1000)return null;
+  const result=await requestJSON('models/'+encodeURIComponent(turn.model)+':generateContent',
+   {method:'POST',body},Math.min(remaining,12000));
+  if(result.status===200){
+   try{
+    const parts=result.data.candidates[0].content.parts;
+    const text=parts.map(p=>p.text||'').join('').trim().replace(/^```json\s*|```$/g,'');
+    const obj=JSON.parse(text);
+    if(!obj||typeof obj!=='object'||Array.isArray(obj))return null;
+    if(turn.model!==preferred)recentModel={name:turn.model,until:Date.now()+300000};
+    return obj;
+   }catch{return null}
+  }
+  const status=result.status;
+  if(![404,408,429,500,502,503,504].includes(status)||turn.retries>=RETRY_MS.length||!online())return null;
+  turn.progress('retry');
+  // A missing model needs immediate replacement. For overload, retry the
+  // primary once before searching for another model. Respect quota responses.
+  if(!turn.discovered && (status===404||([500,502,503,504].includes(status)&&turn.retries>=1))){
+   turn.discovered=true;
+   if(turn.until-Date.now()<4500)return null;
+   const other=await alternative(turn.model);
+   if(other)turn.model=other;
+   else if(status===404)return null;
+  }else if(status===404)return null;
+  const delay=status===404?0:Math.max(RETRY_MS[turn.retries],result.after||0);
+  turn.retries++;
+  if(Date.now()+delay+1000>turn.until)return null;
+  if(delay)await wait(delay);
+ }
+ return null;
+}
+
+// IDs point into the bundled texts. Never generate a quotation or citation.
+const SUPPORT=[
+ [/\b(anxi\w*|worr\w*|panic\w*|overthink\w*|nervous|uneasy)\b|উদ্বিগ্ন|উদ্বেগ|দুশ্চিন্তা|অস্থির|চিন্তা হচ্ছে|টেনশন/,['13:28','hadith:sahih-al-bukhari:6369','2:186']],
+ [/\b(overwhelm\w*|stress\w*|burn[ -]?out|burnt out|exhaust\w*|too much|under pressure)\b|মানসিক চাপ|চাপে আছি|ক্লান্ত|সামলাতে পারছি না/,['94:5','94:6','2:286']],
+ [/\b(grie\w*|mourning|bereav\w*|passed away|lost a loved one)\b|শোক|মারা গেছ/,['2:156','12:86','hadith:sahih-muslim:918b']],
+ [/\b(sad\w*|heartbr\w*|depress\w*|unhappy|crying|upset|sorrow\w*)\b|মন খারাপ|দুঃখ|বিষণ্ণ|কষ্ট পাচ্ছি/,['12:86','hadith:sahih-al-bukhari:5641','94:5']],
+ [/\b(lonely|loneliness|alone|isolated|abandoned)\b|একাকী|একাকিত্ব|একা লাগ|নিঃসঙ্গ/,['2:186','2:152']],
+ [/\b(guilt\w*|ashamed|regret\w*|sinned|repent\w*)\b|অপরাধবোধ|অনুতপ্ত|তওবা/,['39:53','3:135']],
+ [/\b(hopeless\w*|despair\w*|lost hope|giving up|no hope)\b|হতাশ|নিরাশ/,['12:87','39:53']],
+ [/\b(angry|anger|furious|rage)\b|রাগ|ক্রোধ/,['3:134','hadith:sahih-al-bukhari:6116']],
+ [/\b(fear\w*|scared|afraid|frightened)\b|ভয়|ভয়|আতঙ্ক/,['20:46','3:173']],
+ [/\b(grateful|gratitude|thankful)\b|কৃতজ্ঞ|শুকরিয়া/,['14:7','2:152']],
+ [/\b(sick|illness|disease|unwell)\b|অসুস্থ|রোগে/,['26:80','21:83']],
+ [/\b(betrayed|wronged|hurt me)\b|বিশ্বাসঘাতক|অবিচার/,['42:43','3:134']]
+];
+const TOPICS=[
+ [/ধৈর্য|\bsabr\b/,'patience'],[/নামাজ|নামায|সালাত|\bsalah\b/,'prayer'],
+ [/ক্ষমা/,'forgiveness'],[/রিজিক|রিযিক/,'provision'],[/দোয়া|দোয়া|\bdua\b/,'supplication'],
+ [/রোজা|সিয়াম/,'fasting'],[/মা-বাবা|বাবা-মা|পিতা-মাতা/,'parents'],[/দান|যাকাত/,'charity'],
+ [/তাওয়াক্কুল|ভরসা/,'rely trust'],[/দয়া|রহমত/,'mercy'],[/হেদায়েত/,'guidance']
+];
+const STOP=new Set(('the and for are was were with that this what does how you your about say tell quran hadith islam allah from have not but can his her him they them their there which when who why would could should into than then also any all some give show find please feeling feel today need want know verse verses surah ayah ayat says said prophet really very something hadiths explain meaning').split(' '));
+function tokens(text){
+ return (text.toLowerCase().match(/[a-z]+/g)||[]).filter(w=>w.length>2&&!STOP.has(w))
+  .map(w=>w.replace(/^patient(s)?$/,'patience').replace(/^prayers$/,'prayer').slice(0,7));
+}
+let cachedIndex;
+async function buildIndex(){
+ const [book,reports]=await Promise.all([quran(),hadith()]);
+ const docs=[],byId=new Map(),postings=new Map();
+ let total=0;
+ function add(doc,keywords){
+  const words=tokens(keywords);
+  doc.length=words.length;
+  total+=words.length;
+  docs.push(doc);
+  byId.set(doc.id,doc);
+  for(const word of words){
+   if(!postings.has(word))postings.set(word,new Map());
+   const list=postings.get(word);
+   list.set(doc,(list.get(doc)||0)+1);
+  }
+ }
+ for(const chapter of book.surahs){
+  for(const [a,arabic,text] of chapter.verses){
+   const ref=chapter.n+':'+a;
+   add({id:'quran:'+ref,citation:'Quran '+ref+' ('+chapter.name+')',arabic,text,
+    extra:'Translation: '+book.credits.translation},text+' '+chapter.name);
+  }
+ }
+ for(const h of reports){
+  add({id:h.id,citation:h.collection+' '+h.number,arabic:h.arabic||'',text:h.text,
+   extra:h.grade?'Grade: '+h.grade:''},h.text+' '+(h.book||''));
+ }
+ return {byId,postings,N:docs.length,avg:total/docs.length};
+}
+async function index(){
+ if(!cachedIndex)cachedIndex=buildIndex().catch(e=>{cachedIndex=null;throw e});
+ return cachedIndex;
+}
+function directRefs(q){
+ const digits=q.replace(/[০-৯]/g,c=>String(c.charCodeAt(0)-0x9e6)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660));
+ return Array.from(digits.matchAll(/\b(\d{1,3})\s*:\s*(\d{1,3})\b/g),m=>Number(m[1])+':'+Number(m[2]));
+}
+async function search(queries,pins,kind,limit=6){
+ const {byId,postings,N,avg}=await index();
+ const results=new Set();
+ const allowed=d=>kind==='hadith'?d.id.startsWith('hadith:'):kind==='quran'?d.id.startsWith('quran:'):true;
+ for(const id of pins){
+  const doc=byId.get(id.includes('hadith:')?id:'quran:'+id);
+  if(doc&&allowed(doc))results.add(doc);
+ }
+ const scores=new Map(),seen=new Set();
+ for(const [i,query] of queries.entries()){
+  for(const word of tokens(query)){
+   const list=postings.get(word);
+   if(!list||seen.has(word))continue;
+   seen.add(word);
+   const weight=(i===0?2:1)*Math.log(1+(N-list.size+0.5)/(list.size+0.5));
+   for(const [doc,tf] of list){
+    if(allowed(doc))scores.set(doc,(scores.get(doc)||0)+weight*tf*2.5/(tf+1.5*(0.25+0.75*doc.length/avg)));
+   }
+  }
+ }
+ for(const [doc] of [...scores].sort((a,b)=>b[1]-a[1])){
+  if(results.size>=limit)break;
+  results.add(doc);
+ }
+ return [...results].slice(0,limit);
+}
+
+function evidenceText(docs){
+ return docs.map(d=>['**'+d.citation+'**',d.arabic&&'> '+d.arabic,'> '+d.text,
+  d.extra&&'*'+d.extra+'*'].filter(Boolean).join('\n')).join('\n\n');
+}
+function checkedExplanation(answer,docs){
+ if(typeof answer?.explanation!=='string'||!answer.explanation.trim()||
+    !Array.isArray(answer.used_evidence_ids)||!answer.used_evidence_ids.length)return null;
+ const ids=new Set(answer.used_evidence_ids.map(x=>String(x).toLowerCase()));
+ const used=docs.filter(d=>ids.has(d.id.toLowerCase()));
+ if(used.length!==ids.size||directRefs(answer.explanation).length)return null;
+ return {text:answer.explanation.trim(),used};
+}
+const TH=Object.create(null);
+async function chat(b,onProgress=()=>{}){
+ const q=String(b.question||'').trim(), low=q.toLowerCase().normalize('NFC');
+ const bn=b.lang==='bn'||/[\u0980-\u09FF]/.test(q);
+ const hist=b.private?[]:(TH[b.thread_id]||(TH[b.thread_id]=[]));
+ function done(text){
+  if(!b.private){
+   hist.push({q,a:text.slice(0,300)});
+   if(hist.length>3)hist.shift();
+  }
+  return {text,suggestions:[],confidence:null};
+ }
+ if(CRISIS_RE.some(r=>r.test(low))||/\b(hurt myself|take my own life|don't want to live)\b|নিজেকে আঘাত|বেঁচে থাকতে চাই না/.test(low))
+  return done(bn?CRISIS_BN+'\n\n'+CRISIS:CRISIS);
+ let ruling=RULING.some(r=>r.test(low));
+ const scholar=()=>ruling?'\n\n'+(bn?SCHOLAR_BN:SCHOLAR):'';
+ const refs=directRefs(q);
+ const emotions=SUPPORT.filter(([pattern])=>pattern.test(low)).slice(0,2);
+ const topics=TOPICS.filter(([pattern])=>pattern.test(low)).map(([,words])=>words);
+ const asksHadith=/\bhadiths?\b|হাদিস|হাদীস/.test(low);
+ const asksQuran=/\b(qur['’]?an|ayah|verse|surah)\b|কুরআন|আয়াত/.test(low);
+ const kind=refs.length?'quran':asksHadith!==asksQuran?(asksHadith?'hadith':'quran'):'all';
+ const pins=refs.length?refs:emotions.flatMap(([,ids])=>ids);
+ if(!ruling&&!pins.length&&!topics.length&&q.length<40){
+  const small=SMALL.find(([r])=>r.test(q));
+  if(small&&q.split(/\s+/).length<=2)return done(small[1]);
+ }
+ const noEvidence=()=>done((bn?NOEV_BN:NOEV)+scholar());
+ let queries=[q,...topics], evidence=[];
+ const heading=bn?'প্রাসঙ্গিক সূত্র':'Related sources';
+ const intro=emotions.length&&!ruling&&!refs.length?
+  (bn?'মনের কথা জানানোর জন্য ধন্যবাদ। এই সূত্রগুলো পড়ে দেখতে পারেন।':'Thank you for sharing how you feel. These passages may help.')+'\n\n':'';
+ function localAnswer(note){
+  const shown=evidence.slice(0,3);
+  const trace=b.transparency?'\n\n'+(bn?'অ্যাপের ভেতরে অনুসন্ধান করা হয়েছে।':'Searched the Quran and hadith stored on this device.'):'';
+  return intro+note+'\n\n### '+heading+'\n'+evidenceText(shown)+scholar()+trace;
+ }
+ const offline=()=>evidence.length?done(localAnswer(bn?
+  'এখন ব্যাখ্যা দেওয়া যাচ্ছে না। সংরক্ষিত সূত্রগুলো দেখুন।':
+  'An explanation is unavailable right now. Here are sources saved on your device.')):done((bn?
+  'এখন ব্যাখ্যা পাওয়া যাচ্ছে না এবং সংরক্ষিত সূত্রে মিল পাইনি। ইংরেজি শব্দ বা সূরা ও আয়াত নম্বর (যেমন ১৩:২৮) লিখে দেখুন।':
+  'I couldn’t get an explanation or find a local match. Try a keyword or a reference such as 13:28.')+scholar());
+ try{
+  evidence=await search(refs.length?[]:queries,pins,kind);
+  if(refs.length){
+   if(evidence.length!==new Set(refs).size)return noEvidence();
+   if(!ruling&&!/\b(explain|why|meaning|reflect|interpret|context)\b|ব্যাখ্যা|অর্থ/.test(low))
+    return done(evidenceText(evidence));
+  }
+  if(!online())return offline();
+  const turn={
+   model:recentModel?.until>Date.now()?recentModel.name:preferred,
+   retries:0,discovered:false,until:Date.now()+35000,
+   progress(){
+    const message=bn?'ব্যাখ্যা পেতে আবার চেষ্টা করছি…':'Trying again to get an explanation…';
+    onProgress(evidence.length?localAnswer(message):message);
+   }
+  };
+  if(pins.length&&evidence.length)onProgress(localAnswer(bn?'ব্যাখ্যা তৈরি হচ্ছে…':'Preparing an explanation…'));
+  // A direct lookup or recognized feeling already has a local search plan.
+  let category=emotions.length?'emotional_support':'quran',standalone=q;
+  if(!pins.length){
+   const conversation=hist.map(x=>'User: '+x.q+'\nAssistant: '+x.a).join('\n')||'(none)';
+   const plan=await gem(PLAN,'Conversation:\n'+conversation+'\n\nLatest message: '+q,turn);
+   if(typeof plan?.category!=='string'||!Array.isArray(plan.queries))return offline();
+   if(plan.category==='chitchat'&&!ruling)return done(bn?ABOUT_BN:ABOUT);
+   ruling=ruling||plan.category==='religious_ruling';
+   category=plan.category;
+   if(typeof plan.standalone==='string'&&plan.standalone.trim())standalone=plan.standalone;
+   queries=[...queries,standalone,...plan.queries.filter(x=>typeof x==='string').slice(0,4)];
+   evidence=await search(queries,[],kind);
+  }
+  if(!evidence.length)return noEvidence();
+  const prompt=GEN.replace('{category}',ruling?'religious_ruling':category)+(bn?GEN_BN:'');
+  const context=evidence.map(d=>'['+d.id+'] '+d.citation+': '+d.text.slice(0,900)).join('\n\n');
+  const answer=await gem(prompt,'Question: '+standalone+'\n\nEvidence:\n'+context,turn);
+  if(!answer)return offline();
+  const checked=checkedExplanation(answer,evidence);
+  if(!checked)return done(localAnswer(bn?BAD_BN:'I could not verify the explanation. Here are the original sources.'));
+  let text=checked.text+'\n\n### '+(bn?'প্রমাণ':'Evidence')+'\n'+evidenceText(checked.used);
+  text+='\n\n### '+(bn?'সূত্র':'Sources')+'\n'+checked.used.map(d=>'- '+d.citation).join('\n')+scholar();
+  if(b.transparency)text+='\n\n### How this answer was found\n**Searches run:** '+queries.join(' · ')+
+   '\n**Sources considered:** '+evidence.length+(turn.retries?'\n**Retries:** '+turn.retries:'');
+  return done(text);
+ }catch{
+  if(evidence.length)return offline();
+  return done((bn?'সূত্রগুলো লোড করা যাচ্ছে না। অ্যাপটি আবার খুলে চেষ্টা করুন।':
+   'I couldn’t open the saved sources. Reopen DeenGuide and try again.')+scholar());
+ }
+}
 // ---------------------------------------------------------------- router (same URLs as api.py)
 window.DG_LOCAL=async(url,o)=>{const u=new URL(url,'http://x'),p=u.pathname,q=u.searchParams,rc=q.get('reciter')||'alafasy';let m;
  if(p=='/api/daily')return daily(q);
@@ -106,7 +338,7 @@ window.DG_LOCAL=async(url,o)=>{const u=new URL(url,'http://x'),p=u.pathname,q=u.
  if(p=='/api/stories')return(await load('stories')).map(({id,group,title,summary,themes})=>({id,group,title,summary,themes:themes||[]}));
  if(m=p.match(/^\/api\/story\/(.+)$/))return story(decodeURIComponent(m[1]),rc);
  if(p=='/api/quiz')return quiz(q.get('category')||'mixed',Math.min(Math.max(+q.get('n')||10,1),15));
- if(p=='/api/chat')return chat(JSON.parse(o.body));
+ if(p=='/api/chat')return chat(JSON.parse(o.body),o.onProgress);
  if(p=='/api/forget'){for(const k in TH)delete TH[k];return{ok:true}}
  throw new Error('Not found')};
 })();
