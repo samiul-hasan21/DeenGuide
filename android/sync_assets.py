@@ -1,6 +1,8 @@
 """Builds android/app/src/main/assets/www from the web app + data. Run it before every Android build.
    python android/sync_assets.py
-The Gemini key comes from the GOOGLE_API_KEY environment variable (GitHub secret) or from your local .env file."""
+Provider keys in config.js are recoverable from the APK. Only use dedicated, capped keys.
+OpenRouter is opt-in at build time via the OPENROUTER_API_KEY environment variable.
+Do not silently package a developer's server-side OpenRouter key from .env."""
 import json, os, re, shutil
 from pathlib import Path
 
@@ -35,6 +37,20 @@ for src, name in [("reader/quran_full.json", "quran_full"), ("quran.json", "qura
                   ("stories/stories.json", "stories"), ("quiz/basics.json", "basics"), ("quiz/vocabulary.json", "vocabulary")]:
     shutil.copy(D / src, OUT / "data" / f"{name}.json")
 
-key, model = env("GOOGLE_API_KEY"), env("APP_MODEL") or "gemini-3.5-flash-lite"   # PRIMARY_MODEL (PC app) is not reused: models get retired
-(OUT / "config.js").write_text("window.DG_CFG=" + json.dumps({"gemini": key, "model": model}) + ";\n", encoding="utf-8")
-print(f"assets ready in {OUT}  |  chat key: {'FOUND' if key else 'MISSING (chat will say it is not set up)'}")
+primary = env("PRIMARY_MODEL") or env("APP_MODEL") or "gemini-3.5-flash"
+provider = (env("FALLBACK_PROVIDER") or "openrouter").lower()
+fallback = env("FALLBACK_MODEL") or "openrouter/free"
+second = env("SECOND_FALLBACK_MODEL") or "openai/gpt-4o-mini"
+gemini = env("GOOGLE_API_KEY")
+config = {
+    "gemini": gemini,
+    "model": primary,
+    "fallbackProvider": provider,
+    "openrouter": os.getenv("OPENROUTER_API_KEY", "").strip() if gemini and provider == "openrouter" else "",
+    "fallbackModel": fallback,
+    "secondFallbackModel": second,
+}
+(OUT / "config.js").write_text("window.DG_CFG=" + json.dumps(config) + ";\n", encoding="utf-8")
+print(f"assets ready in {OUT}")
+print("Gemini:", "configured" if config["gemini"] else "missing (chat uses local sources)")
+print("OpenRouter fallback:", "configured" if config["openrouter"] and config["gemini"] else "off")

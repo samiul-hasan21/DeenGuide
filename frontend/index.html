@@ -212,7 +212,12 @@ nav button.on::before{display:none}
 <p class="mu">Chat explanations are written in this language. Chat sources stay in Arabic and English. Choose a translation separately in Read &amp; Listen. Sources are not translated into Bangla, because the verified data has no Bangla translation yet.</p>
 <h3 class="ph">Private mode</h3>
 <label class="row"><input type="checkbox" id="pm"> Don’t remember my chats</label>
-<p class="mu">Nothing you ask is kept in the app, and the assistant does not remember earlier messages. Your question is still sent to Google’s Gemini service to get an answer, and Google’s terms for the key’s plan apply to it.</p>
+<p class="mu">Nothing you ask is kept in the app, and the assistant does not remember earlier messages. Online answers still send your question to Gemini. The selected AI service’s data terms apply.</p>
+<div id="routerSettings" hidden>
+<h3 class="ph">Chat backup</h3>
+<label class="row"><input type="checkbox" id="routerEnabled"> Use OpenRouter when Gemini is busy</label>
+<p class="mu">If Gemini is busy, Chat tries a free model through OpenRouter, then GPT-4o mini if the free service is unavailable. OpenRouter and its providers receive your question and relevant passages, even in private mode. Earlier messages stay out of this request.</p>
+</div>
 <h3 class="ph">Reminders</h3><div id="rems"></div>
 <p class="mu" id="remnote"></p><p class="mu" id="appnote"></p>
 <button class="btn p" id="sok" style="width:100%">Done</button></div></div>
@@ -543,6 +548,17 @@ function jrender(){$('#jl').innerHTML=ls.get('dg_journal',[]).map(e=>`<div class
 $('#jl').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.dataset.c!=1){b.dataset.c=1;b.textContent='Tap again to delete';return}ls.set('dg_journal',ls.get('dg_journal',[]).filter(x=>x.id!=b.dataset.d));jrender()};
 const about=()=>{$('#ov').hidden=false;$('#ok').focus()};
 $('#ab').onclick=about;$('#ok').onclick=()=>{$('#ov').hidden=true;ls.set('dg_welcome',1)};
+// Optional Android backup. No sign-in or setup is needed after installation.
+if(window.DG_LOCAL&&window.DG_CFG?.gemini&&window.DG_CFG.fallbackProvider==='openrouter'&&window.DG_CFG.openrouter){
+ const toggle=$('#routerEnabled');
+ $('#routerSettings').hidden=false;
+ window.DG_ROUTER_ENABLED=toggle.checked=ls.get('dg_router_enabled',true);
+ toggle.onchange=()=>{
+  window.DG_ROUTER_ENABLED=toggle.checked;
+  ls.set('dg_router_enabled',toggle.checked);
+  toast(toggle.checked?'OpenRouter backup is on':'OpenRouter backup is off');
+ };
+}
 // settings: language, private mode, reminders
 const APP=window.DeenGuideApp,DEF={quran:'06:00',hifz:'20:00',ayah:'08:00',hadith:'13:00'};
 const REMS=[['quran','Quran reading','read','Time for your Quran reading','কুরআন পড়ার সময় হয়েছে'],['hifz','Memorisation','read','Time to review your memorisation','হিফজ পুনরাবৃত্তির সময় হয়েছে'],['ayah','Ayah of the day','today','Your ayah of the day is ready','আজকের আয়াত প্রস্তুত'],['hadith','Hadith of the day','today','Your hadith of the day is ready','আজকের হাদীস প্রস্তুত']];

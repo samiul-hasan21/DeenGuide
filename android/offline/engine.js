@@ -66,9 +66,12 @@ const GEN="You are DeenGuide, a careful assistant for Quran and Sunnah knowledge
 // One retry budget covers both planning and explanation for a single message.
 const GB='https://generativelanguage.googleapis.com/v1beta/';
 const RETRY_MS=[2000,4000,8000];
-const preferred=CFG.model||'gemini-3.5-flash-lite';
+const preferred=CFG.model||'gemini-3.5-flash';
 let recentModel=null;
 const online=()=>!!CFG.gemini && globalThis.navigator?.onLine!==false;
+const routerEnabled=()=>!!CFG.openrouter&&CFG.fallbackProvider==='openrouter'&&window.DG_ROUTER_ENABLED!==false;
+const routerModels=[CFG.fallbackModel||'openrouter/free',CFG.secondFallbackModel||'openai/gpt-4o-mini'];
+const temporary=status=>[404,408,429,500,502,503,504].includes(status);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 async function requestJSON(path,options,timeout){
@@ -84,8 +87,7 @@ async function requestJSON(path,options,timeout){
   }
   return {status:200,data:await response.json()};
  }catch(error){
-  // Network failures and timed out requests go straight to local evidence.
-  return {status:0};
+  return {status:0,timedOut:controller.signal.aborted};
  }finally{clearTimeout(timer)}
 }
 
@@ -107,6 +109,8 @@ async function gem(system,user,turn){
   if(remaining<1000)return null;
   const result=await requestJSON('models/'+encodeURIComponent(turn.model)+':generateContent',
    {method:'POST',body},Math.min(remaining,12000));
+  // Never forward safety blocks, invalid credentials or malformed replies.
+  turn.busy=result.timedOut||temporary(result.status);
   if(result.status===200){
    try{
     const parts=result.data.candidates[0].content.parts;
@@ -118,11 +122,14 @@ async function gem(system,user,turn){
    }catch{return null}
   }
   const status=result.status;
-  if(![404,408,429,500,502,503,504].includes(status)||turn.retries>=RETRY_MS.length||!online())return null;
+  if(!temporary(status)||turn.retries>=RETRY_MS.length||!online())return null;
+  // With a backup, retry overloaded Gemini once. Don't wait out a quota
+  // window or discover another Gemini model before trying the free router.
+  if(turn.hasBackup&&(turn.retries>=1||status===404||status===429))return null;
   turn.progress('retry');
   // A missing model needs immediate replacement. For overload, retry the
   // primary once before searching for another model. Respect quota responses.
-  if(!turn.discovered && (status===404||([500,502,503,504].includes(status)&&turn.retries>=1))){
+  if(!turn.hasBackup&&!turn.discovered && (status===404||([500,502,503,504].includes(status)&&turn.retries>=1))){
    turn.discovered=true;
    if(turn.until-Date.now()<4500)return null;
    const other=await alternative(turn.model);
@@ -135,6 +142,32 @@ async function gem(system,user,turn){
   if(delay)await wait(delay);
  }
  return null;
+}
+
+// Direct, bounded fallback. Keep Google headers, conversation history and
+// thread IDs out of this request. The caller supplies only the latest question
+// and, for the explanation, the evidence retrieved on the phone.
+async function openRouter(model,system,user,timeout){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+ try{
+  const response=await fetch('https://openrouter.ai/api/v1/chat/completions',{
+   method:'POST',signal:controller.signal,redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',
+   headers:{Authorization:'Bearer '+CFG.openrouter,'Content-Type':'application/json'},
+   body:JSON.stringify({
+    model,
+    messages:[{role:'system',content:system},{role:'user',content:user}],
+    temperature:0,max_tokens:system===PLAN?400:1000,response_format:{type:'json_object'}
+   })
+  });
+  if(!response.ok)return {retry:temporary(response.status)&&response.headers?.get('X-Should-Retry')!=='false'};
+  const data=await response.json();
+  if(data.error)return {retry:temporary(Number(data.error.code))};
+  const choice=data.choices?.[0];
+  if(choice?.finish_reason!=='stop'||choice.message?.refusal)return {};
+  const result=JSON.parse(choice.message.content);
+  return result&&typeof result==='object'&&!Array.isArray(result)?{result}:{};
+ }catch{return {retry:controller.signal.aborted}}
+ finally{clearTimeout(timer)}
 }
 
 // IDs point into the bundled texts. Never generate a quotation or citation.
@@ -291,19 +324,41 @@ async function chat(b,onProgress=()=>{}){
   }
   if(!online())return offline();
   const turn={
-   model:recentModel?.until>Date.now()?recentModel.name:preferred,
+   hasBackup:routerEnabled(),route:0,
+   model:!routerEnabled()&&recentModel?.until>Date.now()?recentModel.name:preferred,
    retries:0,discovered:false,until:Date.now()+35000,
    progress(){
     const message=bn?'ব্যাখ্যা পেতে আবার চেষ্টা করছি…':'Trying again to get an explanation…';
     onProgress(evidence.length?localAnswer(message):message);
    }
   };
+  // A failed provider is skipped for the rest of this turn. Always start
+  // the next question with Gemini. Only availability failures can escalate.
+  async function generate(system,user,backupUser){
+   if(!turn.route){
+    const result=await gem(system,user,turn);
+    if(result||!turn.busy||!turn.hasBackup)return result;
+    turn.route=1;
+    turn.routerUntil=Date.now()+35000;
+   }
+   while(turn.route<=routerModels.length&&online()&&routerEnabled()){
+    const left=turn.routerUntil-Date.now();
+    if(left<1000)return null;
+    const model=routerModels[turn.route-1];
+    const note=bn?'OpenRouter দিয়ে চেষ্টা করছি…':'Trying OpenRouter…';
+    onProgress((evidence.length?localAnswer(note):note)+'\n\n'+model);
+    const attempt=await openRouter(model,system,backupUser,Math.min(left,turn.route===1?10000:13000));
+    if(!attempt.retry)return attempt.result||null;
+    turn.route++;
+   }
+   return null;
+  }
   if(pins.length&&evidence.length)onProgress(localAnswer(bn?'ব্যাখ্যা তৈরি হচ্ছে…':'Preparing an explanation…'));
   // A direct lookup or recognized feeling already has a local search plan.
   let category=emotions.length?'emotional_support':'quran',standalone=q;
   if(!pins.length){
    const conversation=hist.map(x=>'User: '+x.q+'\nAssistant: '+x.a).join('\n')||'(none)';
-   const plan=await gem(PLAN,'Conversation:\n'+conversation+'\n\nLatest message: '+q,turn);
+   const plan=await generate(PLAN,'Conversation:\n'+conversation+'\n\nLatest message: '+q,'Latest message: '+q);
    if(typeof plan?.category!=='string'||!Array.isArray(plan.queries))return offline();
    if(plan.category==='chitchat'&&!ruling)return done(bn?ABOUT_BN:ABOUT);
    ruling=ruling||plan.category==='religious_ruling';
@@ -315,12 +370,14 @@ async function chat(b,onProgress=()=>{}){
   if(!evidence.length)return noEvidence();
   const prompt=GEN.replace('{category}',ruling?'religious_ruling':category)+(bn?GEN_BN:'');
   const context=evidence.map(d=>'['+d.id+'] '+d.citation+': '+d.text.slice(0,900)).join('\n\n');
-  const answer=await gem(prompt,'Question: '+standalone+'\n\nEvidence:\n'+context,turn);
+  const evidencePrompt='\n\nEvidence:\n'+context;
+  const answer=await generate(prompt,'Question: '+standalone+evidencePrompt,'Question: '+q+evidencePrompt);
   if(!answer)return offline();
   const checked=checkedExplanation(answer,evidence);
   if(!checked)return done(localAnswer(bn?BAD_BN:'I could not verify the explanation. Here are the original sources.'));
   let text=checked.text+'\n\n### '+(bn?'প্রমাণ':'Evidence')+'\n'+evidenceText(checked.used);
   text+='\n\n### '+(bn?'সূত্র':'Sources')+'\n'+checked.used.map(d=>'- '+d.citation).join('\n')+scholar();
+  if(turn.route)text+='\n\n*'+(bn?'ব্যাখ্যা দিয়েছে OpenRouter':'Explanation via OpenRouter')+' · '+routerModels[turn.route-1]+'*';
   if(b.transparency)text+='\n\n### How this answer was found\n**Searches run:** '+queries.join(' · ')+
    '\n**Sources considered:** '+evidence.length+(turn.retries?'\n**Retries:** '+turn.retries:'');
   return done(text);
