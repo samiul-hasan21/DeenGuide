@@ -1,0 +1,13 @@
+Bangla translation and footnotes by Dr. Abu Bakr Muhammad Zakaria
+https://quranenc.com/en/browse/bengali_zakaria
+Unmodified bengali_zakaria.json from https://github.com/risan/quran-json
+Commit 03f7d40312566ea328e31a10ed44b47ab4a0ba04
+Dataset CC BY-SA 4.0, see QuranJSON-LICENSE.txt. QuranEnc retains its own terms.
+Prayer calculations by Batoul Apps Adhan JS 3.0.0
+https://github.com/batoulapps/adhan-js/tree/3.0.0
+See Adhan-LICENSE.txt.
+
+Bangladesh district coordinates and names, including Bengali names:
+Open Admin Data, Bangladesh Administrative Divisions, CC BY 4.0.
+https://github.com/open-admin-data/bangladesh-administrative-divisions
+Downloaded from data/all-district.json on 2026-12-23.

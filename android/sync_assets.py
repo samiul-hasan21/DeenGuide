@@ -26,6 +26,10 @@ html = html.replace(marker, '<script src="config.js"></script>\n<script src="eng
 (OUT / "index.html").write_text(html, encoding="utf-8")
 shutil.copy(ROOT / "android/offline/engine.js", OUT / "engine.js")
 
+for asset in ("Adhan.js", "Adhan-LICENSE.txt", "reader-tools.js", "prayers.js",
+              "bengali_zakaria.json", "QuranJSON-LICENSE.txt", "SOURCES.txt"):
+    shutil.copy(ROOT / "frontend" / asset, OUT / asset)
+
 D = ROOT / "data"
 for src, name in [("reader/quran_full.json", "quran_full"), ("quran.json", "quran"), ("hadith.json", "hadith"),
                   ("stories/stories.json", "stories"), ("quiz/basics.json", "basics"), ("quiz/vocabulary.json", "vocabulary")]:

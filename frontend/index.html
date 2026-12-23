@@ -51,7 +51,7 @@ blockquote{margin:8px 0;padding-left:10px;border-left:3px solid var(--gold)}
 .comp .row{flex-wrap:nowrap}.comp input{flex:1;min-width:0;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:11px 16px}
 .tr{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--mu);margin:2px 4px}
 /* reader */
-.bar{position:sticky;top:-4px;z-index:2;background:var(--bg);padding:8px 0}
+.bar{padding:8px 0}
 select{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:10px 12px}
 .v{transition:border-color .2s,box-shadow .2s}.v.hi{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}.v.mk{border-color:var(--gold)}
 .vh{display:flex;align-items:center;gap:6px}.vh .sp{flex:1}
@@ -118,6 +118,40 @@ nav button.on::before{display:none}
  .welcome{padding-left:12px}
  .welcome svg{right:-18px}
 }
+#rec:after{content:'⌄';margin-left:8px}
+#voices{width:min(92%,420px);max-height:80vh;background:var(--card);color:var(--ink);border:1px solid var(--bd);border-radius:18px;padding:16px}
+#voices::backdrop{background:#020d19a8}
+#options button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 4px;text-align:left;border:none;border-bottom:1px solid var(--bd);background:none}
+#options button[aria-pressed=true]{color:var(--ac);font-weight:bold}
+#options button[aria-pressed=true]:after{content:'✓';margin-left:8px}
+#voices form{text-align:right;margin-top:12px}
+#read .ar,#read .bsm{font-size:var(--arabic,30px);line-height:var(--leading,2.2)}
+#read .en,#read .bn{font-size:var(--translation,17px);line-height:1.75;margin-top:10px}
+#read .bn{font-family:"Noto Sans Bengali",system-ui,sans-serif}
+#read .bn details{font-size:.9em;white-space:pre-line;color:var(--mu);overflow-wrap:anywhere}
+#read .bn summary{cursor:pointer;color:var(--ac)}
+#read .tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+#read .tools button{min-height:42px;padding:7px 11px}
+#appearance label,.prayer-form label{display:block;margin:10px 0}
+#appearance input{width:100%;accent-color:var(--ac)}
+#read summary{cursor:pointer;font-weight:bold}
+#read .masked .ar,#read .masked .bn,#read .masked .en{display:none}
+#read .masked:after{content:'Recite from memory, then reveal the ayah.';display:block;padding:20px 0;color:var(--mu)}
+#read .practice-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#read [hidden],#prayers [hidden]{display:none!important}
+#practiceBar{position:sticky;top:0;background:var(--card);padding:10px;border:1px solid var(--bd);border-radius:14px;z-index:2}
+#practiceBar select{width:auto;padding:6px}
+#prayers{background:var(--bg);color:var(--ink);border:1px solid var(--bd);border-radius:22px;width:min(94%,460px);max-height:90vh;padding:16px}
+#prayers::backdrop{background:#031412aa}
+#prayers .row{justify-content:space-between}
+#prayers input[type=checkbox]{width:21px;height:21px;accent-color:var(--ac)}
+#schedule label{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:16px;padding:12px;border-bottom:1px solid var(--bd)}
+#schedule .next{background:var(--tile);color:var(--ac);border-radius:12px}
+#prayers .card{padding:12px}
+#prayers .sin{margin:2px 0}
+#prayers .st{margin:0}
+#launch button:last-child{grid-column:1/-1}
+#launch [data-page=prayers]{--pastel:#f9edd1;--accent:#83561b}
 </style></head><body><div class="app">
 <header><h1>DeenGuide<small id="hs">Quran &amp; Hadith companion</small></h1><div class="row" style="flex-wrap:nowrap"><button class="ib" id="gb" aria-label="Settings">⚙</button><button class="ib" id="ab" aria-label="About DeenGuide">i</button><button class="ib" id="th" aria-label="Switch light or dark theme">◐</button></div></header>
 <main id="main">
@@ -145,7 +179,21 @@ nav button.on::before{display:none}
 </section>
 <section id="chat"><div id="msgs"></div><div class="comp"><label class="tr"><input type="checkbox" id="tr"> Show how answers were found</label>
 <div class="row"><input id="q" placeholder="Ask, or tell me how you feel…" enterkeyhint="send" autocomplete="off"><button class="btn p" id="send">Send</button></div></div></section>
-<section id="read"><h2 class="st">Read &amp; Listen</h2><div class="bar"><select id="sur" aria-label="Surah"></select><select id="rec" aria-label="Reciter" style="margin-top:8px"></select><div class="row" style="margin-top:8px"><button class="btn" id="cont">Continue where I stopped</button><label class="chip" style="margin-left:auto"><input type="checkbox" id="en" checked> Translation</label></div></div><div id="verses"></div></section>
+<section id="read"><h2 class="st">Read &amp; Listen</h2><div class="tools" id="languages" role="group" aria-label="Translation language">
+<button class="chip" data-language="en">English</button><button class="chip" lang="bn" data-language="bn">বাংলা</button><button class="chip" data-language="both">Both</button><button class="chip" data-language="none">Arabic only</button></div>
+<div id="bnInfo" class="mu" hidden>বাংলা · ড. আবু বকর মুহাম্মাদ যাকারিয়া · QuranEnc</div>
+<div id="bnState" class="mu" role="status"></div>
+<details id="appearance" class="card"><summary>Aa &nbsp; Reading settings</summary>
+<label>Arabic size <output id="arSizeOut"></output><input type="range" min="22" max="56" id="arSize"></label>
+<label>Translation size <output id="trSizeOut"></output><input type="range" min="14" max="32" id="trSize"></label>
+<label>Arabic line spacing <output id="spacingOut"></output><input type="range" min="1.8" max="3" step=".1" id="spacing"></label>
+<button class="chip" id="resetSize">Restore defaults</button></details>
+<div class="bar"><select id="sur"  aria-label="Surah"></select><label for="rec" style="display:block;margin:6px 0 3px;font-weight:700;color:var(--ac)">Reciters</label>
+<button id="rec" class="sin" aria-haspopup="dialog" style="margin:0;display:flex;justify-content:space-between;text-align:left;align-items:center"></button>
+<dialog id="voices" aria-labelledby="voiceTitle"><h2 id="voiceTitle" class="st">Reciters</h2><div id="options"></div><form method="dialog"><button class="btn">Cancel</button></form></dialog><div class="row" style="margin-top:8px"><button class="btn" id="cont">Continue where I stopped</button><button id="practice" class="btn p" aria-pressed="false">Memorization</button></div></div>
+<div id="practiceBar" hidden><div class="row"><label>Repeat <select id="loops"><option>1</option><option selected>3</option><option>5</option><option>10</option></select> times</label>
+<button class="chip" id="hideAll">Hide all</button><button class="chip" id="revealAll">Reveal all</button><button class="chip" id="exitPractice">Exit</button></div><div id="progress" class="mu" role="status"></div></div>
+<div id="verses"></div></section>
 <section id="stories"></section>
 <section id="quiz"></section>
 <section id="journal"><div class="card"><textarea id="jt" rows="5" placeholder="What is on your heart today?"></textarea><div id="jr" class="mu"></div>
@@ -161,7 +209,7 @@ nav button.on::before{display:none}
 <h2 id="sot">Settings</h2>
 <h3 class="ph" style="margin-top:6px">Language of explanations</h3>
 <div class="row" id="lg"><button class="chip" data-l="en">English</button><button class="chip" data-l="bn">বাংলা</button></div>
-<p class="mu">Chat explanations are written in this language. The Arabic and the English source text always stay visible. Sources are not translated into Bangla, because the verified data has no Bangla translation yet.</p>
+<p class="mu">Chat explanations are written in this language. Chat sources stay in Arabic and English. Choose a translation separately in Read &amp; Listen. Sources are not translated into Bangla, because the verified data has no Bangla translation yet.</p>
 <h3 class="ph">Private mode</h3>
 <label class="row"><input type="checkbox" id="pm"> Don’t remember my chats</label>
 <p class="mu">Nothing you ask is kept in the app, and the assistant does not remember earlier messages. Your question is still sent to Google’s Gemini service to get an answer, and Google’s terms for the key’s plan apply to it.</p>
@@ -169,6 +217,23 @@ nav button.on::before{display:none}
 <p class="mu" id="remnote"></p><p class="mu" id="appnote"></p>
 <button class="btn p" id="sok" style="width:100%">Done</button></div></div>
 <audio id="au"></audio><div class="toast" id="toast"></div>
+<dialog id="prayers" aria-labelledby="prayerTitle">
+<div class="row"><h2 class="st" id="prayerTitle">Prayer times</h2><form method="dialog"><button class="chip">Close</button></form></div>
+<p id="place" class="mu"></p>
+<details id="locationSettings" class="card"><summary>Location &amp; calculation</summary>
+<form class="prayer-form" id="prayerForm">
+<label>Location or district<select id="city"></select></label>
+<p class="mu" id="locationStatus" role="status"></p>
+<div id="customPlace" hidden><label>Latitude<input class="sin" id="latitude" type="number" step="any" min="-48" max="48"></label>
+<label>Longitude<input class="sin" id="longitude" type="number" step="any" min="-180" max="180"></label>
+<p class="mu">Enter local coordinates within 48° of the equator. Times use your device’s time zone.</p></div>
+<label>Calculation method<select id="method"><option value="Karachi">Karachi · 18° / 18°</option><option value="MuslimWorldLeague">Muslim World League · 18° / 17°</option></select></label>
+<label>Asr<select id="asrRule"><option value="Hanafi">Hanafi</option><option value="Shafi">Standard (Shafi‘i)</option></select></label>
+<button class="btn p" id="savePlace">Save location</button></form></details>
+<div id="schedule"></div><p class="mu" id="prayerNote"></p>
+<p class="mu">Calculated prayer starts may differ from your mosque’s timetable. Android may delay reminders to save battery.</p>
+</dialog>
+<script src="Adhan.js"></script>
 <script>
 const BASE=window.DG_BASE||(location.protocol=='file:'?'http://localhost:8000':''),$=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -186,9 +251,11 @@ $('#th').onclick=()=>{const d=T.dataset.t?T.dataset.t=='dark':matchMedia('(prefe
 const P={today:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',read:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>',stories:'<path d="M6 4h9a3 3 0 0 1 3 3v13H9a3 3 0 0 1-3-3z"/><path d="M9 8h6M9 12h6"/>',quiz:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.300l6-.7z"/>',journal:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13 7l4 4"/>'};
 const TABS=[['today','Home'],['chat','Chat'],['read','Read'],['stories','Stories'],['quiz','Quiz'],['journal','Journal']],inited={};
 $('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}"><svg class="i" viewBox="0 0 24 24">${P[t[0]]}</svg>${t[1]}</button>`).join('');
+P.prayers='<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>';
 const shortcuts=[
  ['chat','Ask DeenGuide','Explore the Quran and Sunnah'],
- ['read','Read & Listen'],['stories','Prophet Stories'],['quiz','Quiz'],['journal','Journal']
+ ['read','Read & Listen'],['stories','Prophet Stories'],['quiz','Quiz'],['journal','Journal'],
+ ['prayers','Prayer times','Daily schedule and reminders']
 ];
 const icon=path=>`<svg class="i" aria-hidden="true" viewBox="0 0 24 24">${path}</svg>`;
 $('#gb').innerHTML=icon('<path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h10m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>');
@@ -199,9 +266,10 @@ $('#launch').innerHTML=shortcuts.map(([id,title,hint])=>
  ${hint?'<svg class="i arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>':''}</button>`).join('');
 $('#launch').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.page)};
 function show(id){
+ if(id==='prayers'){openPrayers();return}
  if(!TABS.some(([key])=>key===id))return;
  T.dataset.page=id;
- if(id==='chat'&&!ls.get('dg_welcome',0))about();
+
  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==id));$('#main').scrollTo({top:0,behavior:'instant'});
  if(id==='today' && dailyDate!==new Date().toDateString())inited.today=0;
  if(!inited[id]){inited[id]=1;({today,chat:chatInit,read:initRead,stories:storiesInit,quiz:qsetup,journal:jrender}[id])()}}
@@ -240,31 +308,215 @@ $('#send').onclick=()=>send();$('#q').onkeydown=e=>{if(e.key=='Enter')send()};$(
 // read
 const RECS=[['alafasy','Mishary Rashid Alafasy'],['husary','Mahmoud Khalil Al-Husary'],['abdulbasit','Abdul Basit (Murattal)'],['minshawy','Mohamed Siddiq Al-Minshawy (Murattal)'],['sudais','Abdurrahman As-Sudais'],['shuraym','Saood Ash-Shuraym']];
 let rc=ls.get('dg_rec','alafasy');if(!RECS.some(r=>r[0]==rc))rc='alafasy';
-$('#rec').innerHTML=RECS.map(r=>`<option value="${r[0]}">${E(r[1])}</option>`).join('');$('#rec').value=rc;
-$('#rec').onchange=()=>{rc=$('#rec').value;ls.set('dg_rec',rc);if(cur)load(cur.n)};
-let cur=null,lr=ls.get('dg_lr',null);$('#en').checked=ls.get('dg_en',true);
+function renderReciters(){
+ $('#rec').textContent=RECS.find(([key])=>key===rc)[1];
+ $('#options').innerHTML=RECS.map(([key,name])=>
+  `<button data-voice="${E(key)}" aria-pressed="${key===rc}">${E(name)}</button>`).join('');
+}
+renderReciters();
+$('#rec').onclick=()=>$('#voices').showModal();
+$('#options').onclick=e=>{
+ const choice=e.target.closest('[data-voice]');
+ if(!choice)return;
+ $('#voices').close();
+ if(choice.dataset.voice===rc)return;
+ rc=choice.dataset.voice;
+ ls.set('dg_rec',rc);
+ renderReciters();
+ if(cur)load(cur.n);
+};
+let cur=null,lr=ls.get('dg_lr',null);let requestNo=0;
 async function initRead(){try{const s=await api('/api/surahs');$('#sur').innerHTML=s.map(x=>`<option value="${x.n}">${x.n}. ${E(x.name)} · ${E(x.meaning)}</option>`).join('');
  $('#sur').onchange=()=>load($('#sur').value);load(lr?lr.s:1,lr?lr.a:0)}catch(e){fail($('#verses'),e,()=>{inited.read=0;show('read')})}}
-async function load(n,a){try{cur=await api('/api/surah/'+n+'?reciter='+rc)}catch(e){return fail($('#verses'),e,()=>load(n,a))}cur.n=+n;$('#sur').value=n;
- $('#verses').innerHTML=(cur.basmala?`<div class="bsm" dir="rtl">${E(cur.basmala)}</div>`:'')+cur.verses.map(v=>`<div class="card v${lr&&lr.s==n&&lr.a==v.a?' mk':''}" id="v${v.a}"><div class="vh"><span class="no">${v.a}</span><span class="sp"></span><button class="sm" aria-label="Play from verse ${v.a}" onclick="pv(${v.a})">▶</button><button class="sm${lr&&lr.s==n&&lr.a==v.a?' on':''}" aria-label="Bookmark verse ${v.a}" onclick="mark(${v.a})">★</button></div><div class="ar" dir="rtl">${E(v.ar)}</div><div class="en">${E(v.en)}</div></div>`).join('');
- togEn();if(a)document.getElementById('v'+a)?.scrollIntoView({block:'center'});else $('#main').scrollTop=0}
-const togEn=()=>document.querySelectorAll('.v .en').forEach(e=>e.style.display=$('#en').checked?'':'none');
-$('#en').onchange=()=>{ls.set('dg_en',$('#en').checked);togEn()};
-function pv(a){const f=i=>{if(i>=cur.verses.length){stopAudio();return}const v=cur.verses[i];document.querySelectorAll('.v.hi').forEach(e=>e.classList.remove('hi'));const el=document.getElementById('v'+v.a);el.classList.add('hi');el.scrollIntoView({block:'center',behavior:'smooth'});play(v.audio,()=>f(i+1))};f(a-1)}
+async function load(n,a){const seq=++requestNo;stopAudio();try{const result=await api('/api/surah/'+n+'?reciter='+rc);if(seq!==requestNo)return;cur=result}catch(e){if(seq!==requestNo)return;return fail($('#verses'),e,()=>load(n,a))}cur.n=+n;$('#sur').value=n;
+ $('#verses').innerHTML=(cur.basmala?`<div class="bsm" dir="rtl">${E(cur.basmala)}</div>`:'')+cur.verses.map(v=>`<div class="card v${lr&&lr.s==n&&lr.a==v.a?' mk':''}" id="v${v.a}"><div class="vh"><span class="no">${v.a}</span><span class="sp"></span><button class="sm" aria-label="Play from verse ${v.a}" onclick="pv(${v.a})">▶</button><button class="sm${lr&&lr.s==n&&lr.a==v.a?' on':''}" aria-label="Bookmark verse ${v.a}" onclick="mark(${v.a})">★</button></div><div class="ar" dir="rtl">${E(v.ar)}</div><div class="en">${E(v.en)}</div><div class="bn" lang="bn" hidden></div>
+<div class="practice-controls" hidden><button class="chip" data-reveal>Reveal</button><button class="chip" data-known>Mark memorized</button></div></div>`).join('');
+ applyLanguage();renderPractice();if(a)document.getElementById('v'+a)?.scrollIntoView({block:'center'});else $('#main').scrollTop=0}
 function mark(a){lr={s:cur.n,a};ls.set('dg_lr',lr);document.querySelectorAll('.v.mk').forEach(e=>e.classList.remove('mk'));document.querySelectorAll('.sm.on').forEach(e=>e.classList.remove('on'));const c=document.getElementById('v'+a);c.classList.add('mk');c.querySelectorAll('.sm')[1].classList.add('on');toast('Bookmarked '+cur.n+':'+a)}
 $('#cont').onclick=()=>lr?load(lr.s,lr.a):toast('No bookmark yet. Tap ★ on a verse.');
 // stories
+const LIFE_CHAPTERS={
+  "life_nuh": [
+    {
+      "title": "A call that lasted generations",
+      "refs": [
+        "29:14-15"
+      ],
+      "body": "Nuh lived among his people for a thousand years less fifty. The Quran tells us how long he stayed with them. To understand what those years were like, listen to the account he gave his Lord."
+    },
+    {
+      "title": "In public and in private",
+      "refs": [
+        "71:1-28"
+      ],
+      "body": "Nuh called his people by night and by day. Some put their fingers in their ears and wrapped themselves in their clothes. He tried speaking openly and then quietly, one to one. He urged them to seek forgiveness and to consider the rain, the gardens and the stages of their own creation. Still, their leaders urged them to hold on to their idols."
+    },
+    {
+      "title": "The ship on dry land",
+      "refs": [
+        "11:25-48"
+      ],
+      "body": "The leaders looked down on the people who believed. Nuh refused to drive those believers away. When Allah told him that no more would believe, He instructed him to build a ship under His care. The leaders passed by and mocked him as he worked. Then the water came, and Nuh took aboard the believers and those of his family whom Allah had spared."
+    },
+    {
+      "title": "A father calls across the waves",
+      "refs": [
+        "11:25-48"
+      ],
+      "body": "Nuh called to his son to come aboard. His son thought a mountain would shelter him. A wave came between them, and he drowned. When the ship came to rest on Judi, Nuh asked his Lord about his son. Allah corrected him, and Nuh sought refuge from asking about what he did not know. He was told to leave the ship in peace, with blessings for him and for communities that would come after him."
+    }
+  ],
+  "life_yusuf": [
+    {
+      "title": "A dream and a well",
+      "refs": [
+        "12:4-20"
+      ],
+      "body": "Yusuf told his father about eleven stars, the sun and the moon bowing before him. Yaqub warned him to keep the dream from his brothers. They resented the love their father showed him and left him in a well. That evening they brought home a shirt stained with false blood. A passing caravan found Yusuf, and he was sold for a small price."
+    },
+    {
+      "title": "A choice behind closed doors",
+      "refs": [
+        "12:21-35"
+      ],
+      "body": "In Egypt, the man who bought Yusuf asked his wife to treat him well. Years later she locked the doors and tried to seduce him. Yusuf sought Allah’s protection and raced for the door. His shirt tore from behind, evidence that he had been running away. Under continued pressure, he prayed that he would prefer prison to what they were asking of him."
+    },
+    {
+      "title": "The prisoner who could plan for a famine",
+      "refs": [
+        "12:36-57"
+      ],
+      "body": "Two prisoners brought Yusuf their dreams. He spoke to them about worshipping Allah alone and explained what each dream meant. Years later, the prisoner who had gone free remembered him when the king needed a dream explained. Yusuf described seven productive years followed by seven hard ones. He advised leaving most of the grain in its ears to preserve it."
+    },
+    {
+      "title": "His name is cleared",
+      "refs": [
+        "12:36-57"
+      ],
+      "body": "When the king sent for him, Yusuf first asked for an inquiry into what had happened with the women. The wife of his former master acknowledged the truth. The king offered Yusuf a position of trust, and Yusuf asked to oversee the storehouses of the land."
+    },
+    {
+      "title": "His brothers at his door",
+      "refs": [
+        "12:58-93"
+      ],
+      "body": "The brothers came for provisions. Yusuf knew them, but they did not recognise him. On their next visit he drew his brother close and told him who he was. When a royal cup was found in that brother’s bag, he stayed behind. Back home, Yaqub grieved deeply, yet he sent his sons out again and urged them never to lose hope in Allah’s mercy."
+    },
+    {
+      "title": "The meaning of the dream",
+      "refs": [
+        "12:58-93",
+        "12:94-101"
+      ],
+      "body": "On their return, Yusuf finally revealed who he was. His brothers admitted their wrong, and he offered forgiveness. He sent his shirt to his father, whose sight returned. When the family gathered in Egypt and bowed before Yusuf, he recognised the dream of his childhood. His prayer turned from what he had been given to how he hoped to leave this world, in submission to Allah and in the company of the righteous."
+    }
+  ],
+  "life_dawud": [
+    {
+      "title": "The battle that changed his life",
+      "refs": [
+        "2:246-251"
+      ],
+      "body": "The Children of Israel asked their prophet for a king to lead them. Many questioned the choice of Talut, and a test at a river thinned the army. Those who stood firm asked Allah for patience and steady feet. In the battle Dawud killed Jalut. Allah gave Dawud kingship and wisdom and taught him what He willed."
+    },
+    {
+      "title": "A king at worship",
+      "refs": [
+        "38:17-20",
+        "17:55"
+      ],
+      "body": "Dawud often turned back to Allah. In the evening and at sunrise the mountains joined him in glorifying their Lord, and the birds gathered too. Allah gave him the Zabur, strengthened his kingdom and granted him wisdom and the ability to speak decisively."
+    },
+    {
+      "title": "The work of his hands",
+      "refs": [
+        "34:10-11"
+      ],
+      "body": "Allah softened iron for Dawud and instructed him to make full coats of armour, carefully measuring the links. The account moves from the mountains and birds to the small details of a craft, and ends with a command to do good."
+    },
+    {
+      "title": "Two men climb the wall",
+      "refs": [
+        "38:21-26"
+      ],
+      "body": "Dawud was alarmed when two disputants entered his sanctuary over the wall. One said that his companion owned ninety-nine ewes and wanted his only ewe as well. Dawud spoke against the demand. Then he recognised a test, sought forgiveness and bowed down. Allah forgave him and charged him to judge people fairly, guarding against personal desire."
+    },
+    {
+      "title": "Father and son hear a case",
+      "refs": [
+        "21:78-79"
+      ],
+      "body": "Sheep had strayed into a field at night. Dawud and his son Sulaiman both considered the case. Allah granted Sulaiman understanding of this particular dispute and honoured both father and son with judgement and knowledge."
+    }
+  ],
+  "life_sulaiman": [
+    {
+      "title": "Learning beside Dawud",
+      "refs": [
+        "21:78-79",
+        "27:15-19"
+      ],
+      "body": "Sulaiman and his father Dawud heard a dispute about sheep that had entered a field at night. Allah granted Sulaiman insight into the case. Both had received knowledge, and both thanked Allah. Sulaiman succeeded Dawud and spoke of the remarkable gift of understanding the speech of birds."
+    },
+    {
+      "title": "A voice in the valley",
+      "refs": [
+        "27:15-19"
+      ],
+      "body": "As the armies of jinn, people and birds approached a valley, an ant warned the others to enter their homes before the army unwittingly crushed them. Sulaiman smiled at what he heard. He asked Allah to help him be grateful for the blessings given to him and his parents, and to do deeds pleasing to Him."
+    },
+    {
+      "title": "The missing hoopoe",
+      "refs": [
+        "27:20-44"
+      ],
+      "body": "While inspecting the birds, Sulaiman noticed that the hoopoe was absent. It returned with news of a woman ruling Saba, a magnificent throne and a people who worshipped the sun. Sulaiman sent a letter to test the report. The queen consulted her advisers and sent a gift. Sulaiman declined it, explaining that what Allah had given him was better."
+    },
+    {
+      "title": "The queen arrives",
+      "refs": [
+        "27:20-44"
+      ],
+      "body": "Before the queen arrived, her throne was brought to Sulaiman. He saw this as a test of gratitude. The throne was altered, and the queen was asked whether hers looked like it. Later she mistook a smooth glass floor for water. On learning what it was, she acknowledged her wrong and submitted with Sulaiman to Allah, Lord of all worlds."
+    },
+    {
+      "title": "A prayer and a kingdom",
+      "refs": [
+        "38:30-40",
+        "34:12-14"
+      ],
+      "body": "The Quran describes a test after which Sulaiman turned back to Allah. He asked for forgiveness and a kingdom unlike any that would follow. By Allah’s permission the wind travelled at his command and the jinn made great structures, basins and cooking pots. The family of Dawud was called to show gratitude through its work."
+    },
+    {
+      "title": "The staff gives way",
+      "refs": [
+        "34:12-14"
+      ],
+      "body": "When Sulaiman died, the jinn continued their labour. A creature of the earth ate away at his staff. Only when he fell did they realise what had happened. Had they known the unseen, they would never have continued in that exhausting work."
+    }
+  ]
+};
 let SG='all',SL=null;
 const GROUPS=[['all','All'],['Prophets','Prophets'],['Quranic narratives','Quranic narratives'],['Hadith stories','Hadith stories']];
 async function storiesInit(){const el=$('#stories');el.innerHTML='<h2 class="st">Stories</h2><div class="row" id="sgs"></div><input class="sin" id="ssq" type="search" placeholder="Search stories, e.g. patience, Musa, Badr" aria-label="Search stories"><div id="sl"><p class="mu">Loading…</p></div>';
- $('#sgs').innerHTML=GROUPS.map(g=>`<button class="chip${g[0]==SG?' on':''}" data-g="${E(g[0])}">${E(g[1])}</button>`).join('');
+ $('#sgs').innerHTML=[GROUPS[0],['life','Life stories'],...GROUPS.slice(1)].map(g=>`<button class="chip${g[0]==SG?' on':''}" data-g="${E(g[0])}">${E(g[1])}</button>`).join('');
  $('#ssq').oninput=slist;$('#sgs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;SG=b.dataset.g;document.querySelectorAll('#sgs .chip').forEach(x=>x.classList.toggle('on',x==b));slist()};
  try{SL=SL||await api('/api/stories');slist()}catch(e){fail($('#sl'),e,()=>{inited.stories=0;show('stories')})}}
-const slist=()=>{const k=($('#ssq')?.value||'').trim().toLowerCase(),L=SL.filter(s=>(SG=='all'||s.group==SG)&&(!k||(s.title+' '+s.themes.join(' ')+' '+s.summary).toLowerCase().includes(k)));$('#sl').innerHTML=(L.length?'':'<p class="mu" style="text-align:center">No story matches that search.</p>')+L.map(s=>`<button class="card sc" data-st="${E(s.id)}"><b>${E(s.title)}</b><div class="mu">${E(s.themes.join(' · '))}</div><div>${E(s.summary.slice(0,130))}…</div></button>`).join('')};
+const slist=()=>{const k=($('#ssq')?.value||'').trim().toLowerCase(),L=SL.filter(s=>(SG=='all'||s.group==SG||(SG==='life'&&s.id.startsWith('life_')))&&(!k||(s.title+' '+s.themes.join(' ')+' '+s.summary).toLowerCase().includes(k)));$('#sl').innerHTML=(L.length?'':'<p class="mu" style="text-align:center">No story matches that search.</p>')+L.map(s=>`<button class="card sc" data-st="${E(s.id)}"><b>${E(s.title)}</b>${LIFE_CHAPTERS[s.id]?`<div class="mu">${LIFE_CHAPTERS[s.id].length} chapters</div>`:''}<div class="mu">${E(s.themes.join(' · '))}</div><div>${E(s.summary.slice(0,130))}…</div></button>`).join('')};
+$('#stories').addEventListener('click',e=>{
+ const ref=e.target.closest('[data-ref]');
+ if(ref)document.getElementById('source-'+ref.dataset.ref)?.scrollIntoView();
+});
 async function story(id){const el=$('#stories');el.innerHTML='<p class="mu">Loading…</p>';
  try{const s=await api('/api/story/'+encodeURIComponent(id)+'?reciter='+rc);
- el.innerHTML=`<button class="btn" id="sb">‹ All stories</button><h2 class="st" style="margin-top:12px">${E(s.title)}</h2><div class="mu">${E(s.group)} · ${E(s.themes.join(' · '))}</div><div class="quote"><b>Summary</b> (written for DeenGuide; the sources below are what counts)<br>${E(s.summary)}</div>`
- +s.passages.map(p=>`<h3 class="ph">${E(p.title)} <span class="mu">(Quran ${E(p.quran)})</span></h3>`+p.verses.map(v=>`<div class="card"><div class="vh"><span class="no">${v.a}</span><span class="sp"></span><button class="sm" aria-label="Play verse ${v.a}" data-play="${E(v.audio)}">▶</button></div><div class="ar" dir="rtl">${E(v.ar)}</div><div>${E(v.en)}</div></div>`).join('')).join('')
+ el.innerHTML=`<button class="btn" id="sb">‹ All stories</button><h2 class="st" style="margin-top:12px">${E(s.title)}</h2><div class="mu">${E(s.group)} · ${E(s.themes.join(' · '))}</div>${LIFE_CHAPTERS[id]?`
+ <p class="mu">Retold from the Quran. Tap a reference to read its verses below.</p>
+ ${LIFE_CHAPTERS[id].map(({title,refs,body})=>`
+   <h3 class="ph">${E(title)}</h3><p>${E(body)}</p>
+   <div class="row">${refs.map(ref=>`<button class="chip" data-ref="${E(ref)}">Quran ${E(ref)}</button>`).join('')}</div>
+ `).join('')}
+ <h3 class="st">Quran passages</h3>`:`<div class="quote"><b>Summary</b> (written for DeenGuide; the sources below are what counts)<br>${E(s.summary)}</div>`}`
+ +s.passages.map(p=>`<h3 id="source-${E(p.quran)}" class="ph">${E(p.title)} <span class="mu">(Quran ${E(p.quran)})</span></h3>`+p.verses.map(v=>`<div class="card"><div class="vh"><span class="no">${v.a}</span><span class="sp"></span><button class="sm" aria-label="Play verse ${v.a}" data-play="${E(v.audio)}">▶</button></div><div class="ar" dir="rtl">${E(v.ar)}</div><div>${E(v.en)}</div></div>`).join('')).join('')
  +(s.hadith.length?'<h3 class="ph">Hadith</h3>'+s.hadith.map(x=>`<div class="card"><b>${E(x.title)}</b>${x.extra?` <span class="mu">${E(x.extra)}</span>`:''}${x.arabic?`<div class="ar" dir="rtl" style="font-size:1.4rem">${E(x.arabic)}</div>`:''}<div>${E(x.en)}</div></div>`).join(''):'');
  $('#sb').onclick=storiesInit;$('#main').scrollTop=0}catch(e){fail(el,e,()=>story(id))}}
 // quiz
@@ -307,4 +559,5 @@ $('#pm').onchange=e=>{priv=e.target.checked;ls.set('dg_private',priv);forget();t
 $('#gb').onclick=()=>{srender();$('#so').hidden=false;$('#sok').focus()};$('#sok').onclick=()=>{$('#so').hidden=true};
 REMS.forEach(r=>rem[r[0]]?.on&&remSet(r[0]));   // keep the phone's alarms in step with these settings
 show('today');
-</script></body></html>
+if(!ls.get('dg_welcome',0))about();
+</script><script src="reader-tools.js"></script><script src="prayers.js"></script></body></html>

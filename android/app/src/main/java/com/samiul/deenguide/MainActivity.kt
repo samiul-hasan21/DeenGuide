@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -21,12 +22,29 @@ class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView
     private var pendingTab: String? = null
     private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    private var pendingLocation: Pair<String, GeolocationPermissions.Callback>? = null
+    private val askLocation = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val request = pendingLocation
+        pendingLocation = null
+        request?.let { (origin, callback) -> callback.invoke(origin, granted, false) }
+    }
 
     /** What the page can ask the phone to do (available to JavaScript as window.DeenGuideApp). */
     inner class Bridge {
         @JavascriptInterface
         fun setReminder(id: String, hour: Int, minute: Int, enabled: Boolean, title: String, text: String, tab: String) =
             Reminders.save(this@MainActivity, Reminder(id, hour, minute, enabled, title, text, tab))
+
+        @JavascriptInterface
+        fun setPrayerSchedule(name: String, times: String) {
+            if (name !in listOf("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha")) return
+            if (times.length > 8000) return
+            val entries = runCatching { org.json.JSONArray(times) }.getOrNull() ?: return
+            if (entries.length() > 370) return
+            val id = "prayer_$name"
+            Reminders.save(this@MainActivity, Reminder(id, 0, 0, entries.length() > 0,
+                "DeenGuide · $name", "It’s time for $name prayer.", "prayers", entries))
+        }
 
         @JavascriptInterface
         fun canNotify(): Boolean = Build.VERSION.SDK_INT < 33 ||
@@ -61,7 +79,26 @@ class MainActivity : AppCompatActivity() {
             allowContentAccess = false
         }
         web.addJavascriptInterface(Bridge(), "DeenGuideApp")
-        web.webChromeClient = WebChromeClient()
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onGeolocationPermissionsShowPrompt(origin: String, callback: GeolocationPermissions.Callback) {
+                val localOrigin = "https://" + WebViewAssetLoader.DEFAULT_DOMAIN
+                val permission = Manifest.permission.ACCESS_COARSE_LOCATION
+                when {
+                    origin.trimEnd('/') != localOrigin || pendingLocation != null ->
+                        callback.invoke(origin, false, false)
+                    ContextCompat.checkSelfPermission(this@MainActivity, permission) == PackageManager.PERMISSION_GRANTED ->
+                        callback.invoke(origin, true, false)
+                    else -> {
+                        pendingLocation = origin to callback
+                        askLocation.launch(permission)
+                    }
+                }
+            }
+
+            override fun onGeolocationPermissionsHidePrompt() {
+                pendingLocation = null
+            }
+        }
         web.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
                 loader.shouldInterceptRequest(request.url)
@@ -82,7 +119,7 @@ class MainActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 web.evaluateJavascript(
-                    "(function(){var t=document.querySelector('nav button.on');" +
+                    "(function(){var d=document.querySelector('dialog[open]');if(d){d.close();return 1}var t=document.querySelector('nav button.on');" +
                         "if(t&&t.dataset.t!=='today'){show('today');return 1}return 0})()"
                 ) { handled ->
                     if (handled != "1") {
@@ -102,6 +139,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        pendingLocation = null
         web.destroy()
         super.onDestroy()
     }
