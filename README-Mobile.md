@@ -1,9 +1,10 @@
-# DeenGuide Plus 3.0
+# DeenGuide Plus 3.1
 
 For a long-term installation, use your own signing key from the first build. Android requires the same application ID and signing certificate for updates.
 
 ## What changed
 
+- [In-app updates](UPDATES.md) include release notifications, download progress, signature checks and a 24-hour reminder. Open **Profile → Settings → Check for updates**.
 - Library and each surah show **Reciters**. Tap the current name to switch between 11 voices. The picker stays visible while you scroll. Selection applies to playback and future downloads.
 - The separate বাংলা উচ্চারণ switch covers all 6,236 verses and works with English, বাংলা, Both and None. Use the gear for Arabic size, translation size and spacing. Transliteration is approximate. Check pronunciation against the audio.
 - Quiz has its own tab with four topics, 5, 10 or 15 questions, explanations, review and score history.
@@ -24,15 +25,15 @@ The v2.1 GitHub Actions release did not have a configured release keystore. Its 
 
 ## Build on GitHub
 
-Add `GOOGLE_API_KEY` and `OPENROUTER_API_KEY` as Actions repository secrets. Choose **Actions → Build APK → Run workflow** with **Include Gemini and OpenRouter keys** checked, or push a version tag such as `v3.0`. The configured build stops if either secret is missing. No release runs on a normal push to main.
+Follow [the one-time update setup](UPDATES.md) before tagging a release. Add `GOOGLE_API_KEY` and `OPENROUTER_API_KEY` as Actions repository secrets. Choose **Actions → Build APK → Run workflow** with **Include Gemini and OpenRouter keys** checked, or push a version tag such as `v3.1`. Configured builds also require the existing signing secrets and `DG_UPDATE_KEY`. No release runs on a normal push to main.
 
 Download the configured APK while signed in from **Releases → Draft**. Do not publish the draft. Anyone with the APK can extract both keys. The workflow skips the public Actions artifact for these builds. Use dedicated keys with usage limits. The paid OpenRouter fallback is disabled for bundled credentials. Confirm your Gemini project’s billing tier before use.
 
 For a keyless Actions artifact, uncheck the box on a manual run. To publish only keyless builds on tag pushes, set the Actions repository variable `DEENGUIDE_EMBED_KEYS` to `false`. A keyless APK works offline and accepts optional session keys.
 
-For a repeatable signing identity, set four repository secrets before the first release. Use `KEYSTORE_B64` for the base64-encoded keystore, `KEYSTORE_PASSWORD` for its password, `KEY_ALIAS` for the entry alias and `KEY_PASSWORD` for the entry password. Keep the original keystore backed up. Without signing secrets, Actions creates a preview using a temporary key that changes between runners. Keep the existing installation if the signatures differ.
+For a repeatable signing identity, set four repository secrets before the first release. Use `KEYSTORE_B64` for the base64-encoded keystore, `KEYSTORE_PASSWORD` for its password, `KEY_ALIAS` for the entry alias and `KEY_PASSWORD` for the entry password. Keep the original keystore backed up. Without signing secrets only a keyless manual run can build a preview using a temporary key. Keep the existing installation if the signatures differ.
 
-The Actions version code is 30 plus the workflow run number. If switching between Windows builds and Actions, make sure the new version code exceeds the installed one. Local builds default to no bundled keys. The local asset generator reads provider environment variables only when `DG_EMBED_KEYS=1`. GitHub Secrets are available to the workflow, not a local clone. No build loads a .env file.
+The Actions version code is 100 plus the workflow run number. If switching between Windows builds and Actions, make sure the new version code exceeds the installed one. Local builds default to no bundled keys. The local asset generator reads provider environment variables only when `DG_EMBED_KEYS=1`. GitHub Secrets are available to the workflow, not a local clone. No build loads a .env file.
 
 ## Windows build for future updates
 
@@ -47,7 +48,7 @@ Set a strong keystore password when prompted, then enter it again when the build
 For future updates, keep that key in place and increase the version code every time. For example, with your next source revision run
 
 ```powershell
-.\Build-Plus.ps1 -VersionCode 31 -VersionName 3.1
+.\Build-Plus.ps1 -VersionCode 101 -VersionName 3.2
 ```
 
 If you have the matching original GitHub keystore, use the manual Gradle build instead. Set DEENGUIDE_ORIGINAL to 1, KEYSTORE_PATH to the absolute keystore path, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD and a VERSION_CODE higher than your installed build. Run `py -3 android/sync_assets.py`, then `Set-Location android` and `.\gradlew.bat --no-daemon :app:assembleRelease`. Compare the SHA-256 certificate digests of the original and new APKs with `apksigner verify --print-certs` before installing. If certificates differ, keep the old app installed. No signing key is included in this archive.

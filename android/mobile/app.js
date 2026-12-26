@@ -1406,11 +1406,106 @@ views.profile = () => {
  <h2>My library</h2>${list(row('go saved', 'bookmark', 'Bookmarks'), row('memory ' + lr.s + ':' + lr.a, 'layers', 'Memorization'), row('go plan', 'calendar-days', 'Learning plans'), row('unlock', 'notebook-pen', 'Private journal ' + ic('lock-keyhole')), row('go downloads', 'download', 'Offline downloads'))}
  <h2>Preferences</h2>${prefs()}<div class="notice">${b('go settings', 'Settings & credits', 'link')}</div>`;
 };
+// Only the native updater can select a repository, download a file or invoke Android.
+const releaseUI={installed:'3.1', enabled:false, unsupported:false, queued:null};
+function updateSettings(){
+  return '<h2>App updates</h2>'+list(
+    row('checkVersion','refresh-cw','Check for updates','v'+esc(releaseUI.installed)),
+    row('updateAlerts','bell','Update notifications',sw(releaseUI.enabled),false)
+  );
+}
+function updateCommand(command){
+  if(!APP?.updateAction||releaseUI.unsupported){
+    toast('Updates are available in the signed Android app.');
+    return;
+  }
+  APP.updateAction(command);
+}
+Object.assign(act,{
+  checkVersion:()=>updateCommand('check'),
+  updateAlerts:()=>updateCommand(releaseUI.enabled?'disable':'enable'),
+  getVersion:()=>updateCommand('download'),
+  approveInstall:()=>updateCommand('allow'),
+  snoozeVersion:()=>{updateCommand('later');closeSheet();toast('Reminder postponed for 24 hours.');},
+  cancelUpdate:()=>{updateCommand('cancel');closeSheet();},
+  enableUpdates:()=>{closeSheet();updateCommand('enable');},
+  skipUpdates:()=>{closeSheet();updateCommand('disable');}
+});
+function promptForUpdates(){
+  if(!APP?.updateAction || releaseUI.unsupported || sheet.open || !get('welcome',0)
+     || get('update_prompt',false) || !document.hasFocus() || screen==='journal')return;
+  put('update_prompt',true);
+  if(!releaseUI.enabled)modal('Update notifications',
+    `<section class="updatePanel"><div class="updateMark">${ic('bell-ring')}</div><p>Get a notification when a new DeenGuide version is available. You choose when to download and install it.</p><div class="stack">${btn('enableUpdates','Enable notifications','bell')+btn('skipUpdates','Not now',null,'ghost')}</div></section>`);
+}
+function deferredUpdate(){
+  if(sheet.open || document.hidden || screen==='journal')return;
+  if(releaseUI.queued){
+    const item=releaseUI.queued;releaseUI.queued=null;
+    window.updateEvent(item);
+  }else promptForUpdates();
+}
+sheet.addEventListener('close',()=>setTimeout(deferredUpdate,200));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(deferredUpdate,350)});
+window.updateEvent=(e)=>{
+  if(!e || !e.state)return;
+  releaseUI.installed=e.installed||releaseUI.installed;
+  releaseUI.enabled=!!e.notifications;
+  if(e.state==='unsupported')releaseUI.unsupported=true;
+  const box=$('#updateControls');
+  if(box)box.innerHTML=updateSettings();
+  const info=$('#installedVersion');
+  if(info)info.textContent=releaseUI.installed;
+  const inside=sheet.open && !!$('#updatePanel');
+  if(e.state==='settings'||e.state==='unsupported'){
+    if(e.state==='settings')setTimeout(promptForUpdates,700);
+    return;
+  }
+  if(e.state==='cancelled'){if(inside)closeSheet();return;}
+  if(e.state==='automatic'&&(sheet.open||document.hidden||screen==='journal')){
+    releaseUI.queued=e;return;
+  }
+  if(e.state==='progress'){
+    const meter=$('#updateProgress');
+    if(meter){meter.value=e.percent;$('#updatePercent').textContent=e.percent+'%';}
+    return;
+  }
+  if((e.state==='verifying'||e.state==='current')&&!inside)return;
+  const version=esc(e.version), size=(Number(e.size||0)/1048576).toFixed(1);
+  const show=(title,body)=>modal(title,`<section id="updatePanel" class="updatePanel" aria-live="polite">${body}</section>`);
+  const stack=(...actions)=>'<div class="stack">'+actions.join('')+'</div>';
+  const done=btn('close','Close',null,'ghost');
+  const mark=name=>'<div class="updateMark">'+ic(name)+'</div>';
+  switch(e.state){
+    case 'checking':
+      show('Checking for updates',mark('refresh-cw')+'<p>Checking GitHub for the latest release…</p>');break;
+    case 'current':
+      show('You’re up to date',mark('circle-check')+'<p>DeenGuide '+esc(releaseUI.installed)+' is the latest version.</p>'+stack(done));break;
+    case 'available':case 'automatic':
+      releaseUI.queued=null;
+      show('Update available',`<div class="updateHero"><div class="cap">DeenGuide Plus</div><h2>Version ${version}</h2><div>${size} MB · Installed ${esc(releaseUI.installed)}</div></div>
+        <h3>What’s new</h3><div class="updateNotes">${esc(e.notes||'A new version of DeenGuide is ready.')}</div>
+        <div class="updateTrust">${ic('shield-check')}<span>We’ll verify the app signature before Android asks you to install.</span></div>
+        ${stack(btn('getVersion','Update now','download'),btn('snoozeVersion','Remind me later',null,'ghost'))}`);break;
+    case 'downloading':
+      show('Downloading update',`<div class="between"><b>Version ${version}</b><b id="updatePercent">0%</b></div><progress id="updateProgress" max="100" value="0"></progress><small>${size} MB · Keep DeenGuide open.</small>${stack(btn('cancelUpdate','Cancel download',null,'ghost'))}`);break;
+    case 'verifying':
+      show('Verifying update',mark('shield-check')+'<p>Checking the package, version and signing certificate…</p>');break;
+    case 'permission':
+      show('Allow installation',mark('shield-check')+'<p>Android needs permission to install this verified update. Turn on “Allow from this source” for DeenGuide, then come back to confirm.</p>'+stack(btn('approveInstall','Open Android settings','settings'),done));break;
+    case 'ready':
+      show('Ready to install',mark('shield-check')+`<p>Version ${version} passed verification. Choose Update in the Android installer. Your existing app data stays in place.</p>`+stack(btn('getVersion','Open installer','download'),done));break;
+    case 'error':
+      show('Update unavailable',mark('triangle-alert')+'<p>'+esc(e.message)+'</p>'+stack(btn('checkVersion','Check again','refresh-cw'),done));break;
+  }
+};
+
 views.settings = () =>
   titlebar('Settings') +
   brand +
   '<h2>Preferences</h2>' +
   prefs() +
+  '<section id="updateControls">'+updateSettings()+'</section>' +
   '<h2>Reading & privacy</h2>' +
   list(
     row('reading', 'book-open', 'Reading preferences'),
@@ -1421,7 +1516,7 @@ views.settings = () =>
     row('about','info','Before you begin'),
     row('go legal', 'file-text', 'Sources & licences'),
   ) +
-  '<p class="notice">DeenGuide Plus 3.0 · Local source search<br>No paid provider or account required.</p>';
+  '<p class="notice">DeenGuide Plus <span id="installedVersion">'+esc(releaseUI.installed)+'</span> · Local source search<br>No paid provider or account required.</p>';
 views.legal = () =>
   titlebar('Sources') +
   `<div class="stack"><article class="panel">Arabic text © Tanzil Project, simple script. <a href="https://tanzil.net/">tanzil.net</a> · English translation by Saheeh International. Bangla by Dr. Abu Bakr Muhammad Zakaria, <a href="https://quranenc.com/en/browse/bengali_zakaria">QuranEnc</a> 1.1.1. Bangla pronunciation adapted from Khalid Hassan’s al_quran. Approximate reading aid, checked for coverage and edited for alignment. Audio from EveryAyah. Prayer calculations by Batoul Apps.</article>
@@ -1822,6 +1917,7 @@ async function boot() {
   change('worship');
   if(window.openSchedule)openReminder(window.openSchedule);
   else if(APP&&!get('welcome',0))act.about();
+  APP?.updateAction?.('ready');
   if(get('rem',null))updateDailyAlerts();
   if (alerts.size) syncPrayers();
   let today = day();

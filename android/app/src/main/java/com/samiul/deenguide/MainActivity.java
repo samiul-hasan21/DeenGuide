@@ -24,7 +24,9 @@ public class MainActivity extends Activity implements SensorEventListener {
   private SensorManager sensors;
   private long last;
 
-  private void js(String s) {
+  private UpdateManager updates;
+
+  void js(String s) {
     runOnUiThread(
         () -> {
           if (web != null) web.evaluateJavascript(s, null);
@@ -69,6 +71,11 @@ public class MainActivity extends Activity implements SensorEventListener {
   }
 
   public class Bridge {
+    @JavascriptInterface
+    public void updateAction(String command) {
+      runOnUiThread(() -> updates.command(command));
+    }
+
     @JavascriptInterface
     public boolean originalPackage() {
       return "com.samiul.deenguide".equals(getPackageName());
@@ -180,6 +187,7 @@ public class MainActivity extends Activity implements SensorEventListener {
       location.invoke(origin, ok, false);
       location = null;
     }
+    if (n == 42) updates.permissionResult();
     if (n == 10) js("permissionChanged(" + ok + ")");
   }
 
@@ -256,6 +264,7 @@ public class MainActivity extends Activity implements SensorEventListener {
   protected void onCreate(Bundle state) {
     super.onCreate(state);
     sensors = getSystemService(SensorManager.class);
+    updates = new UpdateManager(this);
     web = new WebView(this);
     setContentView(web);
     mode(false);
@@ -350,6 +359,10 @@ public class MainActivity extends Activity implements SensorEventListener {
   }
 
   void handle(Intent i) {
+    if (i != null && i.getBooleanExtra("openUpdates",false)) {
+      i.removeExtra("openUpdates");
+      updates.notificationTap();
+    }
     if (i != null && i.getBooleanExtra("schedule", false)) {
       i.removeExtra("schedule");
       String dest = i.getStringExtra("daily");
@@ -375,6 +388,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
   @Override
   protected void onPause() {
+    updates.onPause();
     super.onPause();
     sensor(false);
     js("window.lockJournal && lockJournal()");
@@ -383,12 +397,14 @@ public class MainActivity extends Activity implements SensorEventListener {
   @Override
   protected void onResume() {
     super.onResume();
+    updates.onResume();
     sensor(wantsCompass);
   }
 
   @Override
   protected void onDestroy() {
     if (images != null) images.onReceiveValue(null);
+    updates.destroy();
     web.destroy();
     web = null;
     super.onDestroy();

@@ -1183,3 +1183,16 @@ button.choice{display:flex;text-align:left; align-items:center;gap:.85rem;width:
 #why{scroll-margin:1rem}
 .chips button.on {background:var(--btn);color:var(--on)}
 #storyResults .row .grow {overflow-wrap:anywhere}
+/* Android updates */
+.updatePanel {overflow-wrap:anywhere}
+.updateHero {padding:1.1rem; border-radius:1rem; background:linear-gradient(100deg,#063725fa 5%,#083b28db 48%,#07392724),url(art/hill.webp) center/cover; color:#fff; margin-bottom:1rem}
+.updateHero h2 {color:#fff; font-size:1.7rem; margin:.3rem 0}
+.updateHero .cap {color:#ffe3a7}
+.updateNotes {white-space:pre-wrap; overflow:auto; max-height:24vh; line-height:1.48; margin:.45rem 0 .9rem}
+.updateTrust {display:flex; gap:.6rem; color:var(--green); font: .81rem/1.5 Inter,sans-serif; padding:.7rem; background:var(--light); border-radius:.8rem}
+.updateTrust svg {flex:none; width:1.22rem}
+.updateMark {width:3.2rem; height:3.2rem; display:grid;place-items:center;border-radius:50%;background:var(--light);color:var(--green);margin:.4rem auto}
+.updateMark svg {width:1.65rem;height:1.65rem}
+.updatePanel p {text-align:center; line-height:1.48; margin:1rem .2rem}
+#updateProgress {width:100%; margin:1rem 0 .3rem; height:.8rem;accent-color:var(--green)}
+#updateControls {margin:.85rem 0}

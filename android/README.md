@@ -1,4 +1,4 @@
-# DeenGuide Plus 3.0 for Android
+# DeenGuide Plus 3.1 for Android
 
 The Android interface is based on [Samiul Hasan Sami’s DeenGuide](https://github.com/samiul-hasan21/DeenGuide/tree/eaf2b51ab8bce66d97153c1add9e675f14087d6b). The project includes mobile source, data and build inputs. The Python web service is independent and is not required to run this app.
 
@@ -6,6 +6,7 @@ The Android interface is based on [Samiul Hasan Sami’s DeenGuide](https://gith
 
 Use Android 8.0 or newer with a current Android System WebView. The preview runs alongside the older apps. See the [mobile guide](../README-Mobile.md) for package IDs, signing and future updates.
 
+- Open **Profile → Settings → Check for updates** to see the latest compatible release. The app contacts GitHub at launch and can check in the background. See [in-app updates](../UPDATES.md) for signing, network access and installation permissions.
 - In Worship, tap a prayer circle to log it. Tap the clock to check the district, calculation convention and reminders. The initial settings are Dhaka, Muslim World League calculation and Standard Asr. On the first launch after updating from 3.0, a saved Karachi and Hanafi pair changes to these defaults while keeping your district and reminder choices. Other pairs stay as selected. You can change both settings again at any time. Bangladesh districts use Bangladesh local time. Custom and detected locations use the phone’s time zone. Check times against your local mosque.
 - Below Daily routines, open Daily overview for the next prayer, current reading, mood shortcuts and daily reflection.
 - Use Ask AI to search the Quran and hadith. Try “13:28”, “I feel anxious”, or “ধৈর্য”. Use Check a quote for pasted text and Scan image for screenshots. Verify the extracted text. Similar wording is a candidate to compare. No match is inconclusive.

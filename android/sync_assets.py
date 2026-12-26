@@ -1,10 +1,12 @@
 """Generate Android assets. Only opt-in builds read provider keys from the environment."""
-import os
+import base64, os
 from pathlib import Path
 from shutil import copytree, copyfile, rmtree
 root = Path(__file__).resolve().parents[1]
 app = root / 'android'
 out = app / 'app/src/main/assets/www'
+distribution_key = out.parent / 'dg-update.key'
+distribution_key.unlink(missing_ok=True)
 if out.exists(): rmtree(out)
 copytree(app/'mobile',out)
 copyfile(app/'offline/engine.js',out/'engine.js')
@@ -32,6 +34,14 @@ for name in ('engine.js','app.js','online.js','index.html'):
 # This folder is ignored by Git. Every APK recipient can recover bundled keys.
 config = {}
 if os.getenv("DG_EMBED_KEYS") == "1":
+    encoded = os.getenv("DG_UPDATE_KEY", "").strip()
+    if encoded:
+        raw = base64.b64decode(encoded, validate=True)
+        if len(raw) != 32:
+            raise SystemExit("DG_UPDATE_KEY must be 32 random bytes encoded in base64.")
+        distribution_key.write_bytes(raw)
+    elif os.getenv("DG_REQUIRE_UPDATES") == "1":
+        raise SystemExit("Missing DG_UPDATE_KEY. Run Setup-Updates.ps1 before building.")
     for field, env_name in (("gemini", "GOOGLE_API_KEY"), ("openrouter", "OPENROUTER_API_KEY")):
         value = os.environ.get(env_name, "").strip()
         if not value or any(c.isspace() for c in value):

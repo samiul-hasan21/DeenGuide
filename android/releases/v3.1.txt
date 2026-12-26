@@ -1,0 +1,4 @@
+• Receive notifications when a new version is ready.
+• Review changes and track the download inside DeenGuide.
+• Check for updates at any time in Profile → Settings.
+• Remind me later postpones this update for 24 hours.

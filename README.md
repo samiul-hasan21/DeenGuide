@@ -49,7 +49,7 @@ The Python app uses LangGraph for retrieval, review and explanation checks. The 
 
 ### Android
 
-[Android releases](https://github.com/samiul-hasan21/DeenGuide/releases) · [Mobile guide](README-Mobile.md)
+[Android releases](https://github.com/samiul-hasan21/DeenGuide/releases) · [Mobile guide](README-Mobile.md) · [In-app updates and release setup](UPDATES.md)
 
 - **Worship** includes prayer times and reminders for 64 Bangladesh districts, location detection, Qibla, tasbih, duas and daily routines.
 - **Ask AI** searches all 6,236 verses and 88 hadith on the device. Try `13:28` or `১৩:২৮`. Check a quote or scan text from an image.
