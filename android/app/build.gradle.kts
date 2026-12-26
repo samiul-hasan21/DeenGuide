@@ -1,17 +1,25 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
+
+val original = System.getenv("DEENGUIDE_ORIGINAL") == "1"
+val preview = System.getenv("DEENGUIDE_PREVIEW") == "1"
+val signingPath = System.getenv("KEYSTORE_PATH")
+if (original && signingPath.isNullOrBlank()) error("Original package requires the matching release keystore.")
 
 android {
     namespace = "com.samiul.deenguide"
-    compileSdk = 34
+    compileSdk = 35
     defaultConfig {
-        applicationId = "com.samiul.deenguide"
+        applicationId = when {
+            original -> "com.samiul.deenguide"
+            preview -> "com.samiul.deenguide.plus.preview"
+            else -> "com.samiul.deenguide.plus"
+        }
         minSdk = 26
         targetSdk = 34
-        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "1.0"
+        versionCode = (System.getenv("VERSION_CODE") ?: "30").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "3.0"
     }
     signingConfigs {
         create("release") {
@@ -26,20 +34,13 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            // your own key if provided (updates install over the old version), otherwise the debug key
-            signingConfig = if (System.getenv("KEYSTORE_PATH") != null) signingConfigs.getByName("release")
-                            else signingConfigs.getByName("debug")
+            // A temporary key is allowed only for explicitly separate preview builds.
+            if (!signingPath.isNullOrBlank()) signingConfig = signingConfigs.getByName("release")
+            else if (preview) signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
-}
-
-dependencies {
-    implementation("androidx.core:core-ktx:1.13.1")
-    implementation("androidx.appcompat:appcompat:1.7.0")
-    implementation("androidx.webkit:webkit:1.11.0")
 }

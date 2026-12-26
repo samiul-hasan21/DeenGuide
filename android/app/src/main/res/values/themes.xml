@@ -1,6 +1,5 @@
-<resources>
-    <style name="Theme.DeenGuide" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="android:statusBarColor">@color/brand</item>
-        <item name="android:navigationBarColor">@color/brand</item>
-    </style>
-</resources>
+<resources><style name="Theme.DeenGuide" parent="android:style/Theme.Material.Light.NoActionBar">
+<item name="android:statusBarColor">#FBF8F3</item><item name="android:navigationBarColor">#FBF8F3</item>
+<item name="android:windowLightStatusBar">true</item><item name="android:windowLightNavigationBar">true</item>
+<item name="android:colorAccent">@color/brand</item>
+</style></resources>

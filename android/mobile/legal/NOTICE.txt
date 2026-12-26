@@ -1,0 +1,2 @@
+Tesseract.js and Tesseract.js-core 5.1.1, @tesseract.js-data eng / ara / ben 4.0.0_best_int (Apache-2.0). Lucide icons 0.468.0. Source Serif 4 and Inter via Fontsource (SIL OFL). Original Android changes based on DeenGuide eaf2b51, GPLv3. Illustrations adapted from DeenGuide UI artwork.
+Bangla transliteration adapted from al_quran (c) 2022 Khalid Hassan, MIT. See al_quran-MIT.txt and THIRD_PARTY_NOTICES.md.

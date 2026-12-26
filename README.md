@@ -49,10 +49,15 @@ The Python app uses LangGraph for retrieval, review and explanation checks. The 
 
 ### Android
 
-- **Chat** searches 6,236 Quran verses and 88 hadith on the device. Try `13:28` or `১৩:২৮` offline. Online explanations can be in English or Bangla.
-- **Read & Listen** offers English, Bangla, both translations or Arabic alone. Adjust text size and spacing, practise in Memorization mode, or choose one of six reciters.
-- **Prayer times** support all 64 districts of Bangladesh, optional location detection and reminders.
-- **Stories** includes search and a Life stories filter.
+[Android releases](https://github.com/samiul-hasan21/DeenGuide/releases) · [Mobile guide](README-Mobile.md)
+
+- **Worship** includes prayer times and reminders for 64 Bangladesh districts, location detection, Qibla, tasbih, duas and daily routines.
+- **Ask AI** searches all 6,236 verses and 88 hadith on the device. Try `13:28` or `১৩:২৮`. Check a quote or scan text from an image.
+- **Library** offers 11 reciters, optional Bangla transliteration, English and Bangla translations, offline audio downloads, memorization practice and 125 stories. Choose **Life stories** for the 25 prophet accounts.
+- **Quiz** offers four topics, 5, 10 or 15 questions, answer review and local score history.
+- **Profile** includes your reading goal, saved items and a journal protected by your phone’s screen lock.
+
+Plus uses a separate package from GitHub v2.1 and Free v3.1. You can keep those apps installed. Data stays with each installation.
 
 The sections below describe the Python app and its shared content. For Android model settings, see [Android chat configuration](#android-chat-configuration).
 
@@ -178,9 +183,7 @@ Re-run `python -m scripts.ingest_data` whenever the data changes. It is safe to 
 
 ### Android chat configuration
 
-The [APK workflow](.github/workflows/android.yml) uses `gemini-3.5-flash` first. With both `GOOGLE_API_KEY` and `OPENROUTER_API_KEY` configured, a temporary service failure can switch the current question to `openrouter/free`, then to `openai/gpt-4o-mini` if the free service is unavailable. The second fallback can incur charges. Disable OpenRouter under **Settings → Chat backup**.
-
-The app shows matching local passages when online explanations are unavailable. Local search works without keys. Read the [APK privacy warning](#privacy-and-safety) before distributing a build.
+Chat works offline without an account. In **Ask AI → Chat options**, supply a Gemini key to use `gemini-3.5-flash`. An optional OpenRouter key enables `openrouter/free` when Gemini is busy. The second fallback, `openai/gpt-4o-mini`, requires explicit opt-in and may incur charges. Keys are held in memory for the session. The separate Explain verse action uses only the free router.
 
 ### Python configuration
 
@@ -348,7 +351,7 @@ The context window is that of the language model you choose; the app never comes
 
 ## Privacy and safety
 
-- **Android APKs can expose API keys.** The [asset builder](android/sync_assets.py) writes configured provider keys into `config.js` inside the APK. Anyone with a copy can recover them. GitHub Actions secrets protect the build inputs only. For a public build, omit shared keys and use local search, or move provider calls to a protected server. Revoke exposed keys with the provider.
+- **Android credentials** are entered in the app for optional online study. The public APK build uses no provider credentials. Earlier APKs may contain keys. Revoke and replace any credentials distributed in a previous build.
 - **Private mode** controls Android chat history. Online explanations still send the question to an AI service. If backup is enabled and used, OpenRouter and its model provider receive the current question and relevant passages without the earlier conversation.
 - **Python credentials** belong in the server environment or an untracked local `.env` file.
 - **Personal data**: see [Where personal data lives](#where-personal-data-lives). Exported files are created in the browser, not on the server.

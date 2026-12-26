@@ -1,51 +1,71 @@
 name: Build APK
 on:
   push:
-    tags: ["v*"]          # git tag v1.0 && git push --tags   -> builds and publishes a Release
-  workflow_dispatch:       # or run it by hand from the Actions tab
+    tags: ["v*"]
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Bundle the app (data + chat providers)
-        env:
-          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          PRIMARY_MODEL: gemini-3.5-flash
-          FALLBACK_PROVIDER: openrouter
-          FALLBACK_MODEL: openrouter/free
-          SECOND_FALLBACK_MODEL: openai/gpt-4o-mini
-        run: python android/sync_assets.py
-      - name: Restore your signing key (optional)
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Validate and bundle mobile assets
+        run: |
+          python android/sync_assets.py
+          node --check android/mobile/app.js
+          node --test tests/android_chat.test.cjs
+      - name: Configure app version and signing
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
-          if [ -n "$KEYSTORE_B64" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          set -eu
+          version=3.0
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            version="${GITHUB_REF_NAME#v}"
+            [[ "$version" =~ ^[0-9]+(\.[0-9]+)*([-+][A-Za-z0-9.-]+)?$ ]] || exit 1
           fi
-      - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: "8.7" }
-      - name: Build
+          echo "VERSION_NAME=$version" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$((30 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          if [[ -n "$KEYSTORE_B64" ]]; then
+            umask 077
+            printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No release keystore configured. Building a separately packaged test APK with a temporary signing key."
+            echo "DEENGUIDE_PREVIEW=1" >> "$GITHUB_ENV"
+          fi
+      - name: Build signed APK
         working-directory: android
         env:
-          VERSION_CODE: ${{ github.run_number }}
-          VERSION_NAME: ${{ github.ref_name }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle assembleRelease --no-daemon
-      - name: Name the APK
-        run: cp android/app/build/outputs/apk/release/*.apk "DeenGuide-${{ github.ref_name }}.apk"
+        run: |
+          set -eu
+          if [[ -n "$KEYSTORE_PATH" ]]; then
+            : "${KEYSTORE_PASSWORD:?Missing KEYSTORE_PASSWORD}" "${KEY_ALIAS:?Missing KEY_ALIAS}" "${KEY_PASSWORD:?Missing KEY_PASSWORD}"
+          fi
+          bash gradlew --no-daemon :app:assembleRelease
+          apk=app/build/outputs/apk/release/app-release.apk
+          test -s "$apk"
+          signer="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          "$signer" verify --verbose --print-certs "$apk"
+          cp "$apk" "../DeenGuide-v$VERSION_NAME.apk"
+      - name: Remove temporary signing file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
       - uses: actions/upload-artifact@v4
-        with: { name: DeenGuide-apk, path: "DeenGuide-*.apk" }
+        with: { name: DeenGuide-apk, path: "DeenGuide-*.apk", if-no-files-found: error }
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with: { files: "DeenGuide-*.apk" }

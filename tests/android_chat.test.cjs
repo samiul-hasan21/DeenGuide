@@ -8,13 +8,13 @@ const book=JSON.parse(read('data/reader/quran_full.json'));
 const ok=obj=>({ok:true,status:200,json:async()=>obj});
 const generated=obj=>ok({candidates:[{content:{parts:[{text:JSON.stringify(obj)}]}}]});
 const error=status=>({ok:false,status,json:async()=>({error:{message:'PRIVATE DIAGNOSTIC'}})});
-const listing=ok({models:['gemini-3-flash','gemini-2.5-flash-lite'].map(m=>({
+const listing=ok({models:['gemini-3.5-flash','gemini-2.5-flash-lite'].map(m=>({
  name:'models/'+m,supportedGenerationMethods:['generateContent']
 }))});
 function app(remote,online=true){
  const calls=[],delays=[],progress=[];
  const context={
-  window:{DG_CFG:{gemini:remote?'mock':'',model:'gemini-3-flash'}},
+  window:{}, URLSearchParams, TextEncoder,
   AbortController,URL,navigator:{onLine:online},clearTimeout(){},
   setTimeout(fn,ms){
    if(ms===2000||ms===4000||ms===8000){delays.push(ms);fn()}
@@ -28,9 +28,11 @@ function app(remote,online=true){
   }
  };
  vm.runInNewContext(engine,context);
- const ask=async(question,extra={})=>(await context.window.DG_LOCAL('/api/chat',{
-  body:JSON.stringify({thread_id:'abc',question,...extra}),onProgress:t=>progress.push(t)
- })).text;
+ vm.runInNewContext(read('android/mobile/online.js'),context);
+ context.window.DG_SESSION.gemini=remote?'mock':'';
+ const ask=async(question,extra={})=>(await context.window.askOnline(
+  {thread_id:'abc',question,...extra},t=>progress.push(t)
+ )).text;
  return {ask,calls,delays,progress};
 }
 
@@ -60,7 +62,7 @@ test('a persistent 503 switches models, retries 2/4/8 seconds and retains anxiet
  assert.doesNotMatch(answer,/503|PRIVATE DIAGNOSTIC/);
 });
 test('alternative Gemini model can finish the answer',async()=>{
- const {ask,calls}=app(url=>url.includes('pageSize')?listing:url.includes('gemini-3-flash')?
+ const {ask,calls}=app(url=>url.includes('pageSize')?listing:url.includes('gemini-3.5-flash')?
   error(503):generated({explanation:'A verified reflection.',used_evidence_ids:['quran:94:5']}));
  const text=await ask('I am feeling overwhelmed');
  assert.match(text,/A verified reflection/);
@@ -114,7 +116,7 @@ test('keyword search finds verses absent from the curated subset',async()=>{
  }
 });
 test('404 uses an available alternative without retrying the retired model',async()=>{
- const {ask,calls}=app(url=>url.includes('pageSize')?listing:url.includes('gemini-3-flash')?
+ const {ask,calls}=app(url=>url.includes('pageSize')?listing:url.includes('gemini-3.5-flash')?
   error(404):generated({explanation:'Recovered response',used_evidence_ids:['quran:13:28']}));
  assert.match(await ask('I am feeling anxious'),/Recovered response/);
  assert.equal(calls.length,3);

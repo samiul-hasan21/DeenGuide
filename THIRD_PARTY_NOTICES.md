@@ -46,7 +46,7 @@ The [frontend source record](frontend/SOURCES.txt) lists the translation snapsho
 
 ## Audio and fonts
 
-- **Recitation** streams from [EveryAyah](https://everyayah.com/). The app offers Mishary Rashid Alafasy, Mahmoud Khalil Al-Husary, Abdul Basit (Murattal), Mohamed Siddiq Al-Minshawy (Murattal), Abdurrahman As-Sudais and Saood Ash-Shuraym. The APK does not bundle these recordings. Check permission before copying, repackaging or hosting audio.
+- **Recitation** streams from [EveryAyah](https://everyayah.com/). The app offers Mishary Rashid Alafasy, Mahmoud Khalil Al-Husary, Abdul Basit (Murattal), Mohamed Siddiq Al-Minshawy (Murattal), Abdurrahman As-Sudais, Saood Ash-Shuraym, Abu Bakr Ash-Shaatree, Maher Al-Muaiqly, Hani Ar-Rifai, Muhammad Ayyoub and Yasser Ad-Dussary. The APK does not bundle these recordings. Check permission before copying, repackaging or hosting audio.
 - **Typography** in the [mobile frontend](frontend/index.html) uses Google Fonts. [Amiri](https://github.com/aliftype/amiri) and [Figtree](https://github.com/google/fonts/blob/main/ofl/figtree/OFL.txt) are distributed under the SIL Open Font License 1.1. Keep the applicable notices if distributing font files.
 
 ## Software, models and services
@@ -62,3 +62,9 @@ The [frontend source record](frontend/SOURCES.txt) lists the translation snapsho
 1. Keep the [GPLv3 text](LICENSE) with the covered code. When offering a downloadable APK, provide access to its matching source and build scripts alongside the download.
 2. Preserve the applicable third-party notices in the distributed files. The [Android asset builder](android/sync_assets.py) copies the Adhan and Quran JSON licence files and the frontend source record. It does not automatically include this Markdown file, the root GPL text or Tanzil’s full notice.
 3. Verify the permissions for the exact editions, recordings and dependency versions you distribute. Include any required notices in the release and in the app or data files where the source terms require them.
+
+## Bangla transliteration for the Android reader
+
+Adapted from [Khalid Hassan’s al_quran](https://github.com/Khalidhassan3011/al_quran/tree/b2fd1a6706d475a5aefb1e93a9eae7310333dc90), field `pronunciation_bn` in `lib/src/data/full_quran_data.dart`. Copyright (c) 2022 Khalid Hassan. MIT license included in `android/mobile/legal/al_quran-MIT.txt`.
+
+The mobile adaptation indexes entries by surah and ayah, normalizes spacing, fills missing entries for 26:1 and 26:227, realigns 40:27–28 and amends selected missing, repeated or misplaced words and lines. The preparation script records the edits. Coverage checks compare verse IDs against the Arabic reader. They do not verify pronunciation. Bangla script cannot capture all Arabic sounds or tajwid, and the changes have not received independent scholarly review.

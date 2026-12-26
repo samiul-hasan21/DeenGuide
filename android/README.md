@@ -1,37 +1,42 @@
-# DeenGuide for Android (works fully inside the phone)
+# DeenGuide Plus 3.0 for Android
 
-Today, Read & Listen, Stories, Quiz, Journal and Chat source search work offline. Gemini explanations, streamed recitation and remote fonts need internet access.
+The Android interface is based on [Samiul Hasan Sami’s DeenGuide](https://github.com/samiul-hasan21/DeenGuide/tree/eaf2b51ab8bce66d97153c1add9e675f14087d6b). The project includes mobile source, data and build inputs. The Python web service is independent and is not required to run this app.
 
-## Android Chat
+## Try the APK
 
-Search all 6,236 Quran verses and 88 hadith using English keywords. For a direct lookup, type a reference like `13:28` or `১৩:২৮`. The app reads citations and text from its local collection. A missing reference returns a no-match message.
+Use Android 8.0 or newer with a current Android System WebView. The preview runs alongside the older apps. See the [mobile guide](../README-Mobile.md) for package IDs, signing and future updates.
 
-The app recognizes common feelings in English and Bangla and shows related passages while an explanation loads. Offline Bangla matching covers selected topics and phrases. It does not translate arbitrary questions. Read & Listen has a separate Bangla translation.
+- In Worship, tap a prayer circle to log it. Tap the clock to check the district, calculation convention and reminders. The initial settings are Dhaka, Muslim World League calculation and Standard Asr. On the first launch after updating from 3.0, a saved Karachi and Hanafi pair changes to these defaults while keeping your district and reminder choices. Other pairs stay as selected. You can change both settings again at any time. Bangladesh districts use Bangladesh local time. Custom and detected locations use the phone’s time zone. Check times against your local mosque.
+- Below Daily routines, open Daily overview for the next prayer, current reading, mood shortcuts and daily reflection.
+- Use Ask AI to search the Quran and hadith. Try “13:28”, “I feel anxious”, or “ধৈর্য”. Use Check a quote for pasted text and Scan image for screenshots. Verify the extracted text. Similar wording is a candidate to compare. No match is inconclusive.
+- Library opens all 114 surahs. At the top of any surah, choose English, বাংলা, Both or None. Arabic always stays visible. Turn on বাংলা উচ্চারণ separately to show Bangla transliteration below the Arabic. The gear also offers these settings. Both preferences are saved on the device. The transliteration is an approximate reading aid. Listen to the recitation for pronunciation. Mark as read records distinct verses toward today's goal. Use the bookmark, repeat practice, player or download beside a verse. Saved audio is per verse and reciter.
+- Profile starts as Guest. Tap Edit profile to set your name and daily goal. Open Learning plans to access stories and quizzes. Set a phone screen lock to open the journal.
+- The night routine is a personal selection of six Quran passages. It is not a claim about a prescribed routine. Memorization records up to one minute for self-comparison and discards it after practice. It does not grade pronunciation.
 
-On temporary service errors Chat retries up to three times per message, normally waiting 2, 4 and 8 seconds. It can use another stable Flash model available to the same Gemini key. Network loss, missing credentials, timeouts or unverifiable explanations leave the user with local sources when available. The app does not generate an offline explanation or give a religious ruling.
+## Privacy and network
 
-Run `node --test tests/android_chat.test.cjs` from the repository root with Node 20 or later. The tests use the bundled datasets and simulate Gemini responses.
+The app starts without a key. Neither the Android build nor the local search engine reads an environment file. Optional online Chat uses a session key for Gemini. If configured, the OpenRouter free fallback gets the question and retrieved evidence on provider availability errors. The paid second fallback is opt-in. With private mode off, Gemini may receive recent turns. Clear chat keys in Chat options. Provider terms and costs apply. Search, prayer calculations, translations, Bangla transliteration, stories, quiz, journal, and image recognition run on the device. EveryAyah audio uses internet until downloaded. Phone dictation opens the device speech app, whose settings and privacy terms apply. You may use text input instead.
 
-## Build on your PC (Android Studio)
-1. `python android/sync_assets.py`   (copies the web app + data + your key from `.env` into the project)
-2. Android Studio -> Open -> the `android` folder -> wait for the Gradle sync -> Run, or Build -> Build APK(s).
-Run step 1 again after every change to `frontend/index.html`, `android/offline/engine.js` or `data/`.
+The optional Explain verse button uses only `openrouter/free`. Supply your own OpenRouter key in the prompt if desired. The request sends the selected verse identifier and English translation, a language preference and instructions. It does not send your question, journal, chat history or screenshots. OpenRouter and the model provider handle the request. The key stays in memory for up to 15 minutes of inactivity and can be cleared from the prompt. The app validates the returned reference but cannot guarantee factual or theological accuracy. AI notes are labelled unreviewed. Ask a qualified scholar for rulings.
 
-## Publish from GitHub (friends download the APK)
-1. Repo -> Settings -> Secrets and variables -> Actions -> New secret: `GOOGLE_API_KEY` = your Gemini key.
-2. Release a version:  `git tag v1.0` then `git push --tags`  (or Actions -> Build APK -> Run workflow).
-3. After a few minutes the APK is under Releases (and under the run's Artifacts).
-4. Friends open the file on their phone and allow "install unknown apps" when asked.
+Chat history is off by default. Journal access on Android uses device authentication. Entries are stored in app-local WebView storage with system backup disabled. There is no independent journal encryption or cloud backup. Notifications are inexact and Android may delay them. Reopen periodically to refresh the prayer schedule. The Qibla bearing is measured from true north. Sensor rotation is an approximate magnetic reading and requires a compatible, calibrated phone held flat.
 
-## Keep the same signature (so updates install over the old version and keep the journal)
-Without this, every build is signed with a throw-away debug key and an update needs an uninstall first.
+## Rebuild on Windows
+
+Keep the supplied android, frontend and data directories together. With JDK 17, Android SDK platform 35 and Python 3 installed, open PowerShell at the extracted project root.
+
+```powershell
+py -3 android/sync_assets.py
+Set-Location android
+.\gradlew.bat assembleDebug
 ```
-keytool -genkeypair -v -keystore deenguide.jks -alias deenguide -keyalg RSA -keysize 2048 -validity 10000
-```
-PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("deenguide.jks"))` and add four secrets:
-`KEYSTORE_B64` (that text), `KEYSTORE_PASSWORD`, `KEY_ALIAS` (deenguide), `KEY_PASSWORD`.
-Keep `deenguide.jks` somewhere safe and never commit it.
 
-## Safety of the key
-The key sits inside the APK, so anyone who gets the file can extract it. Set a spending cap on the key in Google Cloud /
-AI Studio, and share the APK only with people you trust. To change it later, update the secret and release a new tag.
+Or open the android folder in Android Studio after syncing the assets. Let Gradle download its build dependencies on first use. The output is app/build/outputs/apk/debug/app-debug.apk. For a durable signing identity use Android Studio’s signed APK wizard and keep the keystore private. Never commit keys. Review third-party notices before public distribution.
+
+## Editing and testing
+
+- Edit android/mobile for the interface and artwork, android/offline/engine.js for retrieval, and android/app/src/main/java for the Android bridge. Run the sync script after all asset or frontend changes. The app/src/main/assets directory is generated.
+- The launcher image is in app/src/main/res/drawable-nodpi. Gradle uses the bundled wrapper, Android plugin 8.7.3 and SDK 35. The GitHub workflow uses the Gradle wrapper and checks the APK with apksigner.
+- To inspect the UI locally after syncing, run `python -m http.server 8030 --bind 127.0.0.1 --directory android/app/src/main/assets/www` and open http://127.0.0.1:8030. Browser previews do not have Android system authentication, sensors or alarms. Use sample data only.
+- Browser checks are included under tests. Run `python -m pip install playwright`, `python -m playwright install chromium`, then `python tests/smoke.py`, `python tests/reading.py` and `python tests/plus.py` and `python tests/free_route.py` from the root. The network test supplies simulated responses. No working provider key is needed.
+- Browser tests cover data and UI flows. Check notifications after a reboot, permission prompts, sensors, recitation playback, downloads, voice input, device unlock and screen rotation on hardware.
