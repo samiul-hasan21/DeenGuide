@@ -8,7 +8,7 @@ For a long-term installation, use your own signing key from the first build. And
 - The separate বাংলা উচ্চারণ switch covers all 6,236 verses and works with English, বাংলা, Both and None. Use the gear for Arabic size, translation size and spacing. Transliteration is approximate. Check pronunciation against the audio.
 - Quiz has its own tab with four topics, 5, 10 or 15 questions, explanations, review and score history.
 - Library includes 125 stories, a Life stories filter with 25 entries, additional chapters and verse links. Memorization supports hiding, revealing, repeating and tracking verses. Profile offers a private journal and reminders.
-- Ask AI searches local sources first. In Chat options, enter your own Gemini key for online explanations. A separate OpenRouter key can enable openrouter/free. The paid openai/gpt-4o-mini fallback requires a separate opt-in. Keys are session-only. No credentials come with this project.
+- Ask AI searches local sources first. Configured builds use Gemini and the free OpenRouter fallback automatically. Chat options lets you switch to offline search or disable OpenRouter. Explain verse uses the free router only.
 
 ## Updates and local data
 
@@ -24,11 +24,15 @@ The v2.1 GitHub Actions release did not have a configured release keystore. Its 
 
 ## Build on GitHub
 
-Run **Actions → Build APK → Run workflow** to produce a downloadable artifact. Pushing a version tag such as `v3.0` also publishes a GitHub release. A push to main alone does not build or publish anything.
+Add `GOOGLE_API_KEY` and `OPENROUTER_API_KEY` as Actions repository secrets. Choose **Actions → Build APK → Run workflow** with **Include Gemini and OpenRouter keys** checked, or push a version tag such as `v3.0`. The configured build stops if either secret is missing. No release runs on a normal push to main.
+
+Download the configured APK while signed in from **Releases → Draft**. Do not publish the draft. Anyone with the APK can extract both keys. The workflow skips the public Actions artifact for these builds. Use dedicated keys with usage limits. The paid OpenRouter fallback is disabled for bundled credentials. Confirm your Gemini project’s billing tier before use.
+
+For a keyless Actions artifact, uncheck the box on a manual run. To publish only keyless builds on tag pushes, set the Actions repository variable `DEENGUIDE_EMBED_KEYS` to `false`. A keyless APK works offline and accepts optional session keys.
 
 For a repeatable signing identity, set four repository secrets before the first release. Use `KEYSTORE_B64` for the base64-encoded keystore, `KEYSTORE_PASSWORD` for its password, `KEY_ALIAS` for the entry alias and `KEY_PASSWORD` for the entry password. Keep the original keystore backed up. Without signing secrets, Actions creates a preview using a temporary key that changes between runners. Keep the existing installation if the signatures differ.
 
-The build reads no AI credentials. Each user can enable online chat in the app. The Actions version code is 30 plus the workflow run number. If switching between Windows builds and Actions, make sure the new version code exceeds the installed one.
+The Actions version code is 30 plus the workflow run number. If switching between Windows builds and Actions, make sure the new version code exceeds the installed one. Local builds default to no bundled keys. The local asset generator reads provider environment variables only when `DG_EMBED_KEYS=1`. GitHub Secrets are available to the workflow, not a local clone. No build loads a .env file.
 
 ## Windows build for future updates
 

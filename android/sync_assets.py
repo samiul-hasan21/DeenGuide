@@ -1,4 +1,5 @@
-"""Build the free Android bundle. Never load .env or network credentials."""
+"""Generate Android assets. Only opt-in builds read provider keys from the environment."""
+import os
 from pathlib import Path
 from shutil import copytree, copyfile, rmtree
 root = Path(__file__).resolve().parents[1]
@@ -27,4 +28,14 @@ for name in ('engine.js','app.js','online.js','index.html'):
     source=(out/name).read_text(encoding='utf8')
     if any(token in source for token in ['sk-or-v1-','AIza','DG_CFG']):
         raise ValueError(f'Provider configuration in {name}')
-print('Plus Android bundle ready',out)
+# Always overwrite the generated configuration, including on keyless rebuilds.
+# This folder is ignored by Git. Every APK recipient can recover bundled keys.
+config = {}
+if os.getenv("DG_EMBED_KEYS") == "1":
+    for field, env_name in (("gemini", "GOOGLE_API_KEY"), ("openrouter", "OPENROUTER_API_KEY")):
+        value = os.environ.get(env_name, "").strip()
+        if not value or any(c.isspace() for c in value):
+            raise SystemExit(f"Missing or invalid {env_name}. Check the repository Actions secrets.")
+        config[field] = value
+(out / "config.js").write_text("window.DG_BUILD_KEYS=" + json.dumps(config) + ";\n", encoding="utf8")
+print("Plus Android bundle ready", "with bundled providers" if config else "without provider keys")

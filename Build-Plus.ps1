@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"
 $keyDir = Join-Path $HOME ".deenguide-signing"
 $keystore = Join-Path $keyDir "plus.p12"
 $names = @("KEYSTORE_PATH","KEY_ALIAS","KEYSTORE_PASSWORD","KEY_PASSWORD","VERSION_CODE","VERSION_NAME","DEENGUIDE_ORIGINAL","DEENGUIDE_PREVIEW")
-$previous = ${}
+$previous = @{}
 foreach ($name in $names) { $previous[$name] = [Environment]::GetEnvironmentVariable($name,"Process") }
 Push-Location $PSScriptRoot
 try {

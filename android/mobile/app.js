@@ -513,27 +513,36 @@ function openReminder(dest){
   else go('times');
 }
 window.DG_ROUTER_ENABLED=get('router_enabled',true);
+const chatEnabled=()=>!!DG_SESSION.gemini && (!DG_SESSION.bundled || get('online_enabled',true));
 act.assistant=()=>{
-  modal('Chat options',`<p>Offline search works without a key. Online chat sends your question and relevant sources to Gemini. A fallback can send them to OpenRouter. Use your own keys. They stay in memory until cleared or the app closes.</p>
-  <label>Gemini · gemini-3.5-flash<input id="geminiKey" type="password" autocomplete="off" placeholder="${DG_SESSION.gemini?'Already set':'Gemini API key'}"></label>
-  <label>OpenRouter · optional<input id="routerKey" type="password" autocomplete="off" placeholder="${DG_SESSION.openrouter?'Already set':'OpenRouter API key'}"></label>
+  const credentials=DG_SESSION.bundled
+    ? `<label class="row"><input type="checkbox" id="onlineEnabled" ${chatEnabled()?'checked':''}> Use online chat · Gemini 3.5 Flash</label>`
+    : `<label>Gemini · gemini-3.5-flash<input id="geminiKey" type="password" autocomplete="off" placeholder="${DG_SESSION.gemini?'Already set':'Gemini API key'}"></label>
+       <label>OpenRouter · optional<input id="routerKey" type="password" autocomplete="off" placeholder="${DG_SESSION.openrouter?'Already set':'OpenRouter API key'}"></label>`;
+  modal('Chat options',`<p>Online chat sends your question and relevant sources to Gemini. When Gemini is busy, OpenRouter can receive the same question and sources. Offline search stays on your device.</p>
+  ${credentials}
   <label class="row"><input type="checkbox" id="enableRouter" ${window.DG_ROUTER_ENABLED?'checked':''}> First fallback · openrouter/free</label>
-  <label class="row"><input type="checkbox" id="paid" ${DG_SESSION.paid?'checked':''}> Allow paid second fallback · openai/gpt-4o-mini</label>
+  ${DG_SESSION.bundled?'<small>OpenRouter uses free models only. Local search remains available if the providers are busy.</small>':`<label class="row"><input type="checkbox" id="paid" ${DG_SESSION.paid?'checked':''}> Allow paid second fallback · openai/gpt-4o-mini</label>`}
   <label class="row"><input type="checkbox" id="privateMode" ${get('private',true)?'checked':''}> Keep previous messages out of requests</label>
   <label class="row"><input type="checkbox" id="trace" ${get('trace',false)?'checked':''}> Show how answers were found</label>
-  <div class="stack">${btn('setChat','Save options')+btn('clearChatKeys','Clear chat keys & use offline search',null,'ghost')}</div>`);
+  <div class="stack">${btn('setChat','Save options')}${DG_SESSION.bundled?'':btn('clearChatKeys','Clear chat keys & use offline search',null,'ghost')}</div>`);
 };
 act.setChat=()=>{
-  DG_SESSION.gemini=$('#geminiKey').value.trim()||DG_SESSION.gemini;
-  DG_SESSION.openrouter=$('#routerKey').value.trim()||DG_SESSION.openrouter;
-  DG_SESSION.paid=$('#paid').checked;
+  DG_SESSION.paid=!DG_SESSION.bundled && $('#paid').checked;
+  if(DG_SESSION.bundled){
+    put('online_enabled',$('#onlineEnabled').checked);
+  }else{
+    DG_SESSION.gemini=$('#geminiKey').value.trim()||DG_SESSION.gemini;
+    DG_SESSION.openrouter=$('#routerKey').value.trim()||DG_SESSION.openrouter;
+  }
   window.DG_ROUTER_ENABLED=$('#enableRouter').checked;put('router_enabled',window.DG_ROUTER_ENABLED);
   put('private',$('#privateMode').checked);put('trace',$('#trace').checked);
-  if(get('private',true))forgetConversation();
+  if(!chatEnabled()||get('private',true))forgetConversation();
   sheet.innerHTML='';refresh();
-  toast(DG_SESSION.gemini?'Online chat enabled':'Offline search · Gemini key required for online chat');
+  toast(chatEnabled()?'Online chat enabled':'Offline search enabled');
 };
 act.clearChatKeys=()=>{
+  if(DG_SESSION.bundled)return;
   Object.assign(DG_SESSION,{gemini:'',openrouter:'',paid:false});forgetConversation();
   sheet.innerHTML='';refresh();toast('Chat keys cleared');
 };
@@ -1128,7 +1137,7 @@ function renderReply(text) {
 }
 views.chat =
   () => `<div class="chatwrap">${titlebar('Ask DeenGuide', false, icon('chatlog', 'history', 'Previous chats') + icon('newchat', 'pencil-line', 'New conversation'))}
-<div class="actions">${btn('go quote', 'Check a quote', 'search', 'ghost')}${btn('scan', 'Scan text', 'scan-line', 'ghost')}</div><div class="notice">${b('assistant',busy?'Searching…':DG_SESSION.gemini?'Online chat · Options':'Offline search · Chat options','link')}</div>
+<div class="actions">${btn('go quote', 'Check a quote', 'search', 'ghost')}${btn('scan', 'Scan text', 'scan-line', 'ghost')}</div><div class="notice">${b('assistant',busy?'Searching…':chatEnabled()?'Online chat · Options':'Offline search · Chat options','link')}</div>
 ${chat.length ? chat.map((t) => `<div class="chattext bubble">${esc(t.q)}</div><div class="flex">${ic('ask')} <b>DeenGuide</b></div><div>${renderReply(t.text)}</div>`).join('') : `<div class="center"><img class="seal" alt="" src="art/logo.png"><h2>What’s on your mind?</h2><p class="sub">Enter a topic, a feeling, or a verse number.<br>বাংলায়ও লিখতে পারেন।</p></div>`}
  <div class="chips">${b('sample 0', 'I feel anxious') + b('sample 1', 'Quran 13:28') + b('sample 2', 'Hadith about patience') + b('go duas', 'Show me a dua')}</div>
  <p class="notice">Answers show saved sources. Ask a qualified scholar about rulings.</p>
@@ -1156,7 +1165,7 @@ async function send(q) {
     const data={question:q,private:get('private',true),thread_id:'session',transparency:get('trace',false),lang:get('lang','en')};
     if(screen==='chat')refresh();
     const notify=msg=>{if(screen==='chat'&&$('#pendingChat'))$('#pendingChat').textContent=msg.split('\n').slice(-1)[0]};
-    const {text}=DG_SESSION.gemini ? await askOnline(data,notify) : await DG_LOCAL('/api/chat',{body:JSON.stringify(data)});
+    const {text}=chatEnabled() ? await askOnline(data,notify) : await DG_LOCAL('/api/chat',{body:JSON.stringify(data)});
     chat.push({ q, text });
     chat = chat.slice(-16);
     if (get('keep', false)) put('history', [{ q, text }, ...get('history', [])].slice(0, 25));
@@ -1408,7 +1417,7 @@ views.settings = () =>
     row('place', 'map-pin', 'Prayer settings', esc(locationPref.city)),
     row('chatlog', 'history', 'Chat history', get('keep', false) ? 'On' : 'Off'),
     row('reminders','bell','Daily reminders'),
-    row('assistant','ask','Chat options',DG_SESSION.gemini?'Online':'Offline'),
+    row('assistant','ask','Chat options',chatEnabled()?'Online':'Offline'),
     row('about','info','Before you begin'),
     row('go legal', 'file-text', 'Sources & licences'),
   ) +
@@ -1829,7 +1838,7 @@ boot().catch((e) => {
   main.innerHTML = '<p>Could not open the local library. Please restart DeenGuide.</p>';
 });
 
-// Optional free verse explanation. A session key stays in this closure. The request takes
+// Optional free verse explanation. Use the bundled router or a short-lived session. The request takes
 // a library reference, never the search box, question, history, OCR text, photos or journal.
 (() => {
   let key = '',
@@ -1860,8 +1869,8 @@ boot().catch((e) => {
       'Explain Quran ' + esc(ref),
       `<div id="explanation"><p>${esc(source[2])}</p><small>Saheeh International</small><hr><p>Optional AI study note</p>
   <p class="sub">Only this verse reference, its translation and the language preference go to OpenRouter and a free model provider. Providers may retain requests. No chat history or private questions are sent.</p>
-  ${key ? b('forgetKey', 'Clear session key', 'pill') : `<label>OpenRouter API key<input type="password" id="sessionKey" autocomplete="off" placeholder="Optional · never saved to disk"></label>`}
-  <p class="sub">Uses openrouter/free only. The session key expires after 15 minutes of inactivity. Verify any explanation against the original text.</p><div class="stack">${btn('requestNote ' + ref, 'Request free note', 'ask')}${btn('close', 'Stay offline', '', 'ghost')}</div></div>`,
+  ${DG_SESSION.bundled ? '' : key ? b('forgetKey', 'Clear session key', 'pill') : `<label>OpenRouter API key<input type="password" id="sessionKey" autocomplete="off" placeholder="Optional · never saved to disk"></label>`}
+  <p class="sub">Uses openrouter/free only. ${DG_SESSION.bundled ? '': 'The session key expires after 15 minutes of inactivity. '}Verify any explanation against the original text.</p><div class="stack">${btn('requestNote ' + ref, 'Request free note', 'ask')}${btn('close', 'Stay offline', '', 'ghost')}</div></div>`,
     );
   };
   act.requestNote = async (ref) => {
@@ -1871,12 +1880,13 @@ boot().catch((e) => {
       key = field.value.trim();
       field.value = '';
     }
-    if (!key) {
+    const credential = DG_SESSION.bundled ? DG_SESSION.openrouter : key;
+    if (!credential) {
       field?.focus();
       return;
     }
     clearTimeout(timer);
-    timer = setTimeout(clear, 900000);
+    if (!DG_SESSION.bundled) timer = setTimeout(clear, 900000);
     const v = verse(ref);
     const message = {
       model: 'openrouter/free',
@@ -1904,7 +1914,7 @@ boot().catch((e) => {
         redirect: 'error',
         credentials: 'omit',
         referrerPolicy: 'no-referrer',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + credential },
         signal: local.signal,
         body: JSON.stringify(message),
       });
@@ -1921,10 +1931,10 @@ boot().catch((e) => {
         /https?:|fatwa|[“”"]|halal|haram|ফতোয়া|হালাল|হারাম/i.test(note.explanation)
       )
         throw Error();
-      box.innerHTML = `<p class="badge">AI study note · unreviewed</p><p>${esc(note.explanation)}</p><hr><p>${esc(v[2])}</p><small>Saheeh International · Quran ${esc(ref)}</small><p class="sub">Check the original passage. Ask a qualified scholar about rulings.</p>${b('forgetKey', 'Clear session key', 'link')}`;
+      box.innerHTML = `<p class="badge">AI study note · unreviewed</p><p>${esc(note.explanation)}</p><hr><p>${esc(v[2])}</p><small>Saheeh International · Quran ${esc(ref)}</small><p class="sub">Check the original passage. Ask a qualified scholar about rulings.</p>${DG_SESSION.bundled?'':b('forgetKey', 'Clear session key', 'link')}`;
     } catch {
       clear();
-      box.innerHTML = `<p>Free explanation unavailable or could not be verified. Your session key was cleared.</p><div class="quote">${esc(v[2])}<small>Quran ${esc(ref)} · Saheeh International</small></div>${btn('close', 'Continue offline')}`;
+      box.innerHTML = `<p>Free explanation unavailable or could not be verified.${DG_SESSION.bundled?'':' Your session key was cleared.'}</p><div class="quote">${esc(v[2])}<small>Quran ${esc(ref)} · Saheeh International</small></div>${btn('close', 'Continue offline')}`;
     } finally {
       clearTimeout(deadline);
     }

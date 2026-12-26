@@ -183,7 +183,7 @@ Re-run `python -m scripts.ingest_data` whenever the data changes. It is safe to 
 
 ### Android chat configuration
 
-Chat works offline without an account. In **Ask AI → Chat options**, supply a Gemini key to use `gemini-3.5-flash`. An optional OpenRouter key enables `openrouter/free` when Gemini is busy. The second fallback, `openai/gpt-4o-mini`, requires explicit opt-in and may incur charges. Keys are held in memory for the session. The separate Explain verse action uses only the free router.
+Chat works offline without an account. Configured APKs use Gemini (`gemini-3.5-flash`) and automatically fall back to `openrouter/free` on availability failures, then to local sources. Bundled keys never select the paid OpenRouter fallback. Gemini pricing and quotas depend on the owner’s account. Users can disable online chat or the fallback in Chat options. Explain verse uses only the free router. Builds without bundled credentials retain optional session-key entry. See [mobile setup](README-Mobile.md#build-on-github).
 
 ### Python configuration
 
@@ -351,7 +351,7 @@ The context window is that of the language model you choose; the app never comes
 
 ## Privacy and safety
 
-- **Android credentials** are entered in the app for optional online study. The public APK build uses no provider credentials. Earlier APKs may contain keys. Revoke and replace any credentials distributed in a previous build.
+- **Android credentials** in a configured APK can be recovered by anyone with a copy. Keep these builds in draft releases for trusted recipients only. Use dedicated keys with spending limits and rotate any exposed keys. Public distribution should use a keyless build or a server-side gateway.
 - **Private mode** controls Android chat history. Online explanations still send the question to an AI service. If backup is enabled and used, OpenRouter and its model provider receive the current question and relevant passages without the earlier conversation.
 - **Python credentials** belong in the server environment or an untracked local `.env` file.
 - **Personal data**: see [Where personal data lives](#where-personal-data-lives). Exported files are created in the browser, not on the server.

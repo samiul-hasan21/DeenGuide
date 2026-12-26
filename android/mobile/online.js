@@ -1,6 +1,12 @@
-// Optional online chat from the GitHub Android build. Credentials live only for this WebView session.
+// config.js is generated outside the tracked source tree. Never log or persist the values.
 (()=>{
-const CFG=window.DG_SESSION={gemini:'',openrouter:'',model:'gemini-3.5-flash',fallbackProvider:'openrouter',paid:false};
+const keys=window.DG_BUILD_KEYS||{};
+delete window.DG_BUILD_KEYS;
+const bundled=Boolean(keys.gemini && keys.openrouter);
+const CFG=window.DG_SESSION={
+  bundled, gemini:bundled?keys.gemini:'', openrouter:bundled?keys.openrouter:'',
+  model:'gemini-3.5-flash', fallbackProvider:'openrouter', paid:false
+};
 const {quran,hadith}=window.Library;
 // ---------------------------------------------------------------- Chat: search the verified data, then ask Gemini to explain ONLY what was found
 const CRISIS="I'm really sorry you're in this much pain. You deserve immediate, real-person support: please contact your local emergency number or a crisis line right now, or reach out to someone you trust and ask them to stay with you. If you'd like, I can also share verses and hadith about hope and mercy once you're safe, but your safety comes first.";
@@ -295,7 +301,7 @@ async function chat(b,onProgress=()=>{}){
     turn.route=1;
     turn.routerUntil=Date.now()+35000;
    }
-   while(turn.route<=(CFG.paid?routerModels.length:1)&&online()&&routerEnabled()){
+   while(turn.route<=(!CFG.bundled && CFG.paid?routerModels.length:1)&&online()&&routerEnabled()){
     const left=turn.routerUntil-Date.now();
     if(left<1000)return null;
     const model=routerModels[turn.route-1];
