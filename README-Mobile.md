@@ -29,7 +29,7 @@ Follow [the one-time update setup](UPDATES.md) before tagging a release. Add `GO
 
 Download the configured APK while signed in from **Releases → Draft**. Do not publish the draft. Anyone with the APK can extract both keys. The workflow skips the public Actions artifact for these builds. Use dedicated keys with usage limits. The paid OpenRouter fallback is disabled for bundled credentials. Confirm your Gemini project’s billing tier before use.
 
-For a keyless Actions artifact, uncheck the box on a manual run. To publish only keyless builds on tag pushes, set the Actions repository variable `DEENGUIDE_EMBED_KEYS` to `false`. A keyless APK works offline and accepts optional session keys.
+For a keyless Actions artifact, uncheck the box on a manual run. To switch to public distribution, follow [the migration steps](UPDATES.md#switch-to-public-releases). Keep the same signing key and `DG_UPDATE_KEY`. Each public tag also includes an encrypted copy of the keyless APK for earlier Plus users. A keyless APK works offline and accepts optional session keys.
 
 For a repeatable signing identity, set four repository secrets before the first release. Use `KEYSTORE_B64` for the base64-encoded keystore, `KEYSTORE_PASSWORD` for its password, `KEY_ALIAS` for the entry alias and `KEY_PASSWORD` for the entry password. Keep the original keystore backed up. Without signing secrets only a keyless manual run can build a preview using a temporary key. Keep the existing installation if the signatures differ.
 

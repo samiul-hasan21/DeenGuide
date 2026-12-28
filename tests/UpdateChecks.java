@@ -19,6 +19,28 @@ public final class UpdateChecks {
         return out.toByteArray();
     }
 
+    // Simulate a configured phone that missed the public launch and a phone already migrated.
+    static void migration(byte[] key, byte[] apk) throws Exception {
+        String channel=UpdateFormat.channel(key);
+        String wrapped=UpdateFormat.name("4.2",190,channel);
+        String direct=UpdateFormat.name("4.2",190,"public");
+        byte[] encrypted=process(true,wrapped,key,apk);
+        JSONObject legacyFile=new JSONObject().put("name",wrapped).put("state","uploaded").put("size",encrypted.length);
+        JSONObject publicFile=new JSONObject().put("name",direct).put("state","uploaded").put("size",apk.length);
+        JSONObject release=new JSONObject().put("tag_name","v4.2");
+        for (boolean publicFirst : List.of(true,false)) {
+            release.put("assets",new JSONArray().put(publicFirst?publicFile:legacyFile)
+                .put(publicFirst?legacyFile:publicFile));
+            UpdateSource.Release old=UpdateSource.parse(release,"3.1",111,channel);
+            UpdateSource.Release migrated=UpdateSource.parse(release,"4.0",170,UpdateFormat.channel(null));
+            assert old.asset.equals(wrapped) && migrated.asset.equals(direct);
+            assert old.code==migrated.code && old.version.equals(migrated.version);
+            assert Arrays.equals(apk,process(false,old.asset,key,encrypted));
+            assert UpdateSource.parse(release,"4.2",190,"public")==null;
+            rejects(()->UpdateSource.parse(release,"3.1",111,"unknown"));
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         if (!UpdateChecks.class.desiredAssertionStatus()) throw new AssertionError("Use -ea");
         assert UpdateFormat.compare("3.10","3.9.1")>0;
@@ -28,6 +50,7 @@ public final class UpdateChecks {
         SecureRandom random=new SecureRandom();
         random.nextBytes(key);
         random.nextBytes(data);
+        migration(key,data);
         String channel=UpdateFormat.channel(key), name=UpdateFormat.name("3.10",145,channel);
         byte[] encoded=process(true,name,key,data);
         assert Arrays.equals(data,process(false,name,key,encoded));
@@ -64,6 +87,6 @@ public final class UpdateChecks {
         encoded[30]^=1;
         rejects(()->UpdateSource.copy(r,new ByteArrayInputStream(encoded),out,p->{}));
         rejects(()->process(false,name,key,encoded));
-        System.out.println("Version, channel, release, URL, size, digest, cancellation and encryption tests passed.");
+        System.out.println("Migration, version, channel, release, URL, size, digest, cancellation and encryption tests passed.");
     }
 }

@@ -93,29 +93,34 @@ jobs:
                   raise SystemExit("Unexpected update key in public APK")
               if apk.read(path) != expected:
                   raise SystemExit("Stale or incorrect APK configuration")
-          if (b'"gemini"' in expected and b'"openrouter"' in expected) != (os.environ["DG_EMBED_KEYS"] == "1"):
+          if os.environ["DG_EMBED_KEYS"] == "0":
+              if expected.strip() != b"window.DG_BUILD_KEYS={};":
+                  raise SystemExit("Public APK must have an empty provider configuration")
+          elif b'"gemini"' not in expected or b'"openrouter"' not in expected:
               raise SystemExit("Incorrect APK provider mode")
           PY
           cp "$apk" "../DeenGuide-v$VERSION_NAME.apk"
       - name: Remove temporary signing file
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"
-      - name: Prepare release file
+      - name: Prepare updates for existing and public installations
         if: github.ref_type == 'tag' && github.event_name == 'push'
         env:
-          DG_UPDATE_KEY: ${{ env.DG_EMBED_KEYS == '1' && secrets.DG_UPDATE_KEY || '' }}
+          # Only the packer uses this secret for public releases. The public APK is already signed.
+          DG_UPDATE_KEY: ${{ secrets.DG_UPDATE_KEY }}
         run: |
           set -euo pipefail
+          : "${DG_UPDATE_KEY:?Restore the original DG_UPDATE_KEY so existing installations can update.}"
           apk="DeenGuide-v$VERSION_NAME.apk"
-          if [[ "$DG_EMBED_KEYS" == 1 ]]; then
-            javac -d "$RUNNER_TEMP/packer" android/app/src/main/java/com/samiul/deenguide/UpdateFormat.java tools/ProtectUpdate.java
-            asset="$(java -cp "$RUNNER_TEMP/packer" ProtectUpdate "$apk" "$VERSION_NAME" "$VERSION_CODE")"
-            [[ "$asset" == DeenGuide-v*".apk.enc" && -s "$asset" ]]
-          else
-            asset="DeenGuide-v$VERSION_NAME-$VERSION_CODE-public.apk"
-            cp "$apk" "$asset"
-          fi
+          # v3.1 reads only the latest release. Wrap the same signed APK on every tag
+          # so even a phone that skipped the first public release can migrate directly.
+          javac -d "$RUNNER_TEMP/packer" android/app/src/main/java/com/samiul/deenguide/UpdateFormat.java tools/ProtectUpdate.java
+          asset="$(java -cp "$RUNNER_TEMP/packer" ProtectUpdate "$apk" "$VERSION_NAME" "$VERSION_CODE")"
+          [[ "$asset" == DeenGuide-v"$VERSION_NAME"-"$VERSION_CODE"-*.apk.enc && -s "$asset" ]]
           echo "UPDATE_ASSET=$asset" >> "$GITHUB_ENV"
+          if [[ "$DG_EMBED_KEYS" == 0 ]]; then
+            cp "$apk" "DeenGuide-v$VERSION_NAME-$VERSION_CODE-public.apk"
+          fi
       - name: Keep the installable configured APK in a separate draft
         if: env.DG_EMBED_KEYS == '1'
         env:
@@ -137,17 +142,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [[ "$DG_EMBED_KEYS" == 1 ]]; then
-            [[ "$UPDATE_ASSET" == *.apk.enc ]]
-          else
-            [[ "$UPDATE_ASSET" == *-public.apk ]]
+          [[ "$UPDATE_ASSET" == *.apk.enc && -s "$UPDATE_ASSET" ]]
+          assets=("$UPDATE_ASSET")
+          if [[ "$DG_EMBED_KEYS" == 0 ]]; then
+            public="DeenGuide-v$VERSION_NAME-$VERSION_CODE-public.apk"
+            cmp "$public" "DeenGuide-v$VERSION_NAME.apk"
+            assets=("$public" "$UPDATE_ASSET")
           fi
           notes="android/releases/$GITHUB_REF_NAME.txt"
           if [[ ! -s "$notes" ]]; then
             notes="$RUNNER_TEMP/release-notes.txt"
             printf 'Version %s is ready. Update from Profile → Settings → Check for updates.\n' "$VERSION_NAME" > "$notes"
           fi
-          gh release create "$GITHUB_REF_NAME" "$UPDATE_ASSET" --verify-tag --latest \
+          if [[ "$DG_EMBED_KEYS" == 0 ]]; then
+            public_notes="$RUNNER_TEMP/public-notes.txt"
+            cp "$notes" "$public_notes"
+            printf '\n\nAlready using DeenGuide? Tap Update now in the app. For a first install, download the file ending in -public.apk. This public version has no built-in AI keys. Offline features remain available.\n' >> "$public_notes"
+            notes="$public_notes"
+          fi
+          gh release create "$GITHUB_REF_NAME" "${assets[@]}" --verify-tag --latest \
             --title "DeenGuide $GITHUB_REF_NAME" --notes-file "$notes"
       - name: Clean generated provider configuration
         if: always()
