@@ -26,7 +26,7 @@ public final class UpdateJob extends JobService {
     static void schedule(Context c){
         if(!UpdateManager.supported(c))return;
         NotificationManager m=c.getSystemService(NotificationManager.class);
-        m.createNotificationChannel(new NotificationChannel(CHANNEL,"App updates",NotificationManager.IMPORTANCE_DEFAULT));
+        m.createNotificationChannel(new NotificationChannel(CHANNEL,GuideWidget.bn(c)?"অ্যাপ আপডেট":"App updates",NotificationManager.IMPORTANCE_DEFAULT));
         JobScheduler jobs=c.getSystemService(JobScheduler.class);
         if(!enabled(c)){
             jobs.cancel(ID);
@@ -52,8 +52,8 @@ public final class UpdateJob extends JobService {
         PendingIntent tap=PendingIntent.getActivity(this,ID,i,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
         Notification notification=new Notification.Builder(this,CHANNEL)
             .setSmallIcon(R.drawable.ic_notif)
-            .setContentTitle("DeenGuide "+r.version+" is available")
-            .setContentText("See what’s new and update from the app.")
+            .setContentTitle(GuideWidget.bn(this)?"দ্বীনগাইড "+r.version+" এসেছে":"DeenGuide "+r.version+" is available")
+            .setContentText(GuideWidget.bn(this)?"নতুন সুবিধাগুলো দেখুন এবং অ্যাপ থেকে আপডেট করুন।":"See what’s new and update from the app.")
             .setAutoCancel(true).setOnlyAlertOnce(true).setContentIntent(tap).build();
         getSystemService(NotificationManager.class).notify(ID,notification);
         prefs(this).edit().putLong("notified",r.code).apply();

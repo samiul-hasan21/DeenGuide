@@ -126,7 +126,9 @@ function change(dest, scroll = 0) {
     .join('');
   main.innerHTML = views[dest]();
   main.dataset.page = dest;
+  localize(main);
   main.scrollTop = scroll;
+  if(window.ready && APP?.widgetData)queueMicrotask(pushWidgets);
   if (dest === 'chat' && chat.length) {
     const last = main.querySelectorAll('.bubble');
     main.scrollTop = last[last.length - 1].offsetTop - 16;
@@ -202,9 +204,10 @@ if (!locationPref)
   };
 const clock = (stamp) =>
   Number.isFinite(stamp)
-    ? new Date(stamp).toLocaleTimeString('en-US', {
+    ? new Date(stamp).toLocaleTimeString(bangla()?'bn-BD':'en-US', {
         hour: 'numeric',
         minute: '2-digit',
+        hour12: !bangla(),
         ...(locationPref.city in cities ? { timeZone: 'Asia/Dhaka' } : {}),
       })
     : '—';
@@ -248,20 +251,6 @@ const log = (k) => {
   let ids = getDay('salah');
   setDay('salah', ids.includes(k) ? ids.filter((i) => i !== k) : ids.concat(k));
   refresh();
-};
-views.worship = () => {
-  let ids = getDay('salah');
-  return (
-    titlebar(
-      'Worship',
-      false,
-      icon('go times', 'clock', 'Prayer times') + icon('go calendar', 'calendar', 'Calendar'),
-    ) +
-    `<section class="banner hero"><button class="intro" data-act="go times"><h1>Daily prayers</h1>${ids.length} of 5 logged</button><div class="prayer">${prayerNames.map((n) => b('log ' + n, `<span class="dot ${ids.includes(n) ? 'done' : ''}">${ids.includes(n) ? ic('check') : ''}</span>${n}`, '', n + (ids.includes(n) ? ' logged' : ' unlogged'))).join('')}</div></section>
- <h2>Worship tools</h2><div class="grid">${toolsGrid.map((x) => b('go ' + x.toLowerCase(), `<img alt="" src="art/${x.toLowerCase()}.webp">${x}`, 'tile')).join('')}</div>
- <h2>Daily routines</h2>${b('go evening', '<h2>Evening adhkar</h2>' + marks('evening').length + ' of 12 completed', 'banner routine sunset')}${b('go sleep', '<h2>Before sleep</h2>6 recitations', 'banner routine')}
- <h2>Today</h2>${list(row('go today', 'house', 'Daily overview'), row('go feel', 'heart', 'How are you feeling?'), row('go times', 'bell', 'Prayer times', esc(locationPref.city)))}`
-  );
 };
 function prayerSettings() {
   const l = locationPref;
@@ -327,7 +316,7 @@ async function saveplace() {
 }
 views.times = () =>
   titlebar('Prayer times', true, icon('place', 'settings', 'Prayer settings')) +
-  `<div class="banner hero"><div class="intro">${ic('map-pin')} ${esc(locationPref.city)}<h1>${prayerDay().toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</h1></div>${locationPref.method === 'MuslimWorldLeague' ? 'Muslim World League' : 'Karachi'} · ${locationPref.asr === 'Shafi' ? 'Standard' : 'Hanafi'}</div><h2>Prayer reminders</h2>` +
+  `<div class="banner hero"><div class="intro">${ic('map-pin')} ${esc(locationPref.city)}<h1>${prayerDay().toLocaleDateString(bangla()?'bn-BD':'en-GB', { day: 'numeric', month: 'long' })}</h1></div>${locationPref.method === 'MuslimWorldLeague' ? 'Muslim World League' : 'Karachi'} · ${locationPref.asr === 'Shafi' ? 'Standard' : 'Hanafi'}</div><h2>Prayer reminders</h2>` +
   list(
     ...timetable(prayerDay()).map((t, i) =>
       row(
@@ -386,7 +375,7 @@ views.calendar = () => {
     logs = (i) => get('salah' + dateKey(new Date(y, m, i)), []).length;
   return (
     titlebar('Calendar') +
-    `<div class="between">${icon('month -1', 'chevron-left')}<h2>${month.toLocaleDateString('en', { month: 'long', year: 'numeric' })}</h2>${icon('month 1', 'chevron-right')}</div><div class="grid center" style="grid-template-columns:repeat(7,1fr);gap:.23rem">${[...'SMTWTFS'].map((x) => '<b>' + x + '</b>').join('')}${'<i></i>'.repeat(gap)}${Array.from({ length: days }, (_, j) => b('date ' + (j + 1), j + 1 + '<small>' + logs(j + 1) + '/5</small>', 'panel ' + (day() === dateKey(new Date(y, m, j + 1)) ? 'correct' : ''))).join('')}</div><p class="notice">Prayers logged each day. Tap a date to see times.</p>`.replaceAll(
+    `<div class="between">${icon('month -1', 'chevron-left')}<h2>${month.toLocaleDateString(bangla()?'bn-BD':'en', { month: 'long', year: 'numeric' })}</h2>${icon('month 1', 'chevron-right')}</div><div class="grid center" style="grid-template-columns:repeat(7,1fr);gap:.23rem">${(bangla()?['র','সো','ম','বু','বৃ','শু','শ']:[...'SMTWTFS']).map((x) => '<b>' + x + '</b>').join('')}${'<i></i>'.repeat(gap)}${Array.from({ length: days }, (_, j) => b('date ' + (j + 1), j + 1 + '<small>' + logs(j + 1) + '/5</small>', 'panel ' + (day() === dateKey(new Date(y, m, j + 1)) ? 'correct' : ''))).join('')}</div><p class="notice">Prayers logged each day. Tap a date to see times.</p>`.replaceAll(
       'class="panel ',
       'style="padding:.45rem 0;text-align:center" class="panel ',
     )
@@ -417,9 +406,9 @@ Object.assign(act, {
   date: (i) => {
     const d = new Date(month.getFullYear(), month.getMonth(), i, 12);
     modal(
-      d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }),
+      d.toLocaleDateString(bangla()?'bn-BD':'en-GB', { day: 'numeric', month: 'long' }),
       '<p>' +
-        d.toLocaleDateString('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }) +
+        d.toLocaleDateString(bangla()?'bn-u-ca-islamic-umalqura':'en-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }) +
         ' · estimated</p>' +
         list(
           ...timetable(d).map(
@@ -674,7 +663,7 @@ function langHtml(ref) {
     bn = Bn?.[u]?.[v - 1];
   return (
     pronunciationLine(ref) +
-    (['en', 'both'].includes(lang) ? '<p>' + esc(verse(ref)[2]) + '</p>' : '') +
+    (['en', 'both'].includes(lang) ? '<p translate="no">' + esc(verse(ref)[2]) + '</p>' : '') +
     (['bn', 'both'].includes(lang) && bn
       ? `<div class="bn" lang="bn">${esc(bn.text)}${bn.footnotes ? '<details><summary>টীকা</summary>' + esc(bn.footnotes.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')) + '</details>' : ''}</div>`
       : '')
@@ -737,12 +726,12 @@ function searchBooks() {
     '<input autofocus type="search" placeholder="Name, keyword or 13:28" id="query"><div id="found"></div>',
   );
   $('#query').oninput = () => {
-    let q = $('#query').value.trim().toLowerCase(),
+    let q = $('#query').value.trim().toLowerCase().replace(/[০-৯]/g,d=>String(d.charCodeAt(0)-0x09e6)),
       refs = Library.directRefs(q),
       hits = [];
     if (q)
       for (let c of Q) {
-        if (!refs.length && [c.name, c.meaning, c.n].join(' ').toLowerCase().includes(q))
+        if (!refs.length && [c.name, bnLabels[c.name], c.meaning, c.n].join(' ').toLowerCase().includes(q))
           hits.push(row('read ' + c.n + ':1', 'book-open', c.name));
         for (let [v, ar, en] of c.verses) {
           let ref = c.n + ':' + v;
@@ -971,6 +960,7 @@ let queue = [],
   alarm;
 const timerText = () => (stopAt > Date.now() ? Math.ceil((stopAt - Date.now()) / 60000) + ' min' : 'Off');
 function stop() {
+  if(APP?.audioCommand)APP.audioCommand("stop",0);
   mediaID++;
   queue = [];
   sound.pause();
@@ -989,7 +979,7 @@ sound.onpause =
   sound.onplay =
   sound.ontimeupdate =
     () => {
-      if (!player.hidden) progress();
+      if (!player.hidden && !APP?.audioStart) progress();
     };
 sound.onended = () => (at + 1 < queue.length ? start(at + 1) : stop());
 async function start(i) {
@@ -1019,6 +1009,7 @@ async function start(i) {
   }
 }
 function play(arr) {
+  if(APP?.audioStart)return nativePlay(arr);
   queue = arr;
   start(0);
 }
@@ -1052,7 +1043,8 @@ Object.assign(act, {
   alarm: (n) => {
     clearTimeout(alarm);
     stopAt = n > 0 ? Date.now() + n * 60000 : 0;
-    if (+n)
+    APP?.audioCommand?.('timer',Number(n));
+    if (+n&&!APP?.audioStart)
       alarm = setTimeout(() => {
         stop();
         if (screen === 'sleep') refresh();
@@ -1066,6 +1058,7 @@ Object.assign(act, {
   },
   remove: async (key) => {
     await storeAudio('delete', key);
+    APP?.audioRemove?.(key);
     refresh();
   },
   download: async (ref) => {
@@ -1138,7 +1131,7 @@ function renderReply(text) {
 views.chat =
   () => `<div class="chatwrap">${titlebar('Ask DeenGuide', false, icon('chatlog', 'history', 'Previous chats') + icon('newchat', 'pencil-line', 'New conversation'))}
 <div class="actions">${btn('go quote', 'Check a quote', 'search', 'ghost')}${btn('scan', 'Scan text', 'scan-line', 'ghost')}</div><div class="notice">${b('assistant',busy?'Searching…':chatEnabled()?'Online chat · Options':'Offline search · Chat options','link')}</div>
-${chat.length ? chat.map((t) => `<div class="chattext bubble">${esc(t.q)}</div><div class="flex">${ic('ask')} <b>DeenGuide</b></div><div>${renderReply(t.text)}</div>`).join('') : `<div class="center"><img class="seal" alt="" src="art/logo.png"><h2>What’s on your mind?</h2><p class="sub">Enter a topic, a feeling, or a verse number.<br>বাংলায়ও লিখতে পারেন।</p></div>`}
+${chat.length ? chat.map((t) => `<div class="chattext bubble" translate="no">${esc(t.q)}</div><div class="flex">${ic('ask')} <b>DeenGuide</b></div><div>${renderReply(t.text)}</div>`).join('') : `<div class="center"><img class="seal" alt="" src="art/logo.png"><h2>What’s on your mind?</h2><p class="sub">Enter a topic, a feeling, or a verse number.<br>বাংলায়ও লিখতে পারেন।</p></div>`}
  <div class="chips">${b('sample 0', 'I feel anxious') + b('sample 1', 'Quran 13:28') + b('sample 2', 'Hadith about patience') + b('go duas', 'Show me a dua')}</div>
  <p class="notice">Answers show saved sources. Ask a qualified scholar about rulings.</p>
  ${busy?'<div id="pendingChat" class="notice" role="status">Finding related sources…</div>':''}
@@ -1401,13 +1394,13 @@ views.profile = () => {
       .toUpperCase(),
     count = getDay('reads').length,
     goal = get('goal', 20);
-  return `<div class="profile">${brand}${titlebar('Profile', false, icon('go settings', 'settings', 'Settings'))}<div class="flex"><span class="avatar">${esc(initials)}</span><div class="grow"><h2>${esc(name)}</h2>${b('edit', ic('pencil-line') + ' Edit profile')}</div></div></div>
+  return `<div class="profile">${brand}${titlebar('Profile', false, icon('go settings', 'settings', 'Settings'))}<div class="flex"><span class="avatar" translate="no">${esc(initials)}</span><div class="grow"><h2><span translate="no">${name==="Guest"?ui(name):esc(name)}</span></h2>${b('edit', ic('pencil-line') + ' Edit profile')}</div></div></div>
  ${b('edit', '<h2>Reading goal</h2><div>' + count + ' of ' + goal + ' verses</div><span class="track"><i style="width:' + Math.min(100, count / goal) + '%"></i></span>', 'banner gold')}
- <h2>My library</h2>${list(row('go saved', 'bookmark', 'Bookmarks'), row('memory ' + lr.s + ':' + lr.a, 'layers', 'Memorization'), row('go plan', 'calendar-days', 'Learning plans'), row('unlock', 'notebook-pen', 'Private journal ' + ic('lock-keyhole')), row('go downloads', 'download', 'Offline downloads'))}
+ <h2>My library</h2>${list(row('go journey','compass','My Islamic Journey'),row('go saved', 'bookmark', 'Bookmarks'), row('memory ' + lr.s + ':' + lr.a, 'layers', 'Memorization'), row('go plan', 'calendar-days', 'Learning plans'), row('unlock', 'notebook-pen', 'Private journal ' + ic('lock-keyhole')), row('go downloads', 'download', 'Offline downloads'))}
  <h2>Preferences</h2>${prefs()}<div class="notice">${b('go settings', 'Settings & credits', 'link')}</div>`;
 };
 // Only the native updater can select a repository, download a file or invoke Android.
-const releaseUI={installed:'3.1', enabled:false, unsupported:false, queued:null};
+const releaseUI={installed:'3.2', enabled:false, unsupported:false, queued:null};
 function updateSettings(){
   return '<h2>App updates</h2>'+list(
     row('checkVersion','refresh-cw','Check for updates','v'+esc(releaseUI.installed)),
@@ -1504,6 +1497,8 @@ views.settings = () =>
   titlebar('Settings') +
   brand +
   '<h2>Preferences</h2>' +
+  list(row('interface','languages','App language',bangla()?'বাংলা':'English'),
+       row('editHome','house','Customize home'),row('widgets','layers','Home screen widgets')) +
   prefs() +
   '<section id="updateControls">'+updateSettings()+'</section>' +
   '<h2>Reading & privacy</h2>' +
@@ -1915,7 +1910,9 @@ async function boot() {
   stories = st;
   window.ready = true;
   change('worship');
-  if(window.openSchedule)openReminder(window.openSchedule);
+  APP?.audioSync?.();
+  if(window.widgetTarget)openWidget(window.widgetTarget);
+  else if(window.openSchedule)openReminder(window.openSchedule);
   else if(APP&&!get('welcome',0))act.about();
   APP?.updateAction?.('ready');
   if(get('rem',null))updateDailyAlerts();
@@ -1925,15 +1922,10 @@ async function boot() {
     if (screen === 'today' && !sheet.open) refresh();
     if (day() !== today) {
       today = day();
-      if (['today', 'times', 'worship', 'profile', ...Object.keys(routines)].includes(screen)) refresh();
+      if (!sheet.open && ['today', 'times', 'worship', 'profile', 'journey', ...Object.keys(routines)].includes(screen)) refresh();
     }
   }, 30000);
 }
-boot().catch((e) => {
-  console.error(e);
-  main.innerHTML = '<p>Could not open the local library. Please restart DeenGuide.</p>';
-});
-
 // Optional free verse explanation. Use the bundled router or a short-lived session. The request takes
 // a library reference, never the search box, question, history, OCR text, photos or journal.
 (() => {

@@ -71,6 +71,39 @@ public class MainActivity extends Activity implements SensorEventListener {
   }
 
   public class Bridge {
+    @JavascriptInterface public void widgetData(String data) { GuideWidget.save(MainActivity.this,data); }
+    @JavascriptInterface public boolean pinWidget(String kind) { return GuideWidget.pin(MainActivity.this,kind); }
+    @JavascriptInterface public boolean audioCached(String key) {
+      File f=RecitationService.cache(MainActivity.this,key);
+      return f!=null&&f.isFile();
+    }
+    @JavascriptInterface public void audioRemove(String key) {
+      File f=RecitationService.cache(MainActivity.this,key);
+      if(f!=null)f.delete();
+    }
+    @JavascriptInterface public boolean audioChunk(String key,int offset,String data,boolean last) {
+      return RecitationService.chunk(MainActivity.this,key,offset,data,last);
+    }
+    @JavascriptInterface public void audioStart(String queue) {
+      if(queue==null||queue.length()>100000)return;
+      runOnUiThread(()->{
+        try{
+          startForegroundService(new Intent(MainActivity.this,RecitationService.class).putExtra("playlist",queue));
+        }catch(RuntimeException e){js("window.mediaEvent && mediaEvent({error:true})");}
+      });
+    }
+    @JavascriptInterface public void audioCommand(String action,int value) {
+      runOnUiThread(()->{
+        if(RecitationService.current!=null&&action!=null)RecitationService.current.command(action,value);
+      });
+    }
+    @JavascriptInterface public void audioSync() {
+      runOnUiThread(()->{
+        if(RecitationService.current!=null)RecitationService.current.attach();
+        else js("window.mediaEvent && mediaEvent({})");
+      });
+    }
+
     @JavascriptInterface
     public void updateAction(String command) {
       runOnUiThread(() -> updates.command(command));
@@ -134,7 +167,8 @@ public class MainActivity extends Activity implements SensorEventListener {
             Intent prompt =
                 getSystemService(KeyguardManager.class)
                     .createConfirmDeviceCredentialIntent(
-                        "Private journal", "Unlock with your device screen lock");
+                        GuideWidget.bn(MainActivity.this)?"ব্যক্তিগত ডায়েরি":"Private journal",
+                        GuideWidget.bn(MainActivity.this)?"ফোনের লক খুলে প্রবেশ করুন":"Unlock with your device screen lock");
             if (prompt == null) js("toast('Set a phone screen lock first.')");
             else startActivityForResult(prompt, 22);
           });
@@ -171,7 +205,7 @@ public class MainActivity extends Activity implements SensorEventListener {
                         new Intent(Intent.ACTION_SEND)
                             .setType("text/plain")
                             .putExtra(Intent.EXTRA_TEXT, text),
-                        "Share passage")));
+                        GuideWidget.bn(MainActivity.this)?"শেয়ার করুন":"Share passage")));
     }
   }
 
@@ -359,6 +393,11 @@ public class MainActivity extends Activity implements SensorEventListener {
   }
 
   void handle(Intent i) {
+    if(i!=null&&i.hasExtra("widget")){
+      String target="reading".equals(i.getStringExtra("widget"))?"reading":"prayer";
+      i.removeExtra("widget");
+      js("window.widgetTarget='"+target+"';if(window.ready)openWidget(window.widgetTarget)");
+    }
     if (i != null && i.getBooleanExtra("openUpdates",false)) {
       i.removeExtra("openUpdates");
       updates.notificationTap();
@@ -389,6 +428,7 @@ public class MainActivity extends Activity implements SensorEventListener {
   @Override
   protected void onPause() {
     updates.onPause();
+    if(RecitationService.listener.get()==this)RecitationService.listener.clear();
     super.onPause();
     sensor(false);
     js("window.lockJournal && lockJournal()");
@@ -398,6 +438,9 @@ public class MainActivity extends Activity implements SensorEventListener {
   protected void onResume() {
     super.onResume();
     updates.onResume();
+    RecitationService.listener=new java.lang.ref.WeakReference<>(this);
+    if(RecitationService.current!=null)RecitationService.current.attach();
+    else js("window.mediaEvent && mediaEvent({})");
     sensor(wantsCompass);
   }
 

@@ -1,8 +1,8 @@
 # Build a personally signed DeenGuide Plus release from this extracted source tree.
 [CmdletBinding()]
 param(
-    [ValidateRange(1,2100000000)][int]$VersionCode = 100,
-    [string]$VersionName = "3.1",
+    [ValidateRange(1,2100000000)][int]$VersionCode = 101,
+    [string]$VersionName = "3.2",
     [switch]$CreateKey
 )
 $ErrorActionPreference = "Stop"

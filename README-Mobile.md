@@ -1,8 +1,22 @@
-# DeenGuide Plus 3.1
+# DeenGuide Plus 3.2
 
 For a long-term installation, use your own signing key from the first build. Android requires the same application ID and signing certificate for updates.
 
-## What changed
+## What changed in 3.2
+
+- **Profile → Settings → App language** switches the interface between English and বাংলা. The Quran translation, pronunciation and chat language controls remain independent. User text, published material such as stories, hadith and quiz content, third-party notices and Android system dialogs keep their own languages.
+- **Worship → gear** controls the order and visibility of the reading goal, My Islamic Journey, Worship tools, routines and daily overview. The prayer panel stays pinned. Update your name and reading target in Profile.
+- **My Islamic Journey** offers five goals and a 5, 10 or 15 minute routine. Tap a step to open the relevant screen. Mark it complete using its circle. The seven-day strip highlights days with activity. The daily routine follows the selected prayer location. This is a personal checklist, with no public score.
+- **Profile → Settings → Home screen widgets** offers Next prayer and Continue reading. If your launcher does not support the pin prompt, long-press an empty area of the home screen and open Widgets → DeenGuide. Open the app after installing to initialize the timetable. The widgets use the location label, calculated times and last-read reference. Avoid adding them if you prefer not to show these on the launcher. Android can delay scheduled refreshes. Reopen DeenGuide after changing time zones.
+- **Quran playback** uses a foreground media service on Android, with notification and lock-screen controls. Use the player’s close button to stop. Streams need internet unless downloaded. The player copies selected offline tracks from the library into its private cache as needed. Removing a download removes that cached track too. The browser preview continues to use browser audio.
+
+### Checking the update
+
+Use the same release signing key, application ID and update secret. Keep the existing release mode until you decide to switch to public distribution. The workflow assigns a higher build number for a new version tag. See [UPDATES.md](UPDATES.md).
+
+After syncing assets, run `python tests/features32.py` with Playwright and Chromium. The browser tests simulate the native bridge. On an Android phone, check widget pinning, opening the last-read verse, a prayer change, streaming across verse boundaries with a locked screen, Bluetooth or headset pause, sleep timer, and playback of previously downloaded verses while offline.
+
+## Earlier features
 
 - [In-app updates](UPDATES.md) include release notifications, download progress, signature checks and a 24-hour reminder. Open **Profile → Settings → Check for updates**.
 - Library and each surah show **Reciters**. Tap the current name to switch between 11 voices. The picker stays visible while you scroll. Selection applies to playback and future downloads.

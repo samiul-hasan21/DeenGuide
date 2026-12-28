@@ -1,0 +1,60 @@
+.dashBar,.dashRead,.placeChip,.journeyLink,.countdown,.week,.timeChoices{display:flex;align-items:center;gap:.55rem}
+.dashBar{margin:.6rem .05rem 1rem}
+.dashBar .cap{color:var(--muted);font-size:.69rem}
+.dashBar h1{font-size:1.48rem;line-height:1.25;margin:.25rem 0 0;overflow-wrap:anywhere}
+.dashBar .icon{border:1px solid var(--line);background:var(--panel);border-radius:50%}
+.dashPrayer{padding:1rem 1rem .85rem;gap:1.35rem;background-size:100% 100%,100% 100%,cover;background-image:linear-gradient(0deg,#052e23 0%,#042f23bd 33%,transparent 80%),linear-gradient(90deg,#022d23c9,transparent 95%),url(art/hill.webp)}
+.dashPrayer .between{align-items:flex-start}
+#nextSalah{color:white;display:grid;gap:.2rem;text-align:left}
+#nextSalah .cap{color:#f8e1a8}
+#nextSalah strong{font-size:1.73rem;line-height:1.26}
+#nextSalah strong span{font:500 .95rem Inter,sans-serif;white-space:nowrap}
+.placeChip,.countdown{font:400 .78rem Inter,sans-serif;gap:.32rem;color:white}
+.placeChip{background:#072d25ab;padding:.36rem .55rem;border-radius:2rem;max-width:45%;overflow-wrap:anywhere}
+.placeChip svg,.countdown svg{width:.92rem;height:.92rem;flex-shrink:0}
+.dashPrayer small{font:.73rem Inter,sans-serif;color:#e2f2e9}
+.dashPrayer .prayer button{gap:.17rem}
+.dashRead{width:100%;padding:.84rem .8rem;border-radius:var(--radius);margin: .85rem 0;background:var(--panel);border:1px solid var(--line)}
+.dashRead strong,.dashRead small,.journeyCard strong{display:block}
+.dashRead small{font:400 .76rem/1.45 Inter,sans-serif;color:var(--muted);margin-top:.12rem}
+.dashRead>.grow,.journeyCard{text-align:left}
+.readRing{display:grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:50%;background:conic-gradient(var(--green) var(--angle),var(--line) 0);color:var(--green)}
+.readRing svg{background:var(--bg);border-radius:50%;padding:.54rem;height:2.37rem;width:2.37rem}
+.readStat{text-align:right;font:600 .95rem Inter,sans-serif;color:var(--green)}
+.journeyCard{display:block;padding:1rem;margin:.9rem 0;background:linear-gradient(90deg,#fff2d8 15%,#fff2d8c4 50%,#fff2d805 100%),url(art/gold.webp) center/cover;color:#3b2b0f}
+.journeyCard strong{font-size:1.21rem;line-height:1.16;max-width:73%;margin:.34rem 0 .6rem}
+.journeyCard .cap{color:#764513}
+.journeyLink{font:600 .8rem Inter,sans-serif;gap:.32rem}
+.journeyLink svg{width:1rem;height:1rem}
+.journeyCard .track{max-width:70%;margin-top:.6rem}
+.arrange{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.upArrow svg{transform:rotate(90deg)}
+.goalOption{margin:0}
+.goalOption input{width:1.3rem;height:1.3rem;margin:0;accent-color:var(--green)}
+.week,.timeChoices{justify-content:space-between;margin:1rem 0;text-align:center}
+.timeChoices label{position:relative;flex:1;margin:0}
+.timeChoices input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0}
+.timeChoices span{display:block;padding:.75rem .1rem;border:1px solid var(--line);border-radius:.8rem}
+.timeChoices input:checked+span,.week .active{background:var(--btn);color:var(--on)}
+.timeChoices input:focus-visible+span{outline:2px solid var(--green)}
+.week>div{font:.74rem Inter,sans-serif;color:var(--muted);min-width:0}
+.week b{display:block;border-radius:50%;padding:.52rem 0;width:2rem;background:var(--soft);margin:.4rem auto}
+:lang(bn) .cap{letter-spacing:0;font-size:.84rem}
+html[lang=bn] body{font-family:"Noto Sans Bengali",sans-serif}
+html[lang=bn] .dashBar h1{font-size:1.28rem}
+html[lang=bn] .dashPrayer .prayer button{font-size:.8rem}
+html[lang=bn] .journeyCard strong{line-height:1.45}
+html[lang=bn] .pronunciation-toggle .sub{visibility:hidden}
+html[lang=bn] .tile{font-size:.9rem}
+html[lang=bn] .btn{height:auto;min-height:2.7rem}
+html[lang=bn] .week>div{font-size:.63rem}
+html[lang=bn] .btn,html[lang=bn] .row{overflow-wrap:anywhere}
+html[lang=bn] .tabs button{white-space:normal}
+@media(max-width:355px){.dashBar{gap:.25rem}.dashBar h1{font-size:1.18rem}.dashPrayer{padding:.82rem}.dashRead{padding:.6rem;gap:.34rem}.readStat small{max-width:4rem}.placeChip{max-width:39%}#nextSalah strong{font-size:1.38rem}}
+
+.dashBar h1{font-weight:600}
+.dashBar .cap{letter-spacing:.08em}
+html[lang=bn] .dashBar .cap{letter-spacing:0}
+.dashPrayer .prayer button{min-height:3.8rem}
+#nextSalah strong span{display:inline-block;margin-left:.15rem}
+#player button:disabled{opacity:.35}

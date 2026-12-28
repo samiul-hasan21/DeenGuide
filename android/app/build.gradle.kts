@@ -18,8 +18,8 @@ android {
         }
         minSdk = 26
         targetSdk = 34
-        versionCode = (System.getenv("VERSION_CODE") ?: "100").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "3.1"
+        versionCode = (System.getenv("VERSION_CODE") ?: "101").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "3.2"
     }
     signingConfigs {
         create("release") {

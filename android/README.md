@@ -1,4 +1,4 @@
-# DeenGuide Plus 3.1 for Android
+# DeenGuide Plus 3.2 for Android
 
 The Android interface is based on [Samiul Hasan Sami’s DeenGuide](https://github.com/samiul-hasan21/DeenGuide/tree/eaf2b51ab8bce66d97153c1add9e675f14087d6b). The project includes mobile source, data and build inputs. The Python web service is independent and is not required to run this app.
 
