@@ -2,7 +2,6 @@ package com.samiul.deenguide;
 
 import android.app.*;
 import android.content.*;
-import android.hardware.*;
 import android.net.Uri;
 import android.os.*;
 import android.speech.RecognizerIntent;
@@ -12,17 +11,14 @@ import java.io.*;
 import java.net.*;
 import java.util.*;
 
-public class MainActivity extends Activity implements SensorEventListener {
+public class MainActivity extends Activity {
   private static final String HOST = "appassets.androidplatform.net";
   private static final String ROOT = "https://" + HOST + "/assets/www/";
   private WebView web;
   private ValueCallback<Uri[]> images;
   private GeolocationPermissions.Callback location;
   private String origin;
-  private boolean wantsCompass;
   private PermissionRequest pendingMic;
-  private SensorManager sensors;
-  private long last;
 
   private UpdateManager updates;
 
@@ -47,27 +43,6 @@ public class MainActivity extends Activity implements SensorEventListener {
             dark
                 ? 0
                 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
-  }
-
-  private void sensor(boolean enabled) {
-    if (sensors == null || sensors.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR) == null) return;
-    sensors.unregisterListener(this);
-    if (enabled)
-      sensors.registerListener(
-          this,
-          sensors.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR),
-          SensorManager.SENSOR_DELAY_UI);
-  }
-
-  public void onAccuracyChanged(Sensor s, int accuracy) {}
-
-  public void onSensorChanged(SensorEvent e) {
-    if (SystemClock.elapsedRealtime() - last < 120) return;
-    last = SystemClock.elapsedRealtime();
-    float[] rot = new float[9], angles = new float[3];
-    SensorManager.getRotationMatrixFromVector(rot, e.values);
-    SensorManager.getOrientation(rot, angles);
-    js("window.heading && heading(" + Math.toDegrees(angles[0]) + ")");
   }
 
   public class Bridge {
@@ -117,15 +92,6 @@ public class MainActivity extends Activity implements SensorEventListener {
     @JavascriptInterface
     public void dark(boolean value) {
       runOnUiThread(() -> mode(value));
-    }
-
-    @JavascriptInterface
-    public void compass(boolean value) {
-      runOnUiThread(
-          () -> {
-            wantsCompass = value;
-            sensor(value);
-          });
     }
 
     @JavascriptInterface
@@ -297,7 +263,6 @@ public class MainActivity extends Activity implements SensorEventListener {
   @Override
   protected void onCreate(Bundle state) {
     super.onCreate(state);
-    sensors = getSystemService(SensorManager.class);
     updates = new UpdateManager(this);
     web = new WebView(this);
     setContentView(web);
@@ -430,7 +395,6 @@ public class MainActivity extends Activity implements SensorEventListener {
     updates.onPause();
     if(RecitationService.listener.get()==this)RecitationService.listener.clear();
     super.onPause();
-    sensor(false);
     js("window.lockJournal && lockJournal()");
   }
 
@@ -441,7 +405,6 @@ public class MainActivity extends Activity implements SensorEventListener {
     RecitationService.listener=new java.lang.ref.WeakReference<>(this);
     if(RecitationService.current!=null)RecitationService.current.attach();
     else js("window.mediaEvent && mediaEvent({})");
-    sensor(wantsCompass);
   }
 
   @Override

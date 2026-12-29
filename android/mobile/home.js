@@ -57,8 +57,8 @@ function dashboard(){
   const name=get('name','Guest'), logs=getDay('salah'), times=timetable(prayerDay());
   const blocks={
     reading:homeReading, journey:homeJourney,
-    tools:()=>'<h2>Worship tools</h2><div class="grid">'+toolsGrid.map(x=>b('go '+x.toLowerCase(),`<img alt="" src="art/${x.toLowerCase()}.webp">${x}`,'tile')).join('')+'</div>',
-    routines:()=>'<h2>Daily routines</h2>'+b('go evening','<h2>Evening adhkar</h2>'+marks('evening').length+' of 12 completed','banner routine sunset')+b('go sleep','<h2>Before sleep</h2>6 recitations','banner routine'),
+    tools:()=>'<h2>Worship tools</h2><div class="grid">'+toolsGrid.map(x=>b('go '+x.toLowerCase(),`<img alt="" src="art/${x==="Khatam"?"book":x.toLowerCase()}.webp">${x}`,'tile')).join('')+'</div>',
+    routines:()=>'<h2>Daily routines</h2>'+b('go evening','<h2>Evening adhkar</h2>'+marks('evening').length+' of '+routines.evening[1].length+' completed','banner routine sunset')+b('go sleep','<h2>Before sleep</h2>6 recitations','banner routine'),
     more:()=>'<h2>Today</h2>'+list(row('go today','house','Daily overview'),row('go feel','heart','How are you feeling?'),row('go times','bell','Prayer times',esc(locationPref.city)))
   };
   return `<header class="dashBar"><div class="grow"><div class="cap">${prayerDay().toLocaleDateString(bangla()?'bn-BD':'en-GB',{weekday:'long',day:'numeric',month:'short'})}</div>

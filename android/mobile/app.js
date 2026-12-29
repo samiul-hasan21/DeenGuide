@@ -93,7 +93,6 @@ function go(dest) {
 }
 function change(dest, scroll = 0) {
   closeSheet();
-  if (screen === 'qibla') APP?.compass(false);
   screen = dest;
   const rev = ++revision;
   const current =
@@ -133,7 +132,6 @@ function change(dest, scroll = 0) {
     const last = main.querySelectorAll('.bubble');
     main.scrollTop = last[last.length - 1].offsetTop - 16;
   }
-  if (dest === 'qibla') APP?.compass(true);
   if (dest === 'downloads') listDownloads(rev);
   if (dest === 'today') daily(rev);
   if (dest === 'reader' && scroll === -1) jump();
@@ -211,7 +209,7 @@ const clock = (stamp) =>
         ...(locationPref.city in cities ? { timeZone: 'Asia/Dhaka' } : {}),
       })
     : '—';
-const toolsGrid = ['Qibla', 'Tasbih', 'Duas', 'Adhkar', 'Ramadan', 'Calendar'];
+const toolsGrid = ['Khatam', 'Tasbih', 'Duas', 'Adhkar', 'Ramadan', 'Calendar'];
 const routines = {
   evening: [
     'Evening adhkar',
@@ -233,7 +231,7 @@ const routines = {
   sleep: ['Before sleep', ['2:255', '112:1', '113:1', '114:1', '2:285', '2:286']],
   duas: [
     'Quranic duas',
-    ['2:201', '2:286', '3:8', '14:40', '14:41', '20:25', '20:26', '20:114', '21:87', '25:74'],
+    ['2:201', '3:8', '7:23', '14:40', '14:41', '20:25', '20:26', '20:114', '21:87', '25:74'],
   ],
   adhkar: ['Remembrance', ['2:152', '3:191', '13:28', '33:41', '33:42', '33:43', '59:22', '59:23', '59:24']],
   ramadan: [
@@ -241,7 +239,11 @@ const routines = {
     ['2:183', '2:184', '2:185', '2:186', '2:187', '97:1', '97:2', '97:3', '97:4', '97:5'],
   ],
 };
-const marks = (k) => getDay('mark' + k);
+// Retain previous daily checkmarks only for references still in this selection.
+function marks(k) {
+  const saved = new Set(getDay('mark' + k));
+  return routines[k][1].filter(ref => saved.has(ref));
+}
 const split = (ref) => ref.split(':').map(Number),
   verse = (ref) => {
     let [u, v] = split(ref);
@@ -348,21 +350,6 @@ function permissionChanged(ok) {
   else toast(ok?'Notifications enabled.':'Enable notifications in Android settings.');
   wantAlert = null;
 }
-let bearing;
-function heading(deg) {
-  if ($('#needle')) {
-    $('#needle').style.transform = 'rotate(' + (bearing - deg) + 'deg)';
-    $('#direction').textContent = 'Magnetic compass estimate · hold your phone flat';
-  }
-}
-views.qibla = () => {
-  bearing = adhan.Qibla(new adhan.Coordinates(locationPref.lat, locationPref.lon));
-  return (
-    titlebar('Qibla') +
-    `<div class="center">${esc(locationPref.city)}<div class="tally mid center"><div id="needle" style="transform:rotate(${bearing}deg);line-height:1">↑</div></div><h1>${bearing.toFixed(1)}°</h1>Clockwise from true north<p class="sub" id="direction">Static bearing with north at the top. Live rotation needs a supported sensor.</p></div>` +
-    btn('place', 'Change location', 'map-pin', 'ghost')
-  );
-};
 views.tasbih = () =>
   titlebar('Tasbih') +
   `<div class="center"><p>Tap to count</p>${b('count', get('count', 0), 'tally')}<p>${Math.floor(get('count', 0) / 33)} rounds of 33</p></div><div class="actions">${btn('undo', 'Undo', 'minus', 'ghost')}${btn('reset', 'Reset', 'rotate-ccw', 'ghost')}</div>`;
@@ -418,23 +405,6 @@ Object.assign(act, {
     );
   },
 });
-for (const [k, [title, refs]] of Object.entries(routines)) {
-  views[k] =
-    () => `<div class="arttop">${icon('back', 'arrow-left', 'Back')}<div><h1>${title}</h1>${marks(k).length} of ${refs.length} completed<span class="track"><i style="width:${(100 * marks(k).length) / refs.length}%"></i></span></div></div><div class="list">${refs
-      .map((ref) => {
-        let [u, v] = split(ref),
-          done = marks(k).includes(ref);
-        return `<div class="row">${b('tick ' + ref, done ? ic('check') : '', 'tick ' + (done ? 'on' : ''), 'Mark ' + ref)}${b('read ' + ref, '<b>' + (ref === '2:255' ? 'Ayatul Kursi' : Q[u - 1].name) + '</b><small>Quran ' + ref + '</small>', 'grow')}${icon('play ' + ref, 'circle-play', 'Listen')}</div>`;
-      })
-      .join('')}</div>
- <div class="stack">${k === 'sleep' ? row('timer', 'timer', 'Sleep timer', timerText()) : ''}${btn('playlist ' + k, 'Play all', 'play')}${k === 'adhkar' ? btn('go evening', 'Evening adhkar', 'moon', 'ghost') : ''}</div><p class="notice">Personal Quran reading selection. Tap a title to read the verse.</p>`;
-}
-act.tick = (ref) => {
-  let items = marks(screen);
-  setDay('mark' + screen, items.includes(ref) ? items.filter((x) => x !== ref) : items.concat(ref));
-  refresh();
-};
-
 // Reading, bookmarks, playback and private audio downloads
 function reciterPicker(){
   return `<label class="reciterBox">${ic('headphones')}<span>Reciters<strong id="reciterName">${esc(reciters[rec()])}</strong></span><select aria-label="Reciters" id="reciterPicker">${opt(Object.entries(reciters),rec())}</select><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></label>`;
@@ -1922,7 +1892,7 @@ async function boot() {
     if (screen === 'today' && !sheet.open) refresh();
     if (day() !== today) {
       today = day();
-      if (!sheet.open && ['today', 'times', 'worship', 'profile', 'journey', ...Object.keys(routines)].includes(screen)) refresh();
+      if (!sheet.open && ['today', 'times', 'worship', 'profile', 'journey', 'khatam', ...Object.keys(routines)].includes(screen)) refresh();
     }
   }, 30000);
 }
